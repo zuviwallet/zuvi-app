@@ -6,7 +6,7 @@ import { Avatar } from "../components/Avatar";
 import { useProfile } from "../wallet/useProfile";
 import { pushPrefs, syncProfiles } from "../utils/sync";
 import { LOCAL_CHANGE } from "../utils/pending";
-import { ArrowLeftRight, Banknote, Moon, Sun, UserRound, Wallet as WalletIcon } from "lucide-react";
+import { ArrowLeftRight, Banknote, CandlestickChart, Moon, Sun, UserRound, Wallet as WalletIcon } from "lucide-react";
 import { Logo } from "../components/Logo";
 import { useWallet } from "../wallet/context";
 
@@ -60,6 +60,7 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
         {nav.map(({ to, label, Icon }) => (
           <NavLink key={to} to={to} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}><Icon size={18} /><span>{label}</span></NavLink>
         ))}
+        <a href="/trade/" className="nav-item"><CandlestickChart size={18} /><span>Trade</span></a>
       </nav>
       <ProfileDrawer open={drawer} onOpen={openDrawer} onClose={closeDrawer} />
     </div>
