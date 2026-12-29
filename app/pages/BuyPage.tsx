@@ -1,22 +1,31 @@
 // Buying uses Privy's card onramp; the providers are switched on in the Privy dashboard. Selling is not available yet.
 import { useState } from "react";
+import { AssetSelect } from "../components/AssetSelect";
 import { ConnectButton } from "../components/ConnectPrompt";
 import { useWallet } from "../wallet/context";
+import { useBalances } from "../wallet/useBalances";
 import { TOKENS, getChain } from "../utils/chains";
+import { base, arbitrum, mainnet, polygon } from "viem/chains";
 import { errorMessage } from "../utils/amount";
 
-// USDC on Base. More coins can be added once a real purchase has been tested.
-const COIN = TOKENS[1];
+// The coins Privy's docs list for its Stripe onramp. What a user is offered can differ by country and provider.
+const LISTED: Record<string, number[]> = {
+  USDC: [base.id, mainnet.id, arbitrum.id, polygon.id],
+  USDT: [mainnet.id]
+};
+const COINS = TOKENS.filter((t) => LISTED[t.symbol]?.includes(t.chainId));
 
 export function BuyPage() {
-  const { authenticated, buyCrypto } = useWallet();
+  const { address, authenticated, buyCrypto } = useWallet();
+  const { balances } = useBalances(address);
+  const [coin, setCoin] = useState(COINS[0]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
   async function buy() {
     setBusy(true); setMessage("");
     try {
-      await buyCrypto({ chainId: COIN.chainId, asset: COIN.address });
+      await buyCrypto({ chainId: coin.chainId, asset: coin.address });
     } catch (error) {
       setMessage(errorMessage(error));
     } finally {
@@ -28,10 +37,12 @@ export function BuyPage() {
     <section className="screen">
       <h1>Buy / Sell</h1>
       <div className="card">
-        <div className="field"><span>Buy</span><span>{COIN.symbol} on {getChain(COIN.chainId).name}</span></div>
+        <span className="field">Buy</span>
+        <AssetSelect tokens={COINS} balances={balances} value={coin} disabled={busy}
+          onChange={(t) => { setCoin(t); setMessage(""); }} />
         <p className="note">Pay with a supported card. The payment provider shows its price and fees, and may ask to verify your identity. Availability depends on your country.</p>
         {authenticated
-          ? <button type="button" className="primary-button" disabled={busy} onClick={() => void buy()}>{busy ? "Opening…" : "Buy USDC"}</button>
+          ? <button type="button" className="primary-button" disabled={busy} onClick={() => void buy()}>{busy ? "Opening…" : `Buy ${coin.symbol} on ${getChain(coin.chainId).name}`}</button>
           : <ConnectButton />}
         {message && <p className="note" role="status">{message}</p>}
       </div>

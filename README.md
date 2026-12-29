@@ -95,7 +95,7 @@ app/pages/WalletPage.tsx    Balances, send, receive, export key, sign out
 app/pages/TokensPage.tsx    Manage tokens: search and switch assets on or off
 app/utils/token-prefs.ts    Saved token switches (this device only)
 app/pages/SwapPage.tsx      LI.FI quote and swap
-app/pages/BuyPage.tsx       Card purchase of USDC on Base; selling is a placeholder
+app/pages/BuyPage.tsx       Card purchase of USDC or USDT; selling is a placeholder
 app/components/             Logo, Sheet (pop-up), SendSheet, ReceiveSheet, TokenSelect, ConnectPrompt
 app/components/AddressChip.tsx  Wallet address with tap to copy
 app/components/ProfileDrawer.tsx    Side panel: header picture or swipe right from the left side
@@ -167,7 +167,7 @@ If the user has no fee coin, `GasHelp` offers to copy the address so they can re
 The row under the button opens Settings: slippage (Smart or custom up to 5%) and receiving address.
 A custom receiving address is shown on the Swap screen and applies to the current wallet only.
 
-**Buy/Sell.** `/buy` opens Privy's card onramp for USDC on Base (`buyCrypto` in the wallet context). The dev server uses the provider sandbox; the built app uses real money. Selling is a "Coming soon" note.
+**Buy/Sell.** `/buy` opens Privy's card onramp for USDC or USDT (`buyCrypto` in the wallet context). The dev server uses the provider sandbox; the built app uses real money. Selling is a "Coming soon" note.
 
 **Transaction history (in progress).** The wallet will show EVM activity for the connected
 address across the supported networks. The server-side history endpoint will verify the
