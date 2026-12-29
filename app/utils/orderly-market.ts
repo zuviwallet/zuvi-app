@@ -31,10 +31,15 @@ export function price(value: number) {
 export const compact = (value: number) =>
   Number.isFinite(value) ? value.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 2 }) : "--";
 
+// Orderly time minus this device's time, so a wrong device clock cannot cut off the newest candles.
+let clockOffset = 0;
+
 async function get<T>(path: string, signal: AbortSignal): Promise<T> {
   const response = await fetch(API + path, { signal });
   if (!response.ok) throw new Error("Orderly is not responding.");
-  return await response.json() as T;
+  const body = await response.json() as T & { timestamp?: number };
+  if (typeof body.timestamp === "number") clockOffset = body.timestamp - Date.now();
+  return body;
 }
 
 /** Loads now and then every `ms`. `failed` means what is shown may be old. Data never carries over to another key. */
@@ -79,8 +84,8 @@ const BARS = 60;
 
 export function useCandles(symbol: string, interval: (typeof INTERVALS)[number]) {
   return usePoll(`${symbol}:${interval.resolution}`, 10000, async (signal): Promise<Candle[]> => {
-    const to = Math.floor(Date.now() / 1000);
-    const query = new URLSearchParams({ symbol, resolution: interval.resolution, from: String(to - interval.seconds * BARS), to: String(to) });
+    const to = Math.floor((Date.now() + clockOffset) / 1000) + interval.seconds;
+    const query = new URLSearchParams({ symbol, resolution: interval.resolution, from: String(to - interval.seconds * (BARS + 1)), to: String(to) });
     const body = await get<{ s: string; t?: number[]; o?: number[]; h?: number[]; l?: number[]; c?: number[] }>(`/v1/tv/history?${query}`, signal);
     if (body.s === "no_data") return [];
     const { t, o, h, l, c } = body;
