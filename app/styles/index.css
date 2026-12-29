@@ -733,8 +733,8 @@ body.dark .trade-up{color:#4FD1A0}
 .trade-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0;font-size:13px;font-variant-numeric:tabular-nums}
 .trade-stats dt{color:var(--muted);font-size:11px}.trade-stats dd{margin:2px 0 0;font-weight:700;overflow-wrap:anywhere}
 .trade-panel{margin-top:12px}
-.trade-intervals{display:flex;gap:4px;margin-bottom:12px}
-.trade-intervals button{border:0;border-radius:999px;background:none;padding:6px 14px;font-size:12px;font-weight:700;color:var(--muted)}
+.trade-intervals{display:flex;gap:2px;margin-bottom:12px}
+.trade-intervals button{border:0;border-radius:999px;background:none;flex:1;min-width:0;padding:6px 0;font-size:12px;font-weight:700;color:var(--muted)}
 .trade-intervals button[aria-pressed="true"]{background:var(--zuvi-maroon);color:#fff}
 .trade-scale{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:11px;color:var(--muted)}
 .trade-chart{display:block;width:100%;height:auto}

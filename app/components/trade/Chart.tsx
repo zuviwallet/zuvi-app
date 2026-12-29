@@ -5,7 +5,7 @@ import { INTERVALS, price, useCandles } from "../../utils/orderly-market";
 const WIDTH = 360, HEIGHT = 200;
 
 export function Chart({ symbol }: { symbol: string }) {
-  const [interval, setIntervalChoice] = useState(INTERVALS[0]);
+  const [interval, setIntervalChoice] = useState(INTERVALS.find((i) => i.label === "15m")!);
   const { data: candles, failed } = useCandles(symbol, interval);
   const high = candles?.length ? Math.max(...candles.map((c) => c.high)) : 0;
   const low = candles?.length ? Math.min(...candles.map((c) => c.low)) : 0;

@@ -75,10 +75,14 @@ export function useMarkets() {
 }
 
 export const INTERVALS = [
+  { label: "1M", resolution: "1M", seconds: 2678400 },
+  { label: "1W", resolution: "1W", seconds: 604800 },
+  { label: "1D", resolution: "1D", seconds: 86400 },
+  { label: "4H", resolution: "240", seconds: 14400 },
+  { label: "1H", resolution: "60", seconds: 3600 },
   { label: "15m", resolution: "15", seconds: 900 },
-  { label: "1h", resolution: "60", seconds: 3600 },
-  { label: "4h", resolution: "240", seconds: 14400 },
-  { label: "1D", resolution: "1D", seconds: 86400 }
+  { label: "5m", resolution: "5", seconds: 300 },
+  { label: "1m", resolution: "1", seconds: 60 }
 ];
 const BARS = 60;
 
