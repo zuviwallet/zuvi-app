@@ -1,5 +1,5 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
-import type { Env } from "./fonbnk.js";
+import type { Env } from "./env.js";
 import { referral } from "./referral.js";
 
 // Stores each signed-in user's own settings in Supabase. Never stores keys or seed phrases.

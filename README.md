@@ -40,7 +40,7 @@ price charts, or trading screens.
 - Plain CSS. No Tailwind, no UI library.
 - Privy (`@privy-io/react-auth`): login, embedded EVM wallet, signing
 - LI.FI (`@lifi/sdk` v4, `@lifi/sdk-provider-ethereum`): swaps, bridges, token prices
-- Buy: Privy `useFiatOnramp` (providers set in the Privy dashboard). Sell: not decided. `server/fonbnk.ts` is an early trial that the app no longer calls
+- Buy: Privy `useFiatOnramp` (providers set in the Privy dashboard). Sell: not decided
 - `viem`: chain reads and encoding. `jose`: server JWTs. `qrcode.react`, `lucide-react`. `jsqr`: QR scanning where the browser has no detector (iPhone).
 - There is no wagmi and no database. Do not add them without a reason the owner accepts.
 
@@ -72,11 +72,7 @@ Defaults are in `app/utils/runtime-config.ts`. A new key must be added there too
 ### Secret: `.env.local`, or the host's settings (server only)
 | Key | Meaning |
 | --- | --- |
-| `FONBNK_ENV` | `sandbox` (default) or `production` |
-| `FONBNK_SOURCE` | From the Fonbnk dashboard |
-| `FONBNK_URL_SECRET` | Fonbnk URL signing secret |
 | `PRIVY_APP_ID` | Same app ID as above |
-| `PRIVY_VERIFICATION_KEY` | Privy public key, on one line with `\n` for line breaks |
 | `ETHERSCAN_API_KEY` | Server-only Etherscan API V2 key for EVM transaction history |
 | `TATUM_API_KEY` | Optional server-only Tatum key, used for a network when Etherscan fails |
 
@@ -125,9 +121,8 @@ app/utils/cache.ts          Saved public data (address, balances, prices, logos)
 app/styles/index.css        Phone layout, colours, themes
 app/styles/responsive.css   Tablet, desktop, small and sideways phones
 app/styles/polish.css       Shared design tokens: type, shape, spacing, motion (loaded last)
-server/fonbnk.ts            SERVER ONLY: verifies the user and signs the Fonbnk link
-api/fonbnk-url.ts           Vercel function wrapping server/fonbnk.ts
-vite.config.ts              Also serves /api/fonbnk-url during development
+server/env.ts               Type of the server settings
+vite.config.ts              Also serves the /api routes during development
 vercel.json                 Sends page routes to index.html
 ```
 

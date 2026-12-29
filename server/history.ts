@@ -1,6 +1,6 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import type { Address } from "viem";
-import type { Env } from "./fonbnk.js";
+import type { Env } from "./env.js";
 
 const NETWORKS = [
   { id: 8453, name: "Base", explorer: "https://basescan.org", nativeSymbol: "ETH", tatumChain: "base-mainnet" },

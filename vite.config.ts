@@ -1,13 +1,13 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { handleFonbnk, type Env } from "./server/fonbnk";
+import type { Env } from "./server/env";
 import { handleHistory } from "./server/history";
 import { handleProfile } from "./server/profile";
 
-// Serves /api/fonbnk-url during `npm run dev`, using secrets from .env.local.
-function fonbnkDevApi(env: Env): Plugin {
+// Serves /api/profile and /api/history during `npm run dev`, using secrets from .env.local.
+function devApi(env: Env): Plugin {
   return {
-    name: "fonbnk-dev-api",
+    name: "zuvi-dev-api",
     configureServer(server) {
       server.middlewares.use("/api/profile", async (req, res) => {
         const chunks: Buffer[] = [];
@@ -34,21 +34,8 @@ function fonbnkDevApi(env: Env): Plugin {
         res.setHeader("Content-Type", "application/json");
         res.end(await response.text());
       });
-
-      server.middlewares.use("/api/fonbnk-url", async (req, res) => {
-        const chunks: Buffer[] = [];
-        for await (const chunk of req) chunks.push(chunk as Buffer);
-        const response = await handleFonbnk(new Request("http://localhost/api/fonbnk-url", {
-          method: req.method,
-          headers: { authorization: req.headers.authorization ?? "" },
-          body: req.method === "POST" ? Buffer.concat(chunks).toString() : undefined
-        }), env);
-        res.statusCode = response.status;
-        res.setHeader("Content-Type", "application/json");
-        res.end(await response.text());
-      });
     }
   };
 }
 
-export default defineConfig(({ mode }) => ({ plugins: [react(), fonbnkDevApi(loadEnv(mode, process.cwd(), ""))] }));
+export default defineConfig(({ mode }) => ({ plugins: [react(), devApi(loadEnv(mode, process.cwd(), ""))] }));
