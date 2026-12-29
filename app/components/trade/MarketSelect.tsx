@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { change, coinName, price, type Market } from "../../utils/orderly-market";
+import { change, marketName, price, type Market } from "../../utils/orderly-market";
 
 export function MarketSelect({ markets, value, onChange }: { markets: Market[]; value: Market; onChange(symbol: string): void }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
-  const shown = markets.filter((m) => coinName(m.symbol).toLowerCase().includes(q));
+  const shown = markets.filter((m) => marketName(m).toLowerCase().includes(q));
   const row = (m: Market) => <>
-    <span><strong>{coinName(m.symbol)}-PERP</strong><small>USDC</small></span>
+    <span><strong>{marketName(m)}-PERP</strong><small>{m.broker_id ? `Community · ${m.broker_id}` : "USDC"}</small></span>
     <span className="asset-amount trade-quote">{price(m["24h_close"])}
       <small className={change(m) < 0 ? "trade-down" : "trade-up"}>{change(m) >= 0 ? "+" : ""}{change(m).toFixed(2)}%</small></span>
   </>;
