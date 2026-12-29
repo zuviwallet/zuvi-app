@@ -95,8 +95,10 @@ app/pages/WalletPage.tsx    Balances, send, receive, export key, sign out
 app/pages/TokensPage.tsx    Manage tokens: search and switch assets on or off
 app/utils/token-prefs.ts    Saved token switches (this device only)
 app/pages/SwapPage.tsx      LI.FI quote and swap
-app/pages/TradePage.tsx     Perpetuals (mainnet): account and trading key only so far
+app/pages/TradePage.tsx     Perpetuals (mainnet): markets and account; no orders yet
 app/utils/orderly.ts        Orderly account, broker ID vorqexa
+app/utils/orderly-market.ts Public market list, candles and order book (no signing)
+app/components/trade/       Market picker, chart, order book, trading account
 app/pages/BuyPage.tsx       Card purchase of USDC or USDT; selling is a placeholder
 app/components/             Logo, Sheet (pop-up), SendSheet, ReceiveSheet, TokenSelect, ConnectPrompt
 app/components/AddressChip.tsx  Wallet address with tap to copy
