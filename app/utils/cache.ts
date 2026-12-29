@@ -1,4 +1,4 @@
-// Public data only (addresses, balances, prices, logos) so screens can draw at once. Never keys.
+// Public data only (addresses, balances, prices, logos) so screens can draw at once. Never store keys here.
 export const LAST_ADDRESS = "zuvi-last-address";
 export const balancesKey = (address: string) => `zuvi-balances:${address}`;
 
@@ -16,6 +16,7 @@ export function writeCache(key: string, value: unknown) {
 export function clearWalletCache() {
   try {
     for (const key of Object.keys(localStorage))
-      if (key === LAST_ADDRESS || key.startsWith("zuvi-balances:")) localStorage.removeItem(key);
+      // "orderly_" holds the trading key, which must not outlive the sign-in.
+      if (key === LAST_ADDRESS || key.startsWith("zuvi-balances:") || key.startsWith("orderly_")) localStorage.removeItem(key);
   } catch { /* storage blocked */ }
 }
