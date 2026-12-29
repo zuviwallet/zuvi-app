@@ -1,6 +1,6 @@
 import { FileText, Gift, Headphones, Settings2, ShieldCheck } from "lucide-react";
 
-// Shared by the Profile page and the side panel.
+// Used by the side panel and the profile section titles.
 export const PROFILE_MENU = [
   { to: "manage", label: "Manage account", Icon: Settings2 },
   { to: "referral", label: "Invite friends", Icon: Gift },

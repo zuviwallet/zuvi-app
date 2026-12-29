@@ -103,7 +103,7 @@ app/pages/BuyPage.tsx       Card purchase of USDC on Base; selling is a placehol
 app/components/             Logo, Sheet (pop-up), SendSheet, ReceiveSheet, TokenSelect, ConnectPrompt
 app/components/AddressChip.tsx  Wallet address with tap to copy
 app/components/ProfileDrawer.tsx    Side panel: header picture or swipe right from the left side
-app/utils/profile-menu.ts           Menu shared by the panel and the Profile page
+app/utils/profile-menu.ts           Menu used by the panel and section titles
 app/components/SecurityPrivacy.tsx  Security and privacy text
 app/components/TermsOfUse.tsx   Terms of Use text
 app/components/Referral.tsx     Invite link and friend count
@@ -132,7 +132,7 @@ vercel.json                 Sends page routes to index.html
 ```
 
 ## 8. How it works
-Routes: `/wallet`, `/tokens`, `/swap`, `/buy`, `/history`, `/profile`. Anything else redirects to `/wallet`.
+Routes: `/wallet`, `/tokens`, `/swap`, `/buy`, `/history`, `/profile/:section`. Anything else redirects to `/wallet`.
 
 **Wallet.** Screens use `useWallet()` only. Do not call Privy hooks in pages or components:
 they crash when Privy is not configured. Add new wallet actions to `context.ts` (both the
@@ -145,7 +145,7 @@ expand, down to close. It is non-modal for the same reason as `Sheet`.
 Both this list and Assets put the biggest USD holding first.
 A switch only changes what Assets lists. The total balance and Send still include everything held.
 
-**Profile.** `/profile` holds Manage account (picture, wallet name, import, export, remove, restore)
+**Profile.** The side panel (header picture, or swipe right from the left side on touch screens) is the only menu; there is no Profile tab. It opens pages under `/profile/`:  Manage account (picture, wallet name, import, export, remove, restore)
 (synced between devices), the Terms of Use (`components/TermsOfUse.tsx`, a draft not reviewed by a lawyer), Security and privacy (`components/SecurityPrivacy.tsx`), and a placeholder page for support. Update the terms when data handling, fees or providers change.
 
 **Invite friends.** `/profile/referral` shows the user's code, a box for a friend's code, earnings and Claim.

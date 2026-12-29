@@ -20,32 +20,16 @@ import { pushProfile } from "../utils/sync";
 
 export function ProfilePage() {
   const { section } = useParams();
-  const { address } = useWallet();
-  const profile = useProfile(address);
 
-  if (!section) {
-    return (
-      <section className="screen">
-        <div className="profile-head">
-          <Avatar photo={profile.photo} />
-          <strong>{profile.name || "My wallet"}</strong>
-          {address ? <AddressChip address={address} /> : <ConnectButton />}
-        </div>
-        <nav className="menu" aria-label="Profile">
-          {PROFILE_MENU.map(({ to, label, Icon }) => (
-            <Link key={to} to={to} className="menu-row"><Icon size={20} /><span>{label}</span><ChevronRight size={17} /></Link>
-          ))}
-        </nav>
-      </section>
-    );
-  }
+  // The menu itself lives in the side panel.
+  if (!section) return <Navigate to="/wallet" replace />;
 
   if (section === "edit") return <Navigate to="/profile/manage" replace />;
 
   const title = PROFILE_MENU.find((item) => item.to === section)?.label ?? "Profile";
   return (
     <section className="screen">
-      <Link to="/profile" className="history-back"><ChevronLeft size={15} />Profile</Link>
+      <Link to="/wallet" className="history-back"><ChevronLeft size={15} />Wallet</Link>
       <h1>{title}</h1>
       {section === "manage" ? <ManageAccount /> : section === "referral" ? <Referral /> : section === "terms" ? <TermsOfUse /> : section === "security" ? <SecurityPrivacy /> : <div className="empty-state">Coming soon.</div>}
     </section>
