@@ -95,6 +95,7 @@ app/pages/WalletPage.tsx    Balances, send, receive, export key, sign out
 app/pages/TokensPage.tsx    Manage tokens: search and switch assets on or off
 app/utils/token-prefs.ts    Saved token switches (this device only)
 app/pages/SwapPage.tsx      LI.FI quote and swap
+app/pages/TradePage.tsx     Placeholder
 app/pages/BuyPage.tsx       Card purchase of USDC or USDT; selling is a placeholder
 app/components/             Logo, Sheet (pop-up), SendSheet, ReceiveSheet, TokenSelect, ConnectPrompt
 app/components/AddressChip.tsx  Wallet address with tap to copy
@@ -127,7 +128,7 @@ vercel.json                 Sends page routes to index.html
 ```
 
 ## 8. How it works
-Routes: `/wallet`, `/tokens`, `/swap`, `/buy`, `/history`, `/profile/:section`. Anything else redirects to `/wallet`.
+Routes: `/wallet`, `/tokens`, `/swap`, `/trade`, `/buy`, `/history`, `/profile/:section`. Anything else redirects to `/wallet`.
 
 **Wallet.** Screens use `useWallet()` only. Do not call Privy hooks in pages or components:
 they crash when Privy is not configured. Add new wallet actions to `context.ts` (both the

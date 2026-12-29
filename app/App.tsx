@@ -13,6 +13,7 @@ const SwapPage = lazy(() => import("./pages/SwapPage").then((m) => ({ default: m
 const TokensPage = lazy(() => import("./pages/TokensPage").then((m) => ({ default: m.TokensPage })));
 const BuyPage = lazy(() => import("./pages/BuyPage").then((m) => ({ default: m.BuyPage })));
 
+const TradePage = lazy(() => import("./pages/TradePage").then((m) => ({ default: m.TradePage })));
 const ProfilePage = lazy(() => import("./pages/ProfilePage").then((m) => ({ default: m.ProfilePage })));
 
 function initialDark() {
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/history" element={page("history", <HistoryPage />)} />
           <Route path="/tokens" element={page("tokens", <TokensPage />)} />
           <Route path="/swap" element={page("swap", <SwapPage />)} />
+          <Route path="/trade" element={page("trade", <TradePage />)} />
           <Route path="/buy" element={page("buy", <BuyPage />)} />
           <Route path="/profile/:section?" element={page("profile", <ProfilePage />)} />
           <Route path="*" element={<Navigate to="/wallet" replace />} />
