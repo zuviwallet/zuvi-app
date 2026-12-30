@@ -1,3 +1,4 @@
+import { PageHeader } from "../components/ZuviCards";
 import { Toast, type ToastState } from "../components/Toast";
 import { useState, type ChangeEvent } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
@@ -28,9 +29,9 @@ export function ProfilePage() {
 
   const title = PROFILE_MENU.find((item) => item.to === section)?.label ?? "Profile";
   return (
-    <section className="screen">
+    <section className="screen page-wide">
       <Link to="/wallet" className="history-back"><ChevronLeft size={15} />Wallet</Link>
-      <h1>{title}</h1>
+      <PageHeader title={title} />
       {section === "manage" ? <ManageAccount /> : section === "referral" ? <Referral /> : section === "terms" ? <TermsOfUse /> : section === "security" ? <SecurityPrivacy /> : <div className="empty-state">Coming soon.</div>}
     </section>
   );

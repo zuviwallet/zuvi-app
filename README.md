@@ -195,6 +195,16 @@ EVM only. No Tron, Solana or Bitcoin.
 - Breakpoints: 700px tablet, 1024px desktop (bottom menu, two-column wallet, Trade in columns).
 - The pop-up `Sheet` is deliberately non-modal so Privy's window can appear above it.
 
+### Layout rule (all current and future pages)
+
+- Every page is Zuvi: Orderly and other providers supply data and infrastructure, never the look.
+- A page starts with a title, then headline numbers in `StatCard`, then content in `Panel`s.
+  On desktop, use the width: cards and panels sit side by side. On phones they stack.
+- Reuse `PageHeader`, `StatCard` and `Panel` from `app/components/ZuviCards.tsx`, and existing
+  classes (`token-list`, `market-tabs`, `primary-button`) before writing new styles.
+- A new shared pattern goes into that components file, not into one page.
+- Colours, radius and type sizes come from the CSS variables.
+
 ## 11. Deploy
 Vercel works as is: set the server variables in project settings.
 On another host, route

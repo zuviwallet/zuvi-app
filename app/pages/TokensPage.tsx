@@ -1,3 +1,4 @@
+import { PageHeader, Panel } from "../components/ZuviCards";
 import { Spinner } from "../components/Spinner";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Search } from "lucide-react";
@@ -73,9 +74,9 @@ export function TokensPage() {
   const rows = [...matches].sort((a, b) => worth(b) - worth(a)).slice(0, LIMIT);
 
   return (
-    <section className="screen">
+    <section className="screen page-wide">
       <Link to="/wallet" className="back-link"><ArrowLeft size={18} />Wallet</Link>
-      <h1>Manage tokens</h1>
+      <PageHeader title="Manage tokens" />
       <div className="search">
         <Search size={18} />
         <input type="search" aria-label="Search by name or contract" placeholder="Token name or contract" autoComplete="off" spellCheck={false}
@@ -84,7 +85,7 @@ export function TokensPage() {
       <ChainSelect value={chain} onChange={setChain} />
       {error && <p className="error">Could not load the full token list. <button type="button" className="link" onClick={() => setAttempt((n) => n + 1)}>Retry</button></p>}
       {!catalog && !error && <Spinner label="Loading tokens" />}
-      <ul className="manage-list">
+      <Panel><ul className="manage-list">
         {rows.map(({ token, name, price }) => {
           const key = tokenKey(token);
           const amount = amounts[key];
@@ -108,7 +109,7 @@ export function TokensPage() {
             </li>
           );
         })}
-      </ul>
+      </ul></Panel>
       {catalog && matches.length === 0 && <p className="note">No supported token matches that.</p>}
     </section>
   );

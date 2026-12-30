@@ -1,3 +1,4 @@
+import { PageHeader } from "../components/ZuviCards";
 import { Spinner } from "../components/Spinner";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDownLeft, ArrowUpRight, ExternalLink, History, X } from "lucide-react";
@@ -170,9 +171,8 @@ export function HistoryPage() {
   const unverifiedCount = onChain.filter(isUnverified).length;
 
   return (
-    <section className="screen history-page">
-      <div className="section-title">
-        <h2><History size={19} />Transactions</h2>
+    <section className="screen history-page page-wide">
+      <PageHeader title="Transactions">
         <button
           type="button"
           className="icon-button"
@@ -182,7 +182,7 @@ export function HistoryPage() {
         >
           <History size={16} />
         </button>
-      </div>
+      </PageHeader>
 
       <Link to="/wallet" className="history-back">← Back to wallet</Link>
 

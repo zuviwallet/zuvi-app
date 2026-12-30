@@ -825,3 +825,9 @@ body.dark .trade-up{color:#4FD1A0}
 .trade-screen .swap-group,.trade-page .swap-group{margin-bottom:10px}
 .trade-action{border:0;background:var(--surface);padding:13px;font-size:var(--text-sm);font-weight:800}
 .trade-level{padding:4px 0}
+/* Shared page layout. */
+.page-header h1{margin:0}
+.page-header{margin-bottom:16px}
+@media (min-width:1024px){
+  .screen.page-wide{max-width:720px}
+}

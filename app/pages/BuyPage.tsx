@@ -1,4 +1,5 @@
 // Buying uses Privy's card onramp; the providers are switched on in the Privy dashboard. Selling is not available yet.
+import { PageHeader } from "../components/ZuviCards";
 import { useState } from "react";
 import { AssetSelect } from "../components/AssetSelect";
 import { ConnectButton } from "../components/ConnectPrompt";
@@ -39,7 +40,7 @@ export function BuyPage() {
 
   return (
     <section className="screen">
-      <div className="swap-header"><h1>Buy</h1></div>
+      <PageHeader title="Buy" />
 
       <div className="swap-box">
         <span className="field">You get</span>

@@ -77,7 +77,7 @@ export function WalletPage() {
         </div>
       </>}
       </div>
-      {address && <div className="wallet-side">
+      {address && <div className="wallet-side card">
         <div className="section-title">
           <h2>Assets</h2>
           <div className="top-actions">

@@ -1,3 +1,4 @@
+import { PageHeader } from "../components/ZuviCards";
 import { lifiFee } from "../utils/fees";
 import { Spinner } from "../components/Spinner";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -250,10 +251,9 @@ export function SwapPage() {
 
   return (
     <section className="screen swap-screen">
-      <header className="swap-header">
-        <h1>Swap</h1>
+      <PageHeader title="Swap">
         <Link to="/history" className="icon-button" aria-label="Transaction history"><History size={17} /></Link>
-      </header>
+      </PageHeader>
 
       <div className="swap-box">
         <div className="swap-box-row">
