@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Markets } from "../components/trade/Markets";
+import { Portfolio } from "../components/trade/Portfolio";
 import { PagePicker } from "../components/trade/PagePicker";
 import { Chart } from "../components/trade/Chart";
 import { MarketSelect } from "../components/trade/MarketSelect";
@@ -32,7 +33,7 @@ export function TradePage() {
       <section className="screen trade-page">
         <PagePicker view={view} />
         {view === "portfolio"
-          ? <TradingAccount market={market} stale={failed} recordsSlot={null} portfolio />
+          ? <Portfolio overview={<TradingAccount market={market} stale={failed} recordsSlot={null} portfolio />} />
           : markets ? <>
             {failed && <p className="note" role="status">Prices may be out of date. Retrying…</p>}
             <Markets markets={markets} onSelect={(next) => { setSymbol(next); navigate("/trade"); }} />

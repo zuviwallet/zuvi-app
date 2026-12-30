@@ -831,3 +831,10 @@ body.dark .trade-up{color:#4FD1A0}
 @media (min-width:1024px){
   .screen.page-wide{max-width:720px}
 }
+/* Portfolio: sections in a row on phones, in a side menu on desktop. */
+.portfolio-body{min-width:0}
+@media (min-width:1024px){
+  .portfolio{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
+  .portfolio-menu{flex-direction:column;flex-wrap:nowrap;margin:0;padding:12px;border:1px solid var(--line);border-radius:var(--radius-surface)}
+  .portfolio-menu button{padding:12px 16px;font-size:var(--text-sm)}
+}
