@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ConnectButton } from "../ConnectPrompt";
+import { Funds } from "./Funds";
 import { useWallet } from "../../wallet/context";
 import { errorMessage } from "../../utils/amount";
 import { SIGNING_CHAIN, enableTrading, isTradingEnabled } from "../../utils/orderly";
@@ -44,6 +45,7 @@ export function TradingAccount() {
       {address && <div className="swap-group">
         <div className="swap-row"><span>Trading · {address.slice(0, 6)}…{address.slice(-4)}</span><strong>{enabled === undefined ? "Checking…" : enabled ? "Enabled" : "Not enabled"}</strong></div>
       </div>}
+      {address && enabled && <Funds key={address} address={address} />}
       {enabled === false && <>
         <button type="button" className="primary-button swap-cta" disabled={busy} onClick={() => void enable()}>{busy ? "Check your wallet…" : "Enable trading"}</button>
         <p className="note">You sign to create your trading account and approve a key for this device. Signing costs no gas. The key can trade but cannot withdraw, and lasts 30 days.</p>

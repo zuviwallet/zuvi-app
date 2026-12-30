@@ -742,3 +742,6 @@ body.dark .trade-up{color:#4FD1A0}
 .trade-level i{position:absolute;top:1px;bottom:1px;right:0;background:currentColor;opacity:.12}
 .trade-level span{position:relative}
 .trade-spread{padding:6px 0;text-align:center;font-size:11px;color:var(--muted)}
+.trade-amount{display:flex;gap:8px;align-items:center}
+.trade-amount input{flex:1;min-width:0}
+.trade-amount button{border:0;background:none;color:var(--accent-text);font-weight:700}

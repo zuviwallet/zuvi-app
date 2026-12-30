@@ -97,6 +97,7 @@ app/utils/token-prefs.ts    Saved token switches (this device only)
 app/pages/SwapPage.tsx      LI.FI quote and swap
 app/pages/TradePage.tsx     Perpetuals (mainnet): markets and account; no orders yet
 app/utils/orderly.ts        Orderly account, broker ID vorqexa
+app/utils/orderly-funds.ts  Real USDC deposit and withdrawal (Base)
 app/utils/orderly-market.ts Public market list, candles and order book (no signing)
 app/components/trade/       Market picker, chart, order book, trading account
 app/pages/BuyPage.tsx       Card purchase of USDC or USDT; selling is a placeholder

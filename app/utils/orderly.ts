@@ -6,7 +6,7 @@ import { AccountStatusEnum, ChainNamespace } from "@orderly.network/types";
 import type { Address, WalletClient } from "viem";
 import { base } from "viem/chains";
 
-const BROKER_ID = "vorqexa";
+export const BROKER_ID = "vorqexa";
 const KEY_DAYS = 30;
 
 export const SIGNING_CHAIN = base.id;
@@ -45,6 +45,14 @@ const enabled = (current: Account) => current.stateValue.status === AccountStatu
 
 export const isTradingEnabled = (address: Address, client: WalletClient) =>
   inTurn(async () => enabled(await select(address, client)));
+
+/** Runs a task against the selected wallet's enabled account. */
+export const withAccount = <T>(address: Address, client: WalletClient, task: (account: Account) => Promise<T>) =>
+  inTurn(async () => {
+    const current = await select(address, client);
+    if (!enabled(current)) throw new Error("Enable trading again.");
+    return task(current);
+  });
 
 /** Asks the wallet to sign: once to register (first time only), then to approve a trading key. No gas. */
 export const enableTrading = (address: Address, client: WalletClient) =>
