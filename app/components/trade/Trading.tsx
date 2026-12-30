@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Address } from "viem";
 import { useWallet } from "../../wallet/context";
 import { errorMessage } from "../../utils/amount";
@@ -17,7 +18,7 @@ function explain(error: unknown) {
 }
 
 /** Mounted once per wallet (keyed by address), so nothing carries over between wallets. */
-export function Trading({ address, market, stale }: { address: Address; market: Market; stale: boolean }) {
+export function Trading({ address, market, stale, recordsSlot }: { address: Address; market: Market; stale: boolean; recordsSlot: HTMLElement | null }) {
   const wallet = useWallet();
   const symbol = market.symbol;
   const rules = useRules(symbol);
@@ -106,6 +107,32 @@ export function Trading({ address, market, stale }: { address: Address; market: 
     </div>
   );
 
+  const records = (
+    <>
+      <h2 className="trade-title">Positions</h2>
+      {!data ? <p className="note">{failed ? "Could not load." : "Loading…"}</p> : data.positions.length === 0 ? <p className="note">No open positions.</p> : data.positions.map((p) => (
+        <div key={`${p.symbol}:${p.margin_mode}`} className="swap-group">
+          <div className="swap-row"><span>{coinName(p.symbol)} · {p.position_qty > 0 ? "Long" : "Short"} {p.leverage}x</span><strong>{Math.abs(p.position_qty)}</strong></div>
+          <div className="swap-row"><span>Entry / Mark</span><strong>{price(p.average_open_price)} / {price(p.mark_price)}</strong></div>
+          <div className="swap-row"><span>Est. liquidation</span><strong>{p.est_liq_price && p.est_liq_price > 0 ? price(p.est_liq_price) : "--"}</strong></div>
+          <div className="swap-row"><span>Unrealized PnL</span>
+            <strong className={p.position_qty * (p.mark_price - p.average_open_price) < 0 ? "trade-down" : "trade-up"}>{number(p.position_qty * (p.mark_price - p.average_open_price))} USDC</strong></div>
+          <button type="button" className="trade-action" disabled={busy} onClick={() => close(p)}>
+            {armed === `close:${p.symbol}:${p.margin_mode}:${p.position_qty}` ? "Tap again to close at market" : "Close position"}
+          </button>
+        </div>
+      ))}
+
+      <h2 className="trade-title">Open orders</h2>
+      {!data ? <p className="note">{failed ? "Could not load." : "Loading…"}</p> : data.orders.length === 0 ? <p className="note">No open orders.</p> : data.orders.map((o) => (
+        <div key={o.order_id} className="swap-group">
+          <div className="swap-row"><span>{coinName(o.symbol)} · {o.side === "BUY" ? "Buy" : "Sell"} {o.type.toLowerCase()}</span><strong>{o.quantity} @ {o.price ? price(o.price) : "market"}</strong></div>
+          <button type="button" className="trade-action" disabled={busy} onClick={() => cancel(o)}>Cancel order</button>
+        </div>
+      ))}
+    </>
+  );
+
   return (
     <>
       <div className="swap-box trade-panel">
@@ -138,27 +165,7 @@ export function Trading({ address, market, stale }: { address: Address; market: 
       </button>
       {message && <p className="note" role="status">{message}</p>}
 
-      <h2 className="trade-title">Positions</h2>
-      {!data ? <p className="note">{failed ? "Could not load." : "Loading…"}</p> : data.positions.length === 0 ? <p className="note">No open positions.</p> : data.positions.map((p) => (
-        <div key={`${p.symbol}:${p.margin_mode}`} className="swap-group">
-          <div className="swap-row"><span>{coinName(p.symbol)} · {p.position_qty > 0 ? "Long" : "Short"} {p.leverage}x</span><strong>{Math.abs(p.position_qty)}</strong></div>
-          <div className="swap-row"><span>Entry / Mark</span><strong>{price(p.average_open_price)} / {price(p.mark_price)}</strong></div>
-          <div className="swap-row"><span>Est. liquidation</span><strong>{p.est_liq_price && p.est_liq_price > 0 ? price(p.est_liq_price) : "--"}</strong></div>
-          <div className="swap-row"><span>Unrealized PnL</span>
-            <strong className={p.position_qty * (p.mark_price - p.average_open_price) < 0 ? "trade-down" : "trade-up"}>{number(p.position_qty * (p.mark_price - p.average_open_price))} USDC</strong></div>
-          <button type="button" className="trade-action" disabled={busy} onClick={() => close(p)}>
-            {armed === `close:${p.symbol}:${p.margin_mode}:${p.position_qty}` ? "Tap again to close at market" : "Close position"}
-          </button>
-        </div>
-      ))}
-
-      <h2 className="trade-title">Open orders</h2>
-      {!data ? <p className="note">{failed ? "Could not load." : "Loading…"}</p> : data.orders.length === 0 ? <p className="note">No open orders.</p> : data.orders.map((o) => (
-        <div key={o.order_id} className="swap-group">
-          <div className="swap-row"><span>{coinName(o.symbol)} · {o.side === "BUY" ? "Buy" : "Sell"} {o.type.toLowerCase()}</span><strong>{o.quantity} @ {o.price ? price(o.price) : "market"}</strong></div>
-          <button type="button" className="trade-action" disabled={busy} onClick={() => cancel(o)}>Cancel order</button>
-        </div>
-      ))}
+      {recordsSlot ? createPortal(records, recordsSlot) : records}
     </>
   );
 }

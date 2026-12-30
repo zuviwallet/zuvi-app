@@ -7,7 +7,7 @@ import { useWallet } from "../../wallet/context";
 import { errorMessage } from "../../utils/amount";
 import { SIGNING_CHAIN, enableTrading, isTradingEnabled } from "../../utils/orderly";
 
-export function TradingAccount({ market, stale }: { market?: Market; stale: boolean }) {
+export function TradingAccount({ market, stale, recordsSlot }: { market?: Market; stale: boolean; recordsSlot: HTMLElement | null }) {
   const wallet = useWallet();
   const { address, authenticated } = wallet;
   const [state, setState] = useState<{ address: string; enabled: boolean }>();
@@ -47,7 +47,7 @@ export function TradingAccount({ market, stale }: { market?: Market; stale: bool
       {address && <div className="swap-group">
         <div className="swap-row"><span>Trading · {address.slice(0, 6)}…{address.slice(-4)}</span><strong>{enabled === undefined ? "Checking…" : enabled ? "Enabled" : "Not enabled"}</strong></div>
       </div>}
-      {address && enabled && market && <Trading key={address} address={address} market={market} stale={stale} />}
+      {address && enabled && market && <Trading key={address} address={address} market={market} stale={stale} recordsSlot={recordsSlot} />}
       {address && enabled && <Funds key={address} address={address} />}
       {enabled === false && <>
         <button type="button" className="primary-button swap-cta" disabled={busy} onClick={() => void enable()}>{busy ? "Check your wallet…" : "Enable trading"}</button>
