@@ -39,29 +39,29 @@ export function BuyPage() {
   }
 
   return (
-    <section className="screen">
+    <section className="swap-page">
       <PageHeader title="Buy" />
 
-      <div className="swap-box">
-        <span className="field">You get</span>
+      <div className="card swap-panel">
+        <span className="label">You get</span>
         <AssetSelect tokens={COINS} balances={balances} value={coin} disabled={busy}
           onChange={(t) => { setCoin(t); setMessage(""); }} />
       </div>
 
-      <div className="swap-group">
-        {address && <div className="swap-row"><span>Goes to</span><strong>{address.slice(0, 6)}…{address.slice(-4)}</strong></div>}
-        <div className="swap-row"><span>Pay with</span><strong>Card</strong></div>
-        <div className="swap-row"><span>Price and fees</span><strong>Shown before you pay</strong></div>
+      <div className="card swap-details">
+        {address && <div className="swap-item"><span>Goes to</span><strong>{address.slice(0, 6)}…{address.slice(-4)}</strong></div>}
+        <div className="swap-item"><span>Pay with</span><strong>Card</strong></div>
+        <div className="swap-item"><span>Price and fees</span><strong>Shown before you pay</strong></div>
       </div>
 
       {needsGas && <GasHelp chainId={coin.chainId} />}
 
       {authenticated
-        ? <button type="button" className="primary-button swap-cta" disabled={busy} onClick={() => void buy()}>{busy ? "Opening…" : `Buy ${coin.symbol} on ${getChain(coin.chainId).name}`}</button>
+        ? <button type="button" className="btn primary block" disabled={busy} onClick={() => void buy()}>{busy ? "Opening…" : `Buy ${coin.symbol} on ${getChain(coin.chainId).name}`}</button>
         : <ConnectButton />}
-      {message && <p className="note" role="status">{message}</p>}
+      {message && <p className="notice error" role="status">{message}</p>}
 
-      <p className="note">The payment provider may ask to verify your identity. Availability depends on your country. Selling is coming soon.</p>
+      <p className="hint">The payment provider may ask to verify your identity. Availability depends on your country. Selling is coming soon.</p>
     </section>
   );
 }

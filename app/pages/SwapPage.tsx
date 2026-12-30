@@ -250,67 +250,82 @@ export function SwapPage() {
   const rate = step && baseAmount && quoteAmount ? quoteAmount * 10n ** BigInt(base.decimals) / baseAmount : undefined;
 
   return (
-    <section className="screen swap-screen">
+    <section className="swap-page">
       <PageHeader title="Swap">
-        <Link to="/history" className="icon-button" aria-label="Transaction history"><History size={17} /></Link>
+        <Link to="/history" className="icon-btn" aria-label="Transaction history"><History size={20} /></Link>
       </PageHeader>
 
-      <div className="swap-box">
-        <div className="swap-box-row">
-          <input className="swap-amount" inputMode="decimal" placeholder="0" aria-label="Amount to swap"
-            value={amount} disabled={busy} onChange={(e) => setAmount(e.target.value)} />
-          <TokenSelect label="From" value={from} onChange={setFrom} disabled={busy} tokens={supportedTokens} />
+      <div className="swap-pair">
+        <div className="card swap-panel">
+          <span className="label">You pay</span>
+          <div className="swap-line">
+            <input className="input swap-input" inputMode="decimal" placeholder="0" aria-label="Amount to swap"
+              value={amount} disabled={busy} onChange={(e) => setAmount(e.target.value)} />
+            <TokenSelect label="From" value={from} onChange={setFrom} disabled={busy} tokens={supportedTokens} />
+          </div>
+          <div className="swap-meta">
+            <span>{money(fromUsd)}</span>
+            <span className="swap-balance">
+              <span className={insufficient ? "swap-low" : undefined}>{balance === undefined ? "--" : pretty(balance, from.decimals)} {from.symbol}</span>
+              <button type="button" className="link-btn" disabled={!balance || busy || maxing} onClick={fillMax}>Max</button>
+            </span>
+          </div>
         </div>
-        <div className="swap-box-meta">
-          <span>{money(fromUsd)}</span>
-          <span className={insufficient ? "swap-short" : ""}>
-            {balance === undefined ? "--" : pretty(balance, from.decimals)} {from.symbol}
-            <button type="button" className="link" disabled={!balance || busy || maxing} onClick={fillMax}>Max</button>
-          </span>
+
+        <button type="button" className="icon-btn swap-turn" aria-label="Flip assets" disabled={busy} onClick={() => { setFrom(to); setTo(from); setAmount(""); }}>
+          <ArrowDownUp size={20} />
+        </button>
+
+        <div className="card swap-panel">
+          <span className="label">You receive</span>
+          <div className="swap-line">
+            <input className="input swap-input" readOnly placeholder={quoting ? "…" : "0"} aria-label="Estimated output"
+              value={step ? pretty(BigInt(step.estimate.toAmount), to.decimals) : ""} />
+            <TokenSelect label="To" value={to} onChange={setTo} disabled={busy} tokens={supportedTokens} />
+          </div>
+          <div className="swap-meta">
+            <span>{money(toUsd)}</span>
+            <span>{toBalance === undefined ? "--" : pretty(toBalance, to.decimals)} {to.symbol}</span>
+          </div>
         </div>
       </div>
 
-      <button type="button" className="swap-flip" aria-label="Flip assets" disabled={busy} onClick={() => { setFrom(to); setTo(from); setAmount(""); }}>
-        <ArrowDownUp size={18} />
+      <div className="card swap-details">
+        <div className="swap-item">
+          <span>Rate</span>
+          {rate === undefined ? <strong>--</strong> :
+            <button type="button" className="link-btn swap-rate" onClick={() => setInverted((v) => !v)}>
+              1 {base.symbol} ≈ {pretty(rate, quoteToken.decimals)} {quoteToken.symbol}<ArrowLeftRight size={20} />
+            </button>}
+        </div>
+        <div className="swap-item">
+          <span>Price impact</span>
+          <strong>{impact === undefined ? "--" : `${impact > 0 ? "+" : ""}${impact.toFixed(2)}%`}</strong>
+        </div>
+      </div>
+
+      <button type="button" className="row" disabled={busy} onClick={() => setSheet("settings")}>
+        <span className="row-icon"><SlidersHorizontal size={20} /></span>
+        <span className="row-main">
+          {step ? step.toolDetails.name : "Swap settings"}
+          <small>Slippage {slippage ?? applied ?? "Smart"}{slippage !== undefined || applied !== undefined ? "%" : ""}</small>
+        </span>
+        {step && <span className="row-end">Best</span>}
+        <ChevronRight size={20} />
       </button>
 
-      <div className="swap-box">
-        <div className="swap-box-row">
-          <input className="swap-amount" readOnly placeholder={quoting ? "…" : "0"} aria-label="Estimated output"
-            value={step ? pretty(BigInt(step.estimate.toAmount), to.decimals) : ""} />
-          <TokenSelect label="To" value={to} onChange={setTo} disabled={busy} tokens={supportedTokens} />
-        </div>
-        <div className="swap-box-meta">
-          <span>{money(toUsd)} {impact === undefined ? "Price impact" : <em title="Price impact">{impact > 0 ? "+" : ""}{impact.toFixed(2)}%</em>}</span>
-          <span>{toBalance === undefined ? "--" : pretty(toBalance, to.decimals)} {to.symbol}</span>
-        </div>
-        {rate !== undefined && (
-          <button type="button" className="swap-rate" onClick={() => setInverted((v) => !v)}>
-            1 {base.symbol} ≈ {pretty(rate, quoteToken.decimals)} {quoteToken.symbol}<ArrowLeftRight size={13} />
-          </button>
-        )}
-      </div>
-
-      {problem && !insufficient && <p className="error">{problem}</p>}
-      {recipient && <p className="error">Sending to another address: {recipient}</p>}
+      {problem && !insufficient && <p className="notice error">{problem}</p>}
+      {recipient && <p className="notice error swap-address">Sending to another address: {recipient}</p>}
       {gas === 0n && <GasHelp key={from.chainId} chainId={from.chainId} />}
       {!address ? <ConnectButton label="Create wallet" /> : insufficient && !busy ?
-        <button type="button" className="primary-button swap-cta" onClick={() => setSheet("receive")}>Deposit now</button> :
-        <button type="button" className="primary-button swap-cta" disabled={!step || Boolean(problem) || busy} onClick={swap}>
+        <button type="button" className="btn primary block" onClick={() => setSheet("receive")}>Deposit now</button> :
+        <button type="button" className="btn primary block" disabled={!step || Boolean(problem) || busy} onClick={swap}>
           {busy || quoting ? <Spinner label={busy ? "Swapping" : "Getting best rate"} /> : "Trade"}
         </button>}
 
-      <button type="button" className="swap-route" disabled={busy} onClick={() => setSheet("settings")}>
-        <SlidersHorizontal size={15} />
-        <span>{slippage ?? applied ?? "Smart"}{slippage !== undefined || applied !== undefined ? "%" : ""}</span>
-        <strong>{step ? step.toolDetails.name : "Swap settings"}</strong>
-        {step && <b>Best</b>}
-        <ChevronRight size={15} />
-      </button>
-
-      {status && <p className={status.error ? "error" : "note"} role="status">{status.text}{" "}
+      {status && <p className={status.error ? "notice error" : "notice"} role="status">{status.text}{" "}
         {status.link ? <a href={status.link} target="_blank" rel="noreferrer">View</a> : null}
-        {status.error && !busy && !step && units ? <button type="button" className="link" onClick={() => { setStatus(undefined); setAttempt((n) => n + 1); }}>Retry</button> : null}
+        {status.error && !busy && !step && units ? <button type="button" className="link-btn" onClick={() => { setStatus(undefined); setAttempt((n) => n + 1); }}>Retry</button> : null}
       </p>}
 
       {sheet === "settings" && <SwapSettings
