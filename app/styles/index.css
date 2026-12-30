@@ -750,3 +750,10 @@ body.dark .trade-up{color:#4FD1A0}
 .trade-action{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:999px;background:none;padding:10px;font-weight:700;color:var(--accent-text)}
 .interval-select{justify-content:flex-start}
 .interval-select .chain-menu{left:0;right:auto;min-width:110px;max-height:none}
+.page-picker{position:relative;margin-bottom:16px}
+.page-picker h1{margin:0}
+.page-picker h1 button{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--text);font:inherit;cursor:pointer}
+.page-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:6;display:flex;flex-direction:column;min-width:180px;padding:6px;border-radius:16px;border:1px solid var(--line);background:var(--raised);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.page-menu a{padding:12px;border-radius:10px;color:var(--text);text-decoration:none;font-size:14px;font-weight:700}
+.page-menu a[aria-current="page"]{background:var(--zuvi-maroon);color:#fff}
+.market-list{display:flex;flex-direction:column;margin-top:8px}

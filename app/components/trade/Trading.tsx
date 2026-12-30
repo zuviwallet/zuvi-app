@@ -18,7 +18,7 @@ function explain(error: unknown) {
 }
 
 /** Mounted once per wallet (keyed by address), so nothing carries over between wallets. */
-export function Trading({ address, market, stale, recordsSlot }: { address: Address; market: Market; stale: boolean; recordsSlot: HTMLElement | null }) {
+export function Trading({ address, market, stale, recordsSlot, portfolio }: { address: Address; market: Market; stale: boolean; recordsSlot: HTMLElement | null; portfolio?: boolean }) {
   const wallet = useWallet();
   const symbol = market.symbol;
   const rules = useRules(symbol);
@@ -132,6 +132,17 @@ export function Trading({ address, market, stale, recordsSlot }: { address: Addr
       ))}
     </>
   );
+
+  // Portfolio shows what is held, without the order form.
+  if (portfolio) {
+    return (
+      <>
+        {failed && <p className="note" role="status">Could not refresh your account. Retrying…</p>}
+        {message && <p className="note" role="status">{message}</p>}
+        {records}
+      </>
+    );
+  }
 
   return (
     <>

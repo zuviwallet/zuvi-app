@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { Markets } from "../components/trade/Markets";
+import { PagePicker } from "../components/trade/PagePicker";
 import { Chart } from "../components/trade/Chart";
 import { MarketSelect } from "../components/trade/MarketSelect";
 import { OrderBook } from "../components/trade/OrderBook";
@@ -21,10 +24,26 @@ export function TradePage() {
   const { data: markets, failed } = useMarkets();
   const [symbol, setSymbol] = useState("PERP_BTC_USDC");
   const market = markets?.find((m) => m.symbol === symbol) ?? markets?.[0];
+  const { view } = useParams();
+  const navigate = useNavigate();
+
+  if (view === "markets" || view === "portfolio") {
+    return (
+      <section className="screen trade-page">
+        <PagePicker view={view} />
+        {view === "portfolio"
+          ? <TradingAccount market={market} stale={failed} recordsSlot={null} portfolio />
+          : markets ? <>
+            {failed && <p className="note" role="status">Prices may be out of date. Retrying…</p>}
+            <Markets markets={markets} onSelect={(next) => { setSymbol(next); navigate("/trade"); }} />
+          </> : failed ? <p className="note" role="status">Markets could not load. Retrying…</p> : <Spinner label="Loading markets" />}
+      </section>
+    );
+  }
 
   return (
     <section className="screen trade-screen">
-      <div className="swap-header"><h1>Trade</h1></div>
+      <PagePicker />
 
       {market && <>
         <div className="trade-head">

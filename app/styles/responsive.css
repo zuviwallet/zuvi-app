@@ -44,6 +44,7 @@
 @media (min-width:1024px){
   .app-frame:has(.trade-screen){max-width:1360px}
   .screen.trade-screen{max-width:none}
+  .screen.trade-page{max-width:720px}
   .trade-head{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
   .trade-head .trade-stats{grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 0 0}
   .trade-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(272px,23vw,320px);grid-template-rows:auto 1fr;grid-template-areas:"main side" "records side";column-gap:16px;align-items:start}
