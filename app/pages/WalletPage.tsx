@@ -42,65 +42,66 @@ export function WalletPage() {
   const selected = asset ? [...TOKENS, ...extraTokens].find((t) => tokenKey(t) === asset) : undefined;
   const navigate = useNavigate();
   const { key } = useLocation();
+  const [dollars, cents] = total.toLocaleString("en-US", { style: "currency", currency: "USD" }).split(".");
   // Go back when the card was opened from the wallet, so Back does not reopen it.
   const closeAsset = () => { setSheet(undefined); if (key === "default") navigate("/wallet", { replace: true }); else navigate(-1); };
 
   return (
-    <section className="screen">
+    <section className="wallet-page">
       <div className="wallet-main">
       {address && <ChainSelect value={chain} onChange={setChain} />}
-      <div className="balance-card">
-        <span>Total balance
-          <button type="button" className="eye-button" onClick={toggleHidden} aria-label={hidden ? "Show balances" : "Hide balances"}>{hidden ? <EyeOff size={16} /> : <Eye size={16} />}</button>
-        </span>
-        <strong>{hidden ? "••••" : known ? total.toLocaleString("en-US", { style: "currency", currency: "USD" }) : "--"}</strong>
+      <div className="hero">
+        <div className="wallet-hero-top">
+          <span className="hero-label">Total balance</span>
+          <button type="button" className="icon-btn" onClick={toggleHidden} aria-label={hidden ? "Show balances" : "Hide balances"}>{hidden ? <EyeOff size={20} /> : <Eye size={20} />}</button>
+        </div>
+        <strong className="amount-xl">{hidden ? "••••" : known ? <>{dollars}<small>.{cents}</small></> : "--"}</strong>
         {address
-          ? <div className="balance-meta">
-              <AddressChip key={address} address={address} />
-            </div>
-          : <small>Create your wallet with Google, X or email</small>}
+          ? <div><AddressChip key={address} address={address} /></div>
+          : <span className="hero-label">Create your wallet with Google, X or email</span>}
+        {address && <div className="hero-actions">
+          <button type="button" className="btn" disabled={!live} onClick={() => setSheet("send")}><ArrowUpFromLine size={20} />Send</button>
+          <button type="button" className="btn" disabled={!live} onClick={() => setSheet("receive")}><ArrowDownToLine size={20} />Receive</button>
+          <Link className="btn" to="/buy"><Banknote size={20} />Buy / Sell</Link>
+        </div>}
       </div>
 
-      {!address && <ConnectButton />}
-      {address && <>
-        {wallet.addresses.length > 1 && <div className="wallet-switch" role="group" aria-label="Active wallet">
-          {wallet.addresses.map((a) => (
-            <button key={a} type="button" aria-pressed={a === address} onClick={() => wallet.selectAddress(a)}>
-              {readProfile(a).name || `${a.slice(0, 6)}…${a.slice(-4)}`}
-            </button>
-          ))}
-        </div>}
-        <div className="asset-actions">
-          <button type="button" disabled={!live} onClick={() => setSheet("send")}><ArrowUpFromLine />Send</button>
-          <button type="button" disabled={!live} onClick={() => setSheet("receive")}><ArrowDownToLine />Receive</button>
-          <Link to="/buy"><Banknote />Buy / Sell</Link>
-        </div>
-      </>}
+      {!address && <div><ConnectButton /></div>}
+      {address && wallet.addresses.length > 1 && <div className="chips" role="group" aria-label="Active wallet">
+        {wallet.addresses.map((a) => (
+          <button key={a} type="button" className="chip" aria-pressed={a === address} onClick={() => wallet.selectAddress(a)}>
+            {readProfile(a).name || `${a.slice(0, 6)}…${a.slice(-4)}`}
+          </button>
+        ))}
+      </div>}
       </div>
-      {address && <div className="wallet-side card">
-        <div className="section-title">
+      {address && <div className="wallet-side">
+        <div className="section-head">
           <h2>Assets</h2>
-          <div className="top-actions">
-            <button type="button" className="icon-button" onClick={refreshAll} aria-label="Refresh balances"><RefreshCw size={15} className={loading ? "spin" : ""} /></button>
-            <Link to="/tokens" className="icon-button add-token" aria-label="Manage tokens" title="Manage tokens"><Plus size={18} /></Link>
+          <div className="wallet-tools">
+            <button type="button" className="icon-btn" onClick={refreshAll} aria-label="Refresh balances"><RefreshCw size={20} className={loading ? "wallet-busy" : ""} /></button>
+            <Link to="/tokens" className="icon-btn" aria-label="Manage tokens" title="Manage tokens"><Plus size={20} /></Link>
           </div>
         </div>
-        {(failed.length > 0 || evmFailed.length > 0) && <p className="note">Some balances may be out of date. Tap refresh.</p>}
+        {(failed.length > 0 || evmFailed.length > 0) && <p className="notice">Some balances may be out of date. Tap refresh.</p>}
         {visible.length === 0
-          ? <div className="empty-state">{loading ? <Spinner label="Loading balances" /> : <>{held.some((t) => !chain || t.chainId === chain) ? "Your tokens are switched off. Tap + to show them." : <>{chain ? "No funds on this network." : "No funds yet."} Receive crypto to get started.</>}</>}</div>
-          : <ul className="token-list">{visible.map((t) => (
+          ? <div className="empty">{loading ? <Spinner label="Loading balances" /> : <>{held.some((t) => !chain || t.chainId === chain) ? "Your tokens are switched off. Tap + to show them." : <>{chain ? "No funds on this network." : "No funds yet."} Receive crypto to get started.</>}</>}</div>
+          : <ul className="list">{visible.map((t) => (
               <li key={tokenKey(t)}>
-                <Link to={`/wallet/${tokenKey(t)}`}>
-                  <div className="asset-id"><TokenIcon token={t} /><span><strong>{t.symbol}</strong><small>{getChain(t.chainId).name}</small></span></div>
-                  <span><strong>{hidden ? "••••" : allBalances[tokenKey(t)] === undefined ? "--" : pretty(allBalances[tokenKey(t)], t.decimals)}</strong>
+                <Link className="row" to={`/wallet/${tokenKey(t)}`}>
+                  <TokenIcon token={t} />
+                  <span className="row-main">{t.symbol}<small>{getChain(t.chainId).name}</small></span>
+                  <span className="row-end">{hidden ? "••••" : allBalances[tokenKey(t)] === undefined ? "--" : pretty(allBalances[tokenKey(t)], t.decimals)}
                     <small>{hidden ? "••••" : allPrices[tokenKey(t)] === undefined || allBalances[tokenKey(t)] === undefined ? "--" : `$${(Number(formatUnits(allBalances[tokenKey(t)], t.decimals)) * allPrices[tokenKey(t)]).toFixed(2)}`}</small></span>
                 </Link>
               </li>))}
             </ul>}
       </div>}
 
-      {address && <Link to="/history" className="history-tab">
-        <History size={16} /> Transactions <span>View all →</span>
+      {address && <Link to="/history" className="row wallet-history">
+        <span className="row-icon"><History size={20} /></span>
+        <span className="row-main">Transactions</span>
+        <span className="row-end">View all →</span>
       </Link>}
 
       {asset && <AssetCard key={asset} label={selected ? `${selected.symbol} details` : "Asset details"} covered={Boolean(sheet)} onClose={closeAsset}>
