@@ -9,7 +9,7 @@
 .shell-main>*{max-width:640px;margin-inline:auto}
 .shell-nav{position:fixed;z-index:5;bottom:calc(var(--s3) + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:var(--s1);width:max-content;max-width:calc(100% - var(--s5));padding:var(--s1);border-radius:var(--r-pill);background:var(--raised);box-shadow:var(--shadow)}
 .shell-tab{display:flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s4);border-radius:var(--r-pill);color:var(--muted);font-size:13px;font-weight:700;text-decoration:none}
-.shell-tab.active{background:var(--zuvi-green);color:var(--on-brand)}
+.shell-tab.active{background:var(--zuvi-maroon);color:var(--on-brand)}
 
 /* Page headings */
 .page-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s4)}

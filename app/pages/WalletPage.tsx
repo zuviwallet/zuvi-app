@@ -49,7 +49,6 @@ export function WalletPage() {
   return (
     <section className="wallet-page">
       <div className="wallet-main">
-      {address && <ChainSelect value={chain} onChange={setChain} />}
       <div className="hero">
         <div className="wallet-hero-top">
           <span className="hero-label">Total balance</span>
@@ -83,6 +82,7 @@ export function WalletPage() {
             <Link to="/tokens" className="icon-btn" aria-label="Manage tokens" title="Manage tokens"><Plus size={20} /></Link>
           </div>
         </div>
+        <div className="wallet-filter"><ChainSelect value={chain} onChange={setChain} /></div>
         {(failed.length > 0 || evmFailed.length > 0) && <p className="notice">Some balances may be out of date. Tap refresh.</p>}
         {visible.length === 0
           ? <div className="empty">{loading ? <Spinner label="Loading balances" /> : <>{held.some((t) => !chain || t.chainId === chain) ? "Your tokens are switched off. Tap + to show them." : <>{chain ? "No funds on this network." : "No funds yet."} Receive crypto to get started.</>}</>}</div>

@@ -32,7 +32,7 @@ export function AssetDetails({ token, amount, price, owner, hidden, live, onSend
         <div className="row"><dt className="row-main">Price</dt><dd className="row-end">{price === undefined ? "--" : usd(price)}</dd></div>
         <div className="row"><dt className="row-main">Network</dt><dd className="row-end">{chain.name}</dd></div>
         {token.address !== NATIVE && <div className="row"><dt className="row-main">Contract</dt><dd className="row-end">
-          <button type="button" className="btn small" onClick={copy} aria-label="Copy contract address">
+          <button type="button" className="link-btn wallet-copy" onClick={copy} aria-label="Copy contract address">
             {token.address.slice(0, 6)}…{token.address.slice(-4)}{copied ? <Check size={20} /> : <Copy size={20} />}
           </button>
         </dd></div>}
