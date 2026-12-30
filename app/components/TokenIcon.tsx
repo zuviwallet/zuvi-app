@@ -12,7 +12,7 @@ const hide = (e: SyntheticEvent<HTMLImageElement>) => { e.currentTarget.style.di
 
 export function ChainIcon({ id }: { id: number }) {
   const url = bundled[`chain:${id}`];
-  return url ? <img className="net-icon" src={url} alt="" onError={hide} /> : null;
+  return url ? <img className="chain-icon" src={url} alt="" onError={hide} /> : null;
 }
 
 export function TokenIcon({ token }: { token: Token }) {
@@ -20,10 +20,10 @@ export function TokenIcon({ token }: { token: Token }) {
   const chain = bundled[`chain:${token.chainId}`];
 
   return (
-    <i className="coin" aria-hidden="true">
+    <i className="token-icon" aria-hidden="true">
       {token.symbol.slice(0, 1)}
-      {logo && <img key={logo} className="coin-logo" src={logo} alt="" onError={hide} />}
-      {chain && <img key={chain} className="coin-net" src={chain} alt="" title={getChain(token.chainId).name} onError={hide} />}
+      {logo && <img key={logo} className="token-logo" src={logo} alt="" onError={hide} />}
+      {chain && <img key={chain} className="chain-badge" src={chain} alt="" title={getChain(token.chainId).name} onError={hide} />}
     </i>
   );
 }

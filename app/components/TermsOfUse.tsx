@@ -67,7 +67,7 @@ export function TermsOfUse() {
   ];
 
   return (
-    <div className="card account-legal">
+    <div className="card terms">
       {sections.map(([title, lines], i) => (
         <section key={title}>
           <h2>{i + 1}. {title}</h2>

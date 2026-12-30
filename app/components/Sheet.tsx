@@ -11,9 +11,9 @@ export function Sheet({ title, onClose, children }: PropsWithChildren<{ title: s
   }, [onClose]);
   // Non-modal dialog on purpose: Privy's confirmation window must be able to sit above it.
   return (
-    <div className="sheet-backdrop">
+    <div className="backdrop">
       <dialog ref={ref} className="sheet" aria-label={title}>
-        <div className="section-head"><h2>{title}</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><X size={20} /></button></div>
+        <div className="sheet-head"><h2>{title}</h2><button type="button" onClick={onClose} aria-label="Close"><X size={18} /></button></div>
         {children}
       </dialog>
     </div>

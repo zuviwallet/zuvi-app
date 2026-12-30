@@ -31,23 +31,25 @@ export function SwapSettings(props: Props) {
   const validPercent = value > 0 && value <= MAX_SLIPPAGE;
   const validAddress = to.trim() === "" || isAddress(to.trim());
   const smart = `Smart${slippage === undefined && applied !== undefined ? ` (${applied}%)` : ""}`;
-  const back = <button type="button" className="link-btn swap-back" onClick={() => setView("main")}><ChevronLeft size={20} />Back</button>;
+  const back = <button type="button" className="link swap-back" onClick={() => setView("main")}><ChevronLeft size={16} />Back</button>;
 
   if (view === "slippage") return (
     <Sheet title="Slippage" onClose={onClose}>
       {back}
-      <button type="button" className="row" aria-pressed={!custom} onClick={() => setCustom(false)}>
-        <span className="row-main">{smart}<small>Uses the recommended slippage for this pair.</small></span>
+      <button type="button" className="swap-option" aria-pressed={!custom} onClick={() => setCustom(false)}>
+        <strong>{smart}</strong>
+        <span>Uses the recommended slippage for this pair.</span>
       </button>
-      <button type="button" className="row" aria-pressed={custom} onClick={() => setCustom(true)}>
-        <span className="row-main">Custom<small>Higher slippage makes success more likely, but you may receive less.</small></span>
+      <button type="button" className="swap-option" aria-pressed={custom} onClick={() => setCustom(true)}>
+        <strong>Custom</strong>
+        <span>Higher slippage makes success more likely, but you may receive less.</span>
       </button>
       {custom && <>
-        <input className="input" inputMode="decimal" aria-label="Slippage percent" value={percent} onChange={(e) => setPercent(e.target.value)} />
-        {!validPercent ? <p className="notice error">Enter a number above 0 and up to {MAX_SLIPPAGE}.</p>
-          : value > 1 && <p className="notice error">High slippage: you could receive noticeably less.</p>}
+        <input className="text-input" inputMode="decimal" aria-label="Slippage percent" value={percent} onChange={(e) => setPercent(e.target.value)} />
+        {!validPercent ? <p className="error">Enter a number above 0 and up to {MAX_SLIPPAGE}.</p>
+          : value > 1 && <p className="error">High slippage: you could receive noticeably less.</p>}
       </>}
-      <button type="button" className="btn primary block" disabled={custom && !validPercent}
+      <button type="button" className="primary-button" disabled={custom && !validPercent}
         onClick={() => { props.onSlippage(custom ? value : undefined); setView("main"); }}>Confirm</button>
     </Sheet>
   );
@@ -55,10 +57,10 @@ export function SwapSettings(props: Props) {
   if (view === "recipient") return (
     <Sheet title="Receiving address" onClose={onClose}>
       {back}
-      <input className="input" aria-label="Receiving address" placeholder="Leave empty for my wallet" value={to} onChange={(e) => setTo(e.target.value)} />
-      {!validAddress && <p className="notice error">Enter a valid 0x address.</p>}
-      <p className="notice error">Funds sent to a wrong address cannot be recovered.</p>
-      <button type="button" className="btn primary block" disabled={!validAddress} onClick={() => {
+      <input className="text-input" aria-label="Receiving address" placeholder="Leave empty for my wallet" value={to} onChange={(e) => setTo(e.target.value)} />
+      {!validAddress && <p className="error">Enter a valid 0x address.</p>}
+      <p className="error">Funds sent to a wrong address cannot be recovered.</p>
+      <button type="button" className="primary-button" disabled={!validAddress} onClick={() => {
         const next = to.trim();
         props.onRecipient(next && next.toLowerCase() !== owner?.toLowerCase() ? next as Address : undefined);
         setView("main");
@@ -69,22 +71,22 @@ export function SwapSettings(props: Props) {
   const receiving = recipient ?? owner;
   return (
     <Sheet title="Settings" onClose={onClose}>
-      <div className="list">
-        <button type="button" className="row" onClick={() => setView("slippage")}>
-          <span className="row-main">Slippage</span>
-          <span className="row-end swap-end">{slippage === undefined ? smart : `${slippage}%`}<ChevronRight size={20} /></span>
+      <div className="swap-group">
+        <button type="button" className="swap-row" onClick={() => setView("slippage")}>
+          <span>Slippage</span>
+          <strong>{slippage === undefined ? smart : `${slippage}%`}<ChevronRight size={15} /></strong>
         </button>
-        <div className="row"><span className="row-main">Min amount received</span><span className="row-end swap-end">{props.minReceived}</span></div>
+        <div className="swap-row"><span>Min amount received</span><strong>{props.minReceived}</strong></div>
       </div>
-      <div className="list">
-        <button type="button" className="row" disabled={!owner} onClick={() => setView("recipient")}>
-          <span className="row-main">Receiving address</span>
-          <span className="row-end swap-end">{receiving ? short(receiving) : "--"}<ChevronRight size={20} /></span>
+      <div className="swap-group">
+        <button type="button" className="swap-row" disabled={!owner} onClick={() => setView("recipient")}>
+          <span>Receiving address</span>
+          <strong>{receiving ? short(receiving) : "--"}<ChevronRight size={15} /></strong>
         </button>
-        <div className="row"><span className="row-main">Provider</span><span className="row-end swap-end">{props.provider}</span></div>
+        <div className="swap-row"><span>Provider</span><strong>{props.provider}</strong></div>
       </div>
-      <div className="list">
-        <div className="row"><span className="row-main">TX fee (estimate)</span><span className="row-end swap-end">{props.fee}</span></div>
+      <div className="swap-group">
+        <div className="swap-row"><span>TX fee (estimate)</span><strong>{props.fee}</strong></div>
       </div>
     </Sheet>
   );

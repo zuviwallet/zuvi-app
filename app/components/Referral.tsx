@@ -28,9 +28,9 @@ export function Referral() {
 
   if (!authenticated) return <ConnectButton />;
   if (failed) return (
-    <div className="card account-center">
-      <span className="account-note">Couldn't load your referral details.</span>
-      <button type="button" className="btn small" onClick={() => setAttempt(attempt + 1)}>Try again</button>
+    <div className="empty-state">
+      Couldn't load your referral details.
+      <button type="button" className="secondary-button" onClick={() => setAttempt(attempt + 1)}>Try again</button>
     </div>
   );
   if (!data) return <Spinner />;
@@ -55,33 +55,33 @@ export function Referral() {
     .catch(() => setToast({ kind: "error", text: "Couldn't copy" }));
 
   return (
-    <div className="stack">
+    <div className="referral">
       {referralAddress ? <ReferralEarnings from={referralAddress} /> : (
-        <div className="hero account-hero">
-          <span className="hero-label">Referral earnings</span>
-          <strong className="amount-xl">$0<small>.00</small></strong>
-          <span className="hero-label">Set up your referral wallet to get your code and receive earnings.</span>
-          <button type="button" className="btn block" disabled={creating} onClick={() => void setUp()}>{creating ? "Setting up…" : "Set up"}</button>
+        <div className="balance-card">
+          <span>Referral earnings</span>
+          <strong>$0.00</strong>
+          <small>Set up your referral wallet to get your code and receive earnings.</small>
+          <button type="button" className="primary-button" disabled={creating} onClick={() => void setUp()}>{creating ? "Setting up…" : "Set up"}</button>
         </div>
       )}
 
       {referralAddress && (
-        <div className="card account-card">
-          <div className="account-line"><span className="label">Your code</span><span>{data.invited} {data.invited === 1 ? "friend" : "friends"} joined</span></div>
-          <strong className="account-code">{data.code.toUpperCase()}</strong>
-          <button type="button" className="btn block" onClick={copy}><Copy size={20} /> Copy code</button>
-          <p className="account-note">You get 50% of Zuvi's fee when friends who use your code swap.</p>
+        <div className="card">
+          <div className="field"><span>Your code</span><span>{data.invited} {data.invited === 1 ? "friend" : "friends"} joined</span></div>
+          <strong className="referral-code">{data.code.toUpperCase()}</strong>
+          <button type="button" className="secondary-button" onClick={copy}><Copy size={15} /> Copy code</button>
+          <p className="note">You get 50% of Zuvi's fee when friends who use your code swap.</p>
         </div>
       )}
 
-      <div className="card account-card">
-        <span className="label">Friend's code</span>
-        {data.referred ? <p className="account-note">You joined with a friend's code.</p> : (
+      <div className="card">
+        <div className="field"><span>Friend's code</span></div>
+        {data.referred ? <p className="note">You joined with a friend's code.</p> : (
           <>
-            <input className="input" aria-label="Friend's code" placeholder="Paste code" maxLength={8} autoCapitalize="off" autoCorrect="off" spellCheck={false}
+            <input className="text-input" aria-label="Friend's code" placeholder="Paste code" maxLength={8} autoCapitalize="off" autoCorrect="off" spellCheck={false}
               disabled={!data.canEnter} value={code} onChange={(e) => setCode(e.target.value.trim())} />
-            <button type="button" className="btn primary block" disabled={!data.canEnter || code.length !== 8} onClick={() => void apply()}>Apply code</button>
-            {!data.canEnter && <p className="account-note">Only new accounts can use a code, within 7 days of joining.</p>}
+            <button type="button" className="primary-button" disabled={!data.canEnter || code.length !== 8} onClick={() => void apply()}>Apply code</button>
+            {!data.canEnter && <p className="note">Only new accounts can use a code, within 7 days of joining.</p>}
           </>
         )}
       </div>

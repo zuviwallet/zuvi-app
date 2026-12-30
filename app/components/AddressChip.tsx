@@ -11,8 +11,8 @@ export function AddressChip({ address }: { address: string }) {
   const copy = () => navigator.clipboard.writeText(address).then(() => setCopied(true)).catch(() => setCopied(false));
 
   return (
-    <button type="button" className="btn small" onClick={copy} aria-label="Copy wallet address">
-      {copied ? "Copied" : `EVM: ${address.slice(0, 6)}…${address.slice(-4)}`}{copied ? <Check size={20} /> : <Copy size={20} />}
+    <button type="button" className="balance-chip" onClick={copy} aria-label="Copy wallet address">
+      {copied ? "Copied" : `EVM: ${address.slice(0, 6)}…${address.slice(-4)}`}{copied ? <Check size={13} /> : <Copy size={13} />}
     </button>
   );
 }

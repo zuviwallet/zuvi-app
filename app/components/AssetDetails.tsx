@@ -13,32 +13,30 @@ export function AssetDetails({ token, amount, price, owner, hidden, live, onSend
   const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n < 1 ? 6 : 2 });
   const copy = () => navigator.clipboard.writeText(token.address).then(() => setCopied(true)).catch(() => setCopied(false));
 
-  const [whole, fraction] = pretty(amount, token.decimals).split(".");
-
   return (
     <>
-      <header className="hero asset-summary">
+      <header className="asset-hero">
         <TokenIcon token={token} />
-        <p className="hero-label">{token.symbol} · {chain.name}</p>
-        <strong className="amount-xl">{hidden ? "••••" : <>{whole}<small>{fraction ? `.${fraction}` : ""} {token.symbol}</small></>}</strong>
-        <span className="hero-label">{hidden ? "••••" : price === undefined ? "--" : usd(Number(formatUnits(amount, token.decimals)) * price)}</span>
-        <div className="hero-actions">
-          <button type="button" className="btn" disabled={!live || amount === 0n} onClick={onSend}><ArrowUpFromLine size={20} />Send</button>
-          <button type="button" className="btn" disabled={!live} onClick={onReceive}><ArrowDownToLine size={20} />Receive</button>
-          <Link className="btn" to="/swap" state={{ fromToken: token }}><Repeat size={20} />Swap</Link>
-        </div>
+        <p className="asset-name">{token.symbol}<span>{chain.name}</span></p>
+        <strong>{hidden ? "••••" : `${pretty(amount, token.decimals)} ${token.symbol}`}</strong>
+        <small>{hidden ? "••••" : price === undefined ? "--" : usd(Number(formatUnits(amount, token.decimals)) * price)}</small>
       </header>
-      <dl className="list">
-        <div className="row"><dt className="row-main">Price</dt><dd className="row-end">{price === undefined ? "--" : usd(price)}</dd></div>
-        <div className="row"><dt className="row-main">Network</dt><dd className="row-end">{chain.name}</dd></div>
-        {token.address !== NATIVE && <div className="row"><dt className="row-main">Contract</dt><dd className="row-end">
-          <button type="button" className="link-btn wallet-copy" onClick={copy} aria-label="Copy contract address">
-            {token.address.slice(0, 6)}…{token.address.slice(-4)}{copied ? <Check size={20} /> : <Copy size={20} />}
+      <div className="quick-actions">
+        <button type="button" disabled={!live || amount === 0n} onClick={onSend}><i><ArrowUpFromLine /></i>Send</button>
+        <button type="button" disabled={!live} onClick={onReceive}><i><ArrowDownToLine /></i>Receive</button>
+        <Link to="/swap" state={{ fromToken: token }}><i><Repeat /></i>Swap</Link>
+      </div>
+      <dl className="info-list">
+        <div><dt>Price</dt><dd>{price === undefined ? "--" : usd(price)}</dd></div>
+        <div><dt>Network</dt><dd>{chain.name}</dd></div>
+        {token.address !== NATIVE && <div><dt>Contract</dt><dd>
+          <button type="button" className="copy-chip" onClick={copy} aria-label="Copy contract address">
+            {token.address.slice(0, 6)}…{token.address.slice(-4)}{copied ? <Check size={14} /> : <Copy size={14} />}
           </button>
         </dd></div>}
       </dl>
-      <a className="btn block" href={explorerUrl(token.chainId, `address/${owner}`)} target="_blank" rel="noreferrer">View history on explorer<ArrowUpRight size={20} /></a>
-      {token.address !== NATIVE && <p className="notice">Never send funds to the contract address.</p>}
+      <a className="history-link" href={explorerUrl(token.chainId, `address/${owner}`)} target="_blank" rel="noreferrer">View history on explorer<ArrowUpRight size={15} /></a>
+      {token.address !== NATIVE && <p className="note">Never send funds to the contract address.</p>}
     </>
   );
 }

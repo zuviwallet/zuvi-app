@@ -1,4 +1,3 @@
-import { PageHeader } from "../components/ZuviCards";
 import { Toast, type ToastState } from "../components/Toast";
 import { useState, type ChangeEvent } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
@@ -29,10 +28,10 @@ export function ProfilePage() {
 
   const title = PROFILE_MENU.find((item) => item.to === section)?.label ?? "Profile";
   return (
-    <section className="account-page">
-      <Link to="/wallet" className="link-btn account-back"><ChevronLeft size={20} />Wallet</Link>
-      <PageHeader title={title} />
-      {section === "manage" ? <ManageAccount /> : section === "referral" ? <Referral /> : section === "terms" ? <TermsOfUse /> : section === "security" ? <SecurityPrivacy /> : <div className="empty">Coming soon.</div>}
+    <section className="screen">
+      <Link to="/wallet" className="history-back"><ChevronLeft size={15} />Wallet</Link>
+      <h1>{title}</h1>
+      {section === "manage" ? <ManageAccount /> : section === "referral" ? <Referral /> : section === "terms" ? <TermsOfUse /> : section === "security" ? <SecurityPrivacy /> : <div className="empty-state">Coming soon.</div>}
     </section>
   );
 }
@@ -71,31 +70,31 @@ function ManageAccount() {
 
   return (
     <>
-      <div className="account-head">
-        <span className="account-avatar">
+      <div className="profile-head">
+        <span className="avatar-edit">
           <Avatar photo={profile.photo} />
-          <label className="icon-btn account-pen">
-            <Pencil size={20} />
-            <input type="file" accept="image/*" className="account-file" aria-label="Change profile picture" onChange={pick} />
+          <label className="avatar-pen">
+            <Pencil size={14} />
+            <input type="file" accept="image/*" className="visually-hidden" aria-label="Change profile picture" onChange={pick} />
           </label>
         </span>
-        <h2>{profile.name || "My wallet"}</h2>
+        <strong>{profile.name || "My wallet"}</strong>
         <AddressChip address={address} />
-        {profile.photo && <button type="button" className="link-btn" onClick={() => void save({ photo: undefined })}>Remove picture</button>}
+        {profile.photo && <button type="button" className="link" onClick={() => void save({ photo: undefined })}>Remove picture</button>}
       </div>
-      <div className="list">
-        <button type="button" className="row" onClick={() => { setName(profile.name ?? ""); setSheet("name"); }}>
-          <span className="row-icon"><Tag size={20} /></span><span className="row-main">Wallet name<small>{profile.name || "My wallet"}</small></span><ChevronRight size={20} />
+      <div className="menu">
+        <button type="button" className="menu-row" onClick={() => { setName(profile.name ?? ""); setSheet("name"); }}>
+          <Tag size={20} /><span>Wallet name</span><small>{profile.name || "My wallet"}</small><ChevronRight size={17} />
         </button>
-        <button type="button" className="row" onClick={() => setSheet("import")}><span className="row-icon"><Download size={20} /></span><span className="row-main">Import wallet</span><ChevronRight size={20} /></button>
-        <button type="button" className="row" onClick={wallet.exportKey}><span className="row-icon"><KeyRound size={20} /></span><span className="row-main">Export private key</span><ChevronRight size={20} /></button>
+        <button type="button" className="menu-row" onClick={() => setSheet("import")}><Download size={20} /><span>Import wallet</span><ChevronRight size={17} /></button>
+        <button type="button" className="menu-row" onClick={wallet.exportKey}><KeyRound size={20} /><span>Export private key</span><ChevronRight size={17} /></button>
       </div>
-      {wallet.addresses.length > 1 && <button type="button" className="btn block account-danger" onClick={() => setSheet("remove")}><Trash2 size={20} /> Remove wallet</button>}
+      {wallet.addresses.length > 1 && <button type="button" className="secondary-button danger-outline" onClick={() => setSheet("remove")}><Trash2 size={15} /> Remove wallet</button>}
       {toast && <Toast toast={toast} onClose={() => setToast(undefined)} />}
       {sheet === "name" && (
         <Sheet title="Wallet name" onClose={() => setSheet(undefined)}>
-          <input className="input" aria-label="Wallet name" maxLength={24} placeholder="My wallet" value={name} onChange={(e) => setName(e.target.value)} />
-          <button type="button" className="btn primary block" onClick={() => { setSheet(undefined); void save({ name: name.trim() }); }}>Save</button>
+          <input className="text-input" aria-label="Wallet name" maxLength={24} placeholder="My wallet" value={name} onChange={(e) => setName(e.target.value)} />
+          <button type="button" className="primary-button" onClick={() => { setSheet(undefined); void save({ name: name.trim() }); }}>Save</button>
         </Sheet>
       )}
       {sheet === "import" && <ImportSheet onClose={() => setSheet(undefined)} />}

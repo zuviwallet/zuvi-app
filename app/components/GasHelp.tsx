@@ -12,8 +12,8 @@ export function GasHelp({ chainId }: { chainId: number }) {
   if (!address) return null;
   const copy = () => navigator.clipboard.writeText(address).then(() => setCopied(true)).catch(() => setCopied(false));
   return (
-    <p className="notice send-gas">Receive a little {symbol} on {chain.name} to your wallet.
-      <button type="button" className="link-btn" onClick={copy}>{copied ? "Address copied" : "Copy my address"}</button>
+    <p className="note">Receive a little {symbol} on {chain.name} to your wallet.
+      <button type="button" className="link" onClick={copy}>{copied ? "Address copied" : "Copy my address"}</button>
     </p>
   );
 }

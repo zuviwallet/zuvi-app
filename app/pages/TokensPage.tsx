@@ -1,4 +1,3 @@
-import { PageHeader, Panel } from "../components/ZuviCards";
 import { Spinner } from "../components/Spinner";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Search } from "lucide-react";
@@ -74,43 +73,43 @@ export function TokensPage() {
   const rows = [...matches].sort((a, b) => worth(b) - worth(a)).slice(0, LIMIT);
 
   return (
-    <section className="wallet-tokens">
-      <Link to="/wallet" className="link-btn wallet-back"><ArrowLeft size={20} />Wallet</Link>
-      <PageHeader title="Manage tokens" />
-      <div className="wallet-search">
-        <Search size={20} aria-hidden="true" />
-        <input className="input" type="search" aria-label="Search by name or contract" placeholder="Token name or contract" autoComplete="off" spellCheck={false}
+    <section className="screen">
+      <Link to="/wallet" className="back-link"><ArrowLeft size={18} />Wallet</Link>
+      <h1>Manage tokens</h1>
+      <div className="search">
+        <Search size={18} />
+        <input type="search" aria-label="Search by name or contract" placeholder="Token name or contract" autoComplete="off" spellCheck={false}
           value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
       <ChainSelect value={chain} onChange={setChain} />
-      {error && <p className="notice error">Could not load the full token list. <button type="button" className="link-btn" onClick={() => setAttempt((n) => n + 1)}>Retry</button></p>}
+      {error && <p className="error">Could not load the full token list. <button type="button" className="link" onClick={() => setAttempt((n) => n + 1)}>Retry</button></p>}
       {!catalog && !error && <Spinner label="Loading tokens" />}
-      <Panel><ul className="list">
+      <ul className="manage-list">
         {rows.map(({ token, name, price }) => {
           const key = tokenKey(token);
           const amount = amounts[key];
           const on = isListed(prefs, token, amount ?? 0n);
           return (
             <li key={key}>
-              <label className="row">
+              <label>
                 <TokenIcon token={token} />
-                <span className="row-main">
-                  {token.symbol}
+                <span className="manage-name">
+                  <strong>{token.symbol}</strong>
                   <small>{name !== token.symbol ? `${name} · ` : ""}{getChain(token.chainId).name}</small>
                   {token.address !== NATIVE && <small>{token.address.slice(0, 6)}…{token.address.slice(-4)}</small>}
                 </span>
-                {amount !== undefined && amount > 0n && <span className="row-end">
-                  {pretty(amount, token.decimals)}
+                {amount !== undefined && amount > 0n && <span className="manage-amount">
+                  <strong>{pretty(amount, token.decimals)}</strong>
                   {price !== undefined && <small>${(Number(formatUnits(amount, token.decimals)) * price).toFixed(2)}</small>}
                 </span>}
-                <input type="checkbox" role="switch" className="wallet-toggle" aria-label={`Show ${token.symbol} on ${getChain(token.chainId).name} in assets`}
+                <input type="checkbox" role="switch" className="switch" aria-label={`Show ${token.symbol} on ${getChain(token.chainId).name} in assets`}
                   checked={on} onChange={(e) => setPrefs(saveTokenPref(token, e.target.checked))} />
               </label>
             </li>
           );
         })}
-      </ul></Panel>
-      {catalog && matches.length === 0 && <p className="empty">No supported token matches that.</p>}
+      </ul>
+      {catalog && matches.length === 0 && <p className="note">No supported token matches that.</p>}
     </section>
   );
 }

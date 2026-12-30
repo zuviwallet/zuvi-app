@@ -175,19 +175,16 @@ export function SendSheet({ balances, extraTokens, initial, onClose, onSent }:
 
   return (
     <Sheet title="Send" onClose={onClose}>
-      <div className="field">
-      <span className="label">Asset</span>
-      {owned.length === 0 && <p className="notice">No assets to send yet.</p>}
+      <label className="field">Asset</label>
+      {owned.length === 0 && <p className="note">No assets to send yet.</p>}
       {owned.length > 0 && <AssetSelect tokens={owned} balances={balances} value={token} disabled={busy}
         onChange={(t) => { setPicked(t); setAmount(""); setStatus(undefined); }} />}
-      </div>
-      <div className="field">
-      <label className="label" htmlFor="send-to">To address</label>
-      <div className="send-line">
-        <input id="send-to" className="input" placeholder="0x…" autoComplete="off" spellCheck={false} value={to} disabled={busy} onChange={(e) => setTo(e.target.value)} />
+      <label className="field" htmlFor="send-to">To address</label>
+      <div className="send-address-row">
+        <input id="send-to" className="text-input" placeholder="0x…" autoComplete="off" spellCheck={false} value={to} disabled={busy} onChange={(e) => setTo(e.target.value)} />
         <button
           type="button"
-          className="btn"
+          className="scan-button"
           disabled={busy}
           onClick={() => {
             setScanError("");
@@ -197,33 +194,29 @@ export function SendSheet({ balances, extraTokens, initial, onClose, onSent }:
           Scan QR
         </button>
       </div>
-      </div>
       {/* Drawn over the whole screen, outside the Send card. */}
       {scanOpen && createPortal(
-        <div className="send-scanner" role="dialog" aria-label="Scan QR code">
-          <video ref={videoRef} playsInline muted />
-          <div className="send-guide" aria-hidden="true" />
-          <button type="button" className="icon-btn" aria-label="Close scanner" onClick={() => setScanOpen(false)}><X size={20} /></button>
-          {scanError && <p className="notice error" role="alert">{scanError}</p>}
+        <div className="qr-scanner" role="dialog" aria-label="Scan QR code">
+          <video ref={videoRef} className="qr-scanner-video" playsInline muted />
+          <div className="qr-scan-guide" aria-hidden="true" />
+          <button type="button" className="qr-scanner-close" aria-label="Close scanner" onClick={() => setScanOpen(false)}><X size={22} /></button>
+          {scanError && <p className="qr-scanner-error" role="alert">{scanError}</p>}
         </div>,
         document.body
       )}
-      {!scanOpen && scanError && <p className="notice error">{scanError}</p>}
-      <div className="field">
-      <div className="send-between">
-        <label className="label" htmlFor="send-amount">Amount</label>
-        <span className="label">Balance {balance === undefined ? "--" : pretty(balance, token.decimals)}
-          {balance ? <button type="button" className="link-btn" disabled={busy} onClick={setMax}>Max</button> : null}
+      {!scanOpen && scanError && <p className="error">{scanError}</p>}
+      <label className="field" htmlFor="send-amount">Amount
+        <span>Balance {balance === undefined ? "--" : pretty(balance, token.decimals)}
+          {balance ? <button type="button" className="max-button" disabled={busy} onClick={setMax}>Max</button> : null}
         </span>
-      </div>
-      <input id="send-amount" className="input" inputMode="decimal" placeholder="0.0" value={amount} disabled={busy} onChange={(e) => setAmount(e.target.value)} />
-      </div>
-      {problem && <p className="notice error">{problem}</p>}
+      </label>
+      <input id="send-amount" className="text-input" inputMode="decimal" placeholder="0.0" value={amount} disabled={busy} onChange={(e) => setAmount(e.target.value)} />
+      {problem && <p className="error">{problem}</p>}
       {gas === 0n && <GasHelp key={token.chainId} chainId={token.chainId} />}
-      <button type="button" className="btn primary block" disabled={!canSend} onClick={send}>{busy ? <Spinner label="Sending" /> : `Send ${token.symbol}`}</button>
-      {status && <p className={status.error ? "notice error" : "notice"} role="status">{status.text}{" "}
+      <button type="button" className="primary-button" disabled={!canSend} onClick={send}>{busy ? <Spinner label="Sending" /> : `Send ${token.symbol}`}</button>
+      {status && <p className={status.error ? "error" : "note"} role="status">{status.text}{" "}
         {status.hash && <a href={explorerUrl(token.chainId, `tx/${status.hash}`)} target="_blank" rel="noreferrer">View</a>}</p>}
-      <p className="notice">Transfers cannot be reversed. Check the address and network.</p>
+      <p className="note">Transfers cannot be reversed. Check the address and network.</p>
     </Sheet>
   );
 }

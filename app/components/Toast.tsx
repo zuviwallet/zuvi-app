@@ -13,8 +13,8 @@ export function Toast({ toast, onClose }: { toast: ToastState; onClose(): void }
   }, [toast]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={`popup ${toast.kind}`} role="status">
-      {toast.kind === "busy" ? <Spinner label={toast.text} /> : toast.kind === "done" ? <Check size={20} /> : <AlertCircle size={20} />}
+    <div className={`toast ${toast.kind}`} role="status">
+      {toast.kind === "busy" ? <Spinner label={toast.text} /> : toast.kind === "done" ? <Check size={16} /> : <AlertCircle size={16} />}
       {toast.text}
     </div>
   );

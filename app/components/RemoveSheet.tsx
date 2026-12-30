@@ -13,22 +13,22 @@ export function RemoveSheet({ address, balance, onClose }: { address: Address; b
 
   return (
     <Sheet title="Remove wallet?" onClose={onClose}>
-      <div className="notice error send-warning" role="alert">
+      <div className="warning" role="alert">
         <AlertTriangle size={20} />
         <div>
           {holds && <strong>{holds}</strong>}
           <p>Move your funds or back up the private key first. Removing does not move any money.</p>
         </div>
       </div>
-      <p className="send-address">{address}</p>
-      <button type="button" className="btn block" onClick={wallet.exportKey}>Back up private key</button>
-      <label className="send-check">
+      <p className="address">{address}</p>
+      <button type="button" className="secondary-button" onClick={wallet.exportKey}>Back up private key</button>
+      <label className="confirm">
         <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
         I have moved my funds or saved the private key.
       </label>
-      <button type="button" className="btn primary block" disabled={!agreed} onClick={() => { wallet.removeWallet(address); onClose(); }}>Remove wallet</button>
-      <button type="button" className="btn block" onClick={onClose}>Cancel</button>
-      <p className="notice">The wallet is not erased. To get it back, you must import its private key. Without the key, you cannot bring it back in Zuvi.</p>
+      <button type="button" className="primary-button danger" disabled={!agreed} onClick={() => { wallet.removeWallet(address); onClose(); }}>Remove wallet</button>
+      <button type="button" className="secondary-button" onClick={onClose}>Cancel</button>
+      <p className="note">The wallet is not erased. To get it back, you must import its private key. Without the key, you cannot bring it back in Zuvi.</p>
     </Sheet>
   );
 }

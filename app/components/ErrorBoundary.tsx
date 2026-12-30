@@ -11,10 +11,10 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div className="stack fallback" role="alert">
-        <p className="notice error">Something went wrong or the page did not load. Check your connection, then reload.</p>
-        <p className="notice">If you were sending or swapping, check your history before trying again.</p>
-        <button type="button" className="btn primary block" onClick={() => window.location.reload()}>Reload</button>
+      <div className="screen" role="alert">
+        <p className="error">Something went wrong or the page did not load. Check your connection, then reload.</p>
+        <p className="note">If you were sending or swapping, check your history before trying again.</p>
+        <button type="button" className="primary-button" onClick={() => window.location.reload()}>Reload</button>
       </div>
     );
   }

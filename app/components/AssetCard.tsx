@@ -39,7 +39,7 @@ export function AssetCard({ label, covered, onClose, children }:
   }, [covered]);
 
   function down(e: PointerEvent<HTMLDivElement>) {
-    if (e.button !== 0 || (e.target as Element).closest(".asset-close")) return;
+    if (e.button !== 0 || (e.target as Element).closest(".card-close")) return;
     start.current = { y: e.clientY, height: card.current!.offsetHeight, time: e.timeStamp };
     e.currentTarget.setPointerCapture(e.pointerId);
   }
@@ -66,15 +66,15 @@ export function AssetCard({ label, covered, onClose, children }:
     : { height: start.current!.height - drag, transition: "none" };
 
   return (
-    <div className={`card-layer${closing ? " is-closing" : ""}`} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+    <div className={`card-layer${closing ? " closing" : ""}`} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       {/* Not modal on purpose, so Privy's window can sit above it. */}
-      <div ref={card} className={`sheet asset-sheet${full ? " is-full" : ""}`} style={style} role="dialog" aria-label={label} tabIndex={-1}>
-        <div className="asset-grip" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel}>
-          <button type="button" className="asset-handle" aria-label={full ? "Shrink card" : "Expand card"} aria-expanded={full}
+      <div ref={card} className={`asset-card${full ? " full" : ""}`} style={style} role="dialog" aria-label={label} tabIndex={-1}>
+        <div className="card-grip" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel}>
+          <button type="button" className="card-handle" aria-label={full ? "Shrink card" : "Expand card"} aria-expanded={full}
             onClick={(e) => { if (e.detail === 0) setFull(!full); }}><span /></button>
-          <button type="button" className="icon-btn asset-close" onClick={close} aria-label="Close"><X size={20} /></button>
+          <button type="button" className="card-close" onClick={close} aria-label="Close"><X size={18} /></button>
         </div>
-        <div className="asset-body">{children}</div>
+        <div className="card-body">{children}</div>
       </div>
     </div>
   );
