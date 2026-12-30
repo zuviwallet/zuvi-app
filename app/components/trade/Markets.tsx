@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { CoinIcon } from "./CoinIcon";
 import { MarketList } from "./MarketList";
-import { change, coinName, price, usePoll, useRuleList, type Market } from "../../utils/orderly-market";
+import { change, coinName, compact, price, usePoll, useRuleList, type Market } from "../../utils/orderly-market";
 
 // Orderly-wide total held, in USDC. Public, like the other market data.
 function useTvl() {
@@ -17,19 +17,30 @@ const usd = (value?: number) => value === undefined ? "--" : `$${Math.round(valu
 const percent = (value: number) => `${value >= 0 ? "+" : ""}${value.toFixed(2)}%`;
 const tone = (value: number) => value > 0 ? "trade-up" : value < 0 ? "trade-down" : "";
 
+const MOVERS = ["Gainers", "Losers", "New"] as const;
+
+// Built from the Wallet screen's parts: maroon summary card, section titles and asset rows.
 export function Markets({ markets, onSelect }: { markets: Market[]; onSelect(symbol: string): void }) {
   const [view, setView] = useState<"Markets" | "Funding">("Markets");
+  const [mover, setMover] = useState<(typeof MOVERS)[number]>("Gainers");
   const tvl = useTvl();
   const rules = useRuleList();
   const listed = new Map(rules?.map((r) => [r.symbol, r.created_time ?? 0]));
   const volume = markets.reduce((sum, m) => sum + m["24h_amount"], 0);
   const interest = markets.reduce((sum, m) => sum + (m.open_interest ?? 0) * m.mark_price, 0);
   const byChange = [...markets].sort((a, b) => change(b) - change(a));
-  const groups: [string, Market[]][] = [
-    ["New listings", rules ? [...markets].sort((a, b) => (listed.get(b.symbol) ?? 0) - (listed.get(a.symbol) ?? 0)).slice(0, 5) : []],
-    ["Top gainers", byChange.filter((m) => change(m) > 0).slice(0, 5)],
-    ["Top losers", byChange.filter((m) => change(m) < 0).reverse().slice(0, 5)]
-  ];
+  const movers = (mover === "Gainers" ? byChange.filter((m) => change(m) > 0)
+    : mover === "Losers" ? byChange.filter((m) => change(m) < 0).reverse()
+    : rules ? [...markets].sort((a, b) => (listed.get(b.symbol) ?? 0) - (listed.get(a.symbol) ?? 0)) : []).slice(0, 5);
+
+  const row = (m: Market, detail: string, value: string, extra: string, color: string) => (
+    <li key={m.symbol}>
+      <button type="button" onClick={() => onSelect(m.symbol)}>
+        <div className="asset-id"><CoinIcon symbol={m.symbol} /><span><strong>{coinName(m.symbol)}</strong><small>{detail}</small></span></div>
+        <span><strong>{value}</strong><em className={color}>{extra}</em></span>
+      </button>
+    </li>
+  );
 
   return (
     <>
@@ -37,40 +48,34 @@ export function Markets({ markets, onSelect }: { markets: Market[]; onSelect(sym
         {(["Markets", "Funding"] as const).map((v) => <button key={v} type="button" aria-pressed={v === view} onClick={() => setView(v)}>{v}</button>)}
       </div>
       {view === "Funding" ? (
-        <div className="market-group">
-          <div className="market-line market-columns"><span>Market</span><span>Mark</span><span>Est. funding</span></div>
-          {[...markets].sort((a, b) => b.est_funding_rate - a.est_funding_rate).map((m) => (
-            <button key={m.symbol} type="button" className="market-line" onClick={() => onSelect(m.symbol)}>
-              <span><CoinIcon symbol={m.symbol} /><strong>{coinName(m.symbol)}</strong></span>
-              <span>{price(m.mark_price)}</span>
-              <span className={tone(m.est_funding_rate)}>{(m.est_funding_rate * 100).toFixed(4)}%</span>
-            </button>
-          ))}
+        <div className="markets-funding">
+          <div className="section-title"><h2>Estimated funding</h2></div>
+          <ul className="token-list">{[...markets].sort((a, b) => b.est_funding_rate - a.est_funding_rate)
+            .map((m) => row(m, `Mark ${price(m.mark_price)}`, `${(m.est_funding_rate * 100).toFixed(4)}%`, "", ""))}</ul>
         </div>
       ) : (
-        <>
-          <dl className="market-cards">
-            <div><dt>24h volume</dt><dd>{usd(volume)}</dd></div>
-            <div><dt>Open interest</dt><dd>{usd(interest)}</dd></div>
-            <div><dt>Assets (TVL)</dt><dd>{usd(tvl)}</dd></div>
-          </dl>
-          <div className="market-groups">
-            {groups.map(([title, rows]) => (
-              <div key={title} className="market-group">
-                <h2>{title}</h2>
-                {rows.map((m) => (
-                  <button key={m.symbol} type="button" className="market-line" onClick={() => onSelect(m.symbol)}>
-                    <span><CoinIcon symbol={m.symbol} /><strong>{coinName(m.symbol)}</strong></span>
-                    <span>{price(m["24h_close"])}</span>
-                    <span className={tone(change(m))}>{percent(change(m))}</span>
-                  </button>
-                ))}
-                {rows.length === 0 && <p className="note">Nothing to show.</p>}
+        <div className="markets-layout">
+          <div>
+            <div className="balance-card">
+              <span>24h volume</span>
+              <strong>{usd(volume)}</strong>
+              <div className="balance-meta">
+                <span className="balance-chip">Open interest {usd(interest)}</span>
+                <span className="balance-chip">TVL {usd(tvl)}</span>
               </div>
-            ))}
+            </div>
+            <div className="section-title"><h2>Movers</h2></div>
+            <div className="market-tabs" role="group" aria-label="Movers">
+              {MOVERS.map((m) => <button key={m} type="button" aria-pressed={m === mover} onClick={() => setMover(m)}>{m}</button>)}
+            </div>
+            <ul className="token-list">{movers.map((m) => row(m, `Vol ${compact(m["24h_amount"])}`, price(m["24h_close"]), percent(change(m)), tone(change(m))))}</ul>
+            {movers.length === 0 && <p className="note">Nothing to show.</p>}
           </div>
-          <MarketList markets={markets} onSelect={onSelect} funding />
-        </>
+          <div>
+            <div className="section-title"><h2>All markets</h2></div>
+            <MarketList markets={markets} onSelect={onSelect} funding />
+          </div>
+        </div>
       )}
     </>
   );
