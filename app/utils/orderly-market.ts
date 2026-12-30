@@ -95,7 +95,8 @@ export const INTERVALS = [
   { label: "5m", resolution: "5", seconds: 300 },
   { label: "1m", resolution: "1", seconds: 60 }
 ];
-const BARS = 60;
+// Enough history to zoom out on the chart.
+const BARS = 200;
 
 export function useCandles(symbol: string, interval: (typeof INTERVALS)[number]) {
   return usePoll(`${symbol}:${interval.resolution}`, 10000, async (signal): Promise<Candle[]> => {
