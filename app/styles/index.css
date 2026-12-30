@@ -766,7 +766,13 @@ body.dark .trade-up{color:#4FD1A0}
 .chart-axis,.chart-times{touch-action:none;user-select:none}
 .chart-axis{cursor:ns-resize}
 .chart-times{cursor:ew-resize;position:relative;height:26px;line-height:26px;margin:0 68px 0 0;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
-.chart-times span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.chart-times span,.chart-times b{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.chart-times b{z-index:1;line-height:18px;top:4px;padding:0 5px;border-radius:5px;background:var(--muted);color:var(--bg)}
+.chart-body .trade-chart{cursor:crosshair;user-select:none}
+.chart-body .trade-chart.dragging{cursor:grabbing}
+.chart-cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3;pointer-events:none}
+.chart-cross line{vector-effect:non-scaling-stroke}
+.chart-axis>b.chart-mark{color:var(--muted)}
 .market-select{position:relative}
 .market-menu{position:absolute;top:100%;left:0;z-index:7;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .market-search{display:flex;align-items:center;gap:8px}
