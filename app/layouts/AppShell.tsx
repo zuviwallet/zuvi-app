@@ -42,23 +42,23 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
   }, [wallet.authenticated]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="app-frame">
-      <header className="topbar">
-        <div className="top-actions">
-          <button type="button" className="top-avatar" onClick={openDrawer} aria-label="Open profile menu"><Avatar photo={profile.photo} /></button>
+    <div className="shell">
+      <header className="shell-header">
+        <div className="shell-group">
+          <button type="button" className="shell-avatar" onClick={openDrawer} aria-label="Open profile menu"><Avatar photo={profile.photo} /></button>
           <Logo />
         </div>
-        <div className="top-actions">
-          <button type="button" className="icon-button" onClick={toggleTheme} aria-label={dark ? "Use light theme" : "Use dark theme"}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
+        <div className="shell-group">
+          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={dark ? "Use light theme" : "Use dark theme"}>{dark ? <Sun size={20} /> : <Moon size={20} />}</button>
           {wallet.authenticated
-            ? <button type="button" className="wallet-button" onClick={wallet.logout}>Disconnect</button>
-            : <button type="button" className="wallet-button" disabled={!wallet.configured || !wallet.ready} onClick={wallet.login}>{wallet.ready ? "Create wallet" : <Spinner />}</button>}
+            ? <button type="button" className="btn small" onClick={wallet.logout}>Disconnect</button>
+            : <button type="button" className="btn small" disabled={!wallet.configured || !wallet.ready} onClick={wallet.login}>{wallet.ready ? "Create wallet" : <Spinner />}</button>}
         </div>
       </header>
-      <main className="page-content" key={wallet.address ?? "guest"}><Outlet /></main>
-      <nav className="bottom-nav" aria-label="Main navigation">
+      <main className="shell-main" key={wallet.address ?? "guest"}><Outlet /></main>
+      <nav className="shell-nav" aria-label="Main navigation">
         {nav.map(({ to, label, Icon }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}><Icon size={18} /><span>{label}</span></NavLink>
+          <NavLink key={to} to={to} className={({ isActive }) => isActive ? "shell-tab active" : "shell-tab"}><Icon size={20} /><span>{label}</span></NavLink>
         ))}
       </nav>
       <ProfileDrawer open={drawer} onOpen={openDrawer} onClose={closeDrawer} />

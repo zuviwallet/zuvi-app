@@ -55,27 +55,27 @@ export function ProfileDrawer({ open, onOpen, onClose }: { open: boolean; onOpen
     if (address) navigator.clipboard.writeText(address).then(() => setCopied(true)).catch(() => setCopied(false));
   };
   const row = ({ to, label, Icon }: (typeof PROFILE_MENU)[number]) => (
-    <Link key={to} to={`/profile/${to}`} className="menu-row" onClick={onClose}><Icon size={22} /><span>{label}</span><ChevronRight size={17} /></Link>
+    <Link key={to} to={`/profile/${to}`} className="side-link" onClick={onClose}><Icon size={20} /><span>{label}</span><ChevronRight size={20} /></Link>
   );
 
   return (
     <>
-      <dialog ref={ref} className="drawer" aria-label="Profile" onClose={onClose} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-        <div className="drawer-body">
-          <div className="drawer-top">
+      <dialog ref={ref} className="side" aria-label="Profile" onClose={onClose} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+        <div className="side-body">
+          <div className="side-top">
             <Avatar photo={profile.photo} />
-            {address && <button type="button" className="drawer-add" onClick={() => { onClose(); setAdding(true); }}>Add</button>}
+            {address && <button type="button" className="btn small" onClick={() => { onClose(); setAdding(true); }}>Add</button>}
           </div>
           {address ? (
-            <div className="drawer-user">
+            <div className="side-user">
               <div>
                 <strong>{profile.name || "My wallet"}</strong>
                 <small>EVM: {address.slice(0, 6)}…{address.slice(-4)}</small>
               </div>
-              <button type="button" className="icon-button" onClick={copy} aria-label="Copy wallet address">{copied ? <Check size={17} /> : <Copy size={17} />}</button>
+              <button type="button" className="icon-btn" onClick={copy} aria-label="Copy wallet address">{copied ? <Check size={20} /> : <Copy size={20} />}</button>
             </div>
           ) : <div onClick={onClose}><ConnectButton /></div>}
-          <nav className="menu" aria-label="Profile menu">
+          <nav className="side-menu" aria-label="Profile menu">
             {PROFILE_MENU.slice(0, -1).map(row)}
             <hr />
             {row(PROFILE_MENU[PROFILE_MENU.length - 1])}
