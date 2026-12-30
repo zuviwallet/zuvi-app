@@ -21,7 +21,7 @@ function save(key: string, list: string[]) {
 
 const interest = (m: Market) => (m.open_interest ?? 0) * m.mark_price;
 
-export function MarketList({ markets, current, onSelect, onClose }: { markets: Market[]; current?: string; onSelect(symbol: string): void; onClose?(): void }) {
+export function MarketList({ markets, current, onSelect, onClose, funding }: { markets: Market[]; current?: string; onSelect(symbol: string): void; onClose?(): void; funding?: boolean }) {
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<(typeof TABS)[number]>("All");
   const [sort, setSort] = useState<{ by: Column; down: boolean }>({ by: "volume", down: true });
@@ -57,7 +57,7 @@ export function MarketList({ markets, current, onSelect, onClose }: { markets: M
   }
 
   return (
-    <div className="market-picker">
+    <div className="market-picker" data-funding={funding || undefined}>
       <div className="market-search">
         <input className="text-input" placeholder="Search market" aria-label="Search markets" value={query} onChange={(e) => setQuery(e.target.value)} />
         {onClose && <button type="button" className="icon-button" aria-label="Close market list" onClick={onClose}><X size={16} /></button>}
@@ -78,6 +78,7 @@ export function MarketList({ markets, current, onSelect, onClose }: { markets: M
               {label}{sort.by === id ? (sort.down ? " ↓" : " ↑") : ""}
             </button>
           ))}
+          {funding && <span className="col-funding">Funding</span>}
         </div>
       </div>
       <div className="market-rows">
@@ -95,6 +96,7 @@ export function MarketList({ markets, current, onSelect, onClose }: { markets: M
                 <span className={`col-change ${change(m) < 0 ? "trade-down" : "trade-up"}`}>{change(m) >= 0 ? "+" : ""}{change(m).toFixed(2)}%</span>
                 <span className="col-volume">{compact(m["24h_amount"])}</span>
                 <span className="col-interest">{m.open_interest === undefined ? "--" : compact(interest(m))}</span>
+                {funding && <span className="col-funding">{(m.est_funding_rate * 100).toFixed(4)}%</span>}
               </button>
             </div>
           );
