@@ -45,7 +45,7 @@ const SECTIONS: [string, string[]][] = [
 
 export function SecurityPrivacy() {
   return (
-    <div className="card terms">
+    <div className="card account-legal">
       {SECTIONS.map(([title, lines]) => (
         <section key={title}>
           <h2>{title}</h2>

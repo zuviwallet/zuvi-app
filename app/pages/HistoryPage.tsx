@@ -1,7 +1,7 @@
 import { PageHeader } from "../components/ZuviCards";
-import { Spinner } from "../components/Spinner";
+import { Sheet } from "../components/Sheet";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, ExternalLink, History, X } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, ChevronLeft, ExternalLink, RefreshCw } from "lucide-react";
 import { Link } from "react-router-dom";
 import { formatUnits } from "viem";
 import { ChainSelect } from "../components/ChainSelect";
@@ -169,130 +169,124 @@ export function HistoryPage() {
   // If the token list failed, show everything (labelled) rather than hide real tokens.
   const filtered = onChain.filter((item) => showUnverified || listFailed || !isUnverified(item));
   const unverifiedCount = onChain.filter(isUnverified).length;
+  const waiting = !verified || (loading && filtered.length === 0);
+
+  const days = new Map<string, HistoryItem[]>();
+  for (const item of filtered) {
+    const day = new Date(item.timestamp * 1000).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+    days.set(day, [...(days.get(day) ?? []), item]);
+  }
 
   return (
-    <section className="screen history-page page-wide">
+    <section className="account-page">
+      <Link to="/wallet" className="link-btn account-back"><ChevronLeft size={20} />Back to wallet</Link>
+
       <PageHeader title="Transactions">
         <button
           type="button"
-          className="icon-button"
+          className="icon-btn"
           onClick={() => void loadHistory()}
           disabled={!live || loading}
           aria-label="Refresh transactions"
         >
-          <History size={16} />
+          <RefreshCw size={20} />
         </button>
       </PageHeader>
-
-      <Link to="/wallet" className="history-back">← Back to wallet</Link>
 
       {address && <ChainSelect value={chain} onChange={setChain} />}
 
       {!live
-        ? <div className="empty-state">Connect your wallet to view transaction history.</div>
+        ? <div className="empty">Connect your wallet to view transaction history.</div>
         : error
-          ? <p className="error">{error}</p>
+          ? <p className="notice error" role="alert">{error}</p>
           : <>
               {warnings.length > 0 && (
-                <p className="note">
+                <p className="notice">
                   Some transactions may be missing. Try refreshing shortly.
                 </p>
               )}
 
-              {!verified || (loading && items.length === 0)
-                ? <Spinner label="Loading transactions" />
+              {waiting
+                ? <div className="list" role="status" aria-label="Loading transactions">
+                    <div className="skeleton" /><div className="skeleton" /><div className="skeleton" />
+                  </div>
                 : filtered.length === 0
-                  ? loading ? <Spinner label="Loading transactions" /> : <div className="empty-state">No transactions yet.</div>
-                  : <div className="history-cards">
-                      {filtered.map((item) => {
-                        const outgoing = item.from.toLowerCase() === address!.toLowerCase();
+                  ? <div className="empty">No transactions yet.</div>
+                  : [...days].map(([day, rows]) => (
+                      <section key={day}>
+                        <div className="section-head"><h2>{day}</h2></div>
+                        <div className="list">
+                          {rows.map((item) => {
+                            const outgoing = item.from.toLowerCase() === address!.toLowerCase();
+                            const failed = item.status === "failed";
+                            // Only money that really moved, in a known token, is coloured.
+                            const tone = failed || isUnverified(item) ? "" : outgoing ? "out" : "in";
 
-                        return (
-                          <button
-                            type="button"
-                            className="history-card"
-                            key={item.id}
-                            onClick={() => setSelected(item)}
-                          >
-                            <span className="history-direction">
-                              {outgoing ? <ArrowUpRight size={19} /> : <ArrowDownLeft size={19} />}
-                            </span>
-                            <span className="history-description">
-                              <strong>{outgoing ? "Sent" : "Received"} {item.kind === "token" ? item.symbol : getChain(item.chainId).nativeCurrency.symbol}</strong>
-                              <small>{isUnverified(item) ? "Unverified token · " : ""}{item.network} · {new Date(item.timestamp * 1000).toLocaleString()}</small>
-                            </span>
-                            <span className="history-amount">
-                              <strong>{hidden ? "••••" : `${outgoing ? "−" : "+"}${formatAmount(item)}`}</strong>
-                              <small className={item.status === "failed" ? "history-failed" : ""}>
-                                {item.status === "failed" ? "Failed" : "Completed"}
-                              </small>
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>}
+                            return (
+                              <button
+                                type="button"
+                                className="row"
+                                key={item.id}
+                                onClick={() => setSelected(item)}
+                              >
+                                <span className="row-icon">
+                                  {outgoing ? <ArrowUpRight size={20} /> : <ArrowDownLeft size={20} />}
+                                </span>
+                                <span className="row-main">
+                                  {outgoing ? "Sent" : "Received"} {item.kind === "token" ? item.symbol : getChain(item.chainId).nativeCurrency.symbol}
+                                  <small>{isUnverified(item) ? "Unverified token · " : ""}{item.network} · {new Date(item.timestamp * 1000).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}</small>
+                                </span>
+                                <span className="row-end">
+                                  <span className={tone}>{hidden ? "••••" : `${outgoing ? "−" : "+"}${formatAmount(item)}`}</span>
+                                  <small className={failed ? "account-failed" : undefined}>
+                                    {failed ? "Failed" : "Completed"}
+                                  </small>
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    ))}
 
               {verified && !listFailed && unverifiedCount > 0 && (
-                <button type="button" className="link" onClick={() => setShowUnverified((v) => !v)}>
+                <button type="button" className="link-btn" onClick={() => setShowUnverified((v) => !v)}>
                   {showUnverified ? "Hide" : "Show"} unverified tokens ({unverifiedCount})
                 </button>
               )}
             </>}
 
       {selected && (
-        <div className="history-detail-backdrop" onClick={() => setSelected(null)}>
-          <div
-            className="history-detail"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Transaction details"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="section-title">
-              <h2>Transaction details</h2>
-              <button type="button" className="icon-button" onClick={() => setSelected(null)} aria-label="Close details">
-                <X size={18} />
-              </button>
+        // Sheet has no tap-outside close of its own.
+        <div onClick={(event) => { if ((event.target as Element).classList.contains("sheet-backdrop")) setSelected(null); }}>
+          <Sheet title="Transaction details" onClose={() => setSelected(null)}>
+            <div className="account-center">
+              <strong className="amount-xl">{hidden ? "••••" : formatAmount(selected)}</strong>
+              <span className={selected.status === "failed" ? "account-failed" : "account-note"}>
+                {selected.status === "failed" ? "Failed" : "Completed"}
+              </span>
             </div>
 
-            <div className="history-detail-amount">
-              {hidden ? "••••" : formatAmount(selected)}
-            </div>
+            {isUnverified(selected) && <p className="notice error">Unverified token. It may be fake. Do not visit links in its name.</p>}
 
-            {isUnverified(selected) && <p className="error">Unverified token. It may be fake. Do not visit links in its name.</p>}
-
-            <p className="history-detail-status">
-              {selected.status === "failed" ? "Failed" : "Completed"}
-            </p>
-
-            <div className="history-detail-row">
-              <span>Network</span><strong>{selected.network}</strong>
-            </div>
-            <div className="history-detail-row">
-              <span>Type</span><strong>{selected.kind === "native" ? "Native transfer" : "Token transfer"}</strong>
-            </div>
-            <div className="history-detail-row">
-              <span>From</span><strong>{selected.from || "Not available"}</strong>
-            </div>
-            <div className="history-detail-row">
-              <span>To</span><strong>{selected.to || "Not available"}</strong>
-            </div>
-            <div className="history-detail-row">
-              <span>Date</span><strong>{new Date(selected.timestamp * 1000).toLocaleString()}</strong>
-            </div>
-            <div className="history-detail-row">
-              <span>Transaction hash</span><strong className="history-hash">{selected.hash}</strong>
-            </div>
+            <dl className="card account-details">
+              <div><dt>Network</dt><dd>{selected.network}</dd></div>
+              <div><dt>Type</dt><dd>{selected.kind === "native" ? "Native transfer" : "Token transfer"}</dd></div>
+              <div><dt>From</dt><dd>{selected.from || "Not available"}</dd></div>
+              <div><dt>To</dt><dd>{selected.to || "Not available"}</dd></div>
+              <div><dt>Date</dt><dd>{new Date(selected.timestamp * 1000).toLocaleString()}</dd></div>
+              <div><dt>Transaction hash</dt><dd>{selected.hash}</dd></div>
+            </dl>
 
             <a
-              className="history-explorer-link"
+              className="btn block"
               href={`${selected.explorer}/tx/${selected.hash}`}
               target="_blank"
               rel="noreferrer"
             >
-              View on block explorer <ExternalLink size={15} />
+              View on block explorer <ExternalLink size={20} />
             </a>
-          </div>
+          </Sheet>
         </div>
       )}
     </section>

@@ -99,27 +99,27 @@ export function ReferralEarnings({ from }: { from: Address }) {
 
   return (
     <>
-      <div className="balance-card">
-        <div className="referral-head">
-          <span>{loading ? "Checking earnings…" : "Referral earnings"}</span>
+      <div className="hero account-hero">
+        <div className="account-line">
+          <span className="hero-label">{loading ? "Checking earnings…" : "Referral earnings"}</span>
           <AddressChip address={from} />
         </div>
-        <strong>${total.toFixed(2)}</strong>
-        <small>Claim from ${MINIMUM_USD} per network. You pay the network fee.</small>
+        <strong className="amount-xl">${total.toFixed(2).split(".")[0]}<small>.{total.toFixed(2).split(".")[1]}</small></strong>
+        <span className="hero-label">Claim from ${MINIMUM_USD} per network. You pay the network fee.</span>
       </div>
       {networks.map(({ chain, tokens, usd, needsGas, feeUsd, ready }) => (
-        <div className="card" key={chain.id}>
-          <div className="field"><span>{chain.name}</span><span>${usd.toFixed(2)}</span></div>
-          <p className="note">{tokens.map((t) => `${pretty(allBalances[tokenKey(t)] ?? 0n, t.decimals)} ${t.symbol}`).join(", ")}</p>
-          {tokens.length > 0 && <p className="note">
+        <div className="card account-card" key={chain.id}>
+          <div className="account-line"><strong>{chain.name}</strong><strong>${usd.toFixed(2)}</strong></div>
+          <p className="account-note">{tokens.map((t) => `${pretty(allBalances[tokenKey(t)] ?? 0n, t.decimals)} ${t.symbol}`).join(", ")}</p>
+          {tokens.length > 0 && <p className="account-note">
             {!ready ? `$${(MINIMUM_USD - usd).toFixed(2)} more to claim` : needsGas ? "Needs gas from your main wallet" : "Ready to claim"}
             {feeUsd !== undefined && ` · Network fee up to about ${feeUsd < 0.01 ? "$0.01" : `$${feeUsd.toFixed(2)}`}`}
           </p>}
-          {ready && <button type="button" className="primary-button" disabled={busy !== undefined} onClick={() => void claimChain(chain.id)}>
+          {ready && <button type="button" className="btn block" disabled={busy !== undefined} onClick={() => void claimChain(chain.id)}>
             {busy === chain.id ? "Working…" : needsGas ? "Add gas and claim" : "Claim"}
           </button>}
           {status?.chainId === chain.id && (
-            <p className="note" role="status">
+            <p className="account-note" role="status">
               {status.text}{status.hash && <> <a href={explorerUrl(chain.id, `tx/${status.hash}`)} target="_blank" rel="noreferrer">View</a></>}
             </p>
           )}

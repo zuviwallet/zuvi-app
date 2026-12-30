@@ -1,1 +1,34 @@
-/* account */
+/* History and profile */
+.account-page{display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.account-page .page-head,.account-page p.notice{margin:0}
+.account-page>.link-btn{align-self:flex-start}
+.account-back{display:inline-flex;align-items:center;gap:var(--s1);text-decoration:none}
+
+/* History rows and transaction details */
+.account-page .row-main{overflow-wrap:anywhere}
+.account-page .row-end{max-width:55%;overflow-wrap:anywhere}
+.row-end small.account-failed,.account-failed{color:var(--error)}
+.account-center{display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center}
+.account-details{display:flex;flex-direction:column;gap:var(--s3);margin:0}
+.account-details dt{color:var(--muted);font-size:12px;font-weight:700}
+.account-details dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+
+/* Manage account */
+.account-head{display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center;overflow-wrap:anywhere}
+.account-head h2{max-width:100%}
+.account-avatar{position:relative}
+.account-pen{position:absolute;right:-8px;bottom:-4px;border:2px solid var(--bg);cursor:pointer}
+.account-pen:focus-within{outline:2px solid var(--accent-text);outline-offset:2px}
+.account-file{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+.account-danger{color:var(--error)}
+
+/* Invite friends */
+.account-card{display:flex;flex-direction:column;gap:var(--s3)}
+.account-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2)}
+.account-note{margin:0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.account-code{font-size:24px;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.account-hero :focus-visible{outline-color:var(--on-brand)}
+
+/* Terms and privacy text */
+.account-legal{display:flex;flex-direction:column;gap:var(--s5);overflow-wrap:anywhere}
+.account-legal p{margin:var(--s2) 0 0}
