@@ -15,9 +15,7 @@ export interface Market {
   "24h_high": number;
   "24h_low": number;
   "24h_amount": number;
-  /** Set only on community listings, which Orderly does not vet. */
   broker_id?: string | null;
-  display_symbol_name?: string;
   status?: string;
 }
 export interface Candle { time: number; open: number; high: number; low: number; close: number }
@@ -25,7 +23,6 @@ export type Level = [price: number, size: number];
 export interface Book { bids: Level[]; asks: Level[] }
 
 export const coinName = (symbol: string) => symbol.split("_")[1] ?? symbol;
-export const marketName = (m: Market) => m.display_symbol_name || coinName(m.symbol);
 export const change = (m: Market) => (m["24h_open"] ? (m["24h_close"] / m["24h_open"] - 1) * 100 : 0);
 export function price(value: number) {
   if (!Number.isFinite(value)) return "--";
@@ -70,8 +67,9 @@ export function useMarkets() {
   return usePoll("markets", 5000, async (signal) => {
     const body = await get<{ success: boolean; data?: { rows?: Market[] } }>("/v1/public/futures", signal);
     if (!body.success || !body.data?.rows) throw new Error("No markets.");
+    // Markets listed by other brokers are left out.
     return body.data.rows
-      .filter((m) => m.symbol.startsWith("PERP_") && m.status !== "DELISTING")
+      .filter((m) => m.symbol.startsWith("PERP_") && !m.broker_id && m.status !== "DELISTING")
       .sort((a, b) => b["24h_amount"] - a["24h_amount"]);
   });
 }

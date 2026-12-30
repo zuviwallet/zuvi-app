@@ -4,7 +4,7 @@ import { MarketSelect } from "../components/trade/MarketSelect";
 import { OrderBook } from "../components/trade/OrderBook";
 import { TradingAccount } from "../components/trade/TradingAccount";
 import { Spinner } from "../components/Spinner";
-import { compact, marketName, price, useMarkets } from "../utils/orderly-market";
+import { compact, price, useMarkets } from "../utils/orderly-market";
 
 export function TradePage() {
   const { data: markets, failed } = useMarkets();
@@ -18,7 +18,6 @@ export function TradePage() {
       {market ? <>
         <MarketSelect markets={markets!} value={market} onChange={setSymbol} />
         {failed && <p className="note" role="status">Prices may be out of date. Retrying…</p>}
-        {market.broker_id && <p className="note">Community market listed by {market.broker_id}. Orderly does not vet or back it, and it can be thinly traded, restricted or delisted.</p>}
         <dl className="trade-stats">
           <div><dt>Mark</dt><dd>{price(market.mark_price)}</dd></div>
           <div><dt>Index</dt><dd>{price(market.index_price)}</dd></div>
@@ -28,7 +27,7 @@ export function TradePage() {
           <div><dt>24h volume</dt><dd>{compact(market["24h_amount"])}</dd></div>
         </dl>
         <Chart symbol={market.symbol} />
-        <OrderBook symbol={market.symbol} coin={marketName(market)} />
+        <OrderBook symbol={market.symbol} />
       </> : failed ? <p className="note" role="status">Markets could not load. Retrying…</p> : <Spinner label="Loading markets" />}
 
       <TradingAccount />
