@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import { Check, ChevronDown, Globe, Search, X } from "lucide-react";
-import { CHAINS, getChain, tokenKey, type Token } from "../utils/chains";
-import { TokenIcon, ChainIcon } from "./TokenIcon";
+import { Check, ChevronDown, Search, X } from "lucide-react";
+import { getChain, tokenKey, type Token } from "../utils/chains";
+import { TokenIcon } from "./TokenIcon";
+import { ChainSelect } from "./ChainSelect";
 
 const PAGE = 50;
 
@@ -35,126 +36,86 @@ export function TokenSelect({ label, value, onChange, disabled, tokens }:
     <>
       <button
         type="button"
-        className="swap-token-trigger"
+        className="row send-trigger"
         disabled={disabled}
         aria-label={`Choose ${label} asset`}
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
         <TokenIcon token={value} />
-        <span className="swap-token-current">
-          <strong>{value.symbol}</strong>
+        <span className="row-main">
+          {value.symbol}
           <small>{getChain(value.chainId).name}{value.unverified ? " · Unverified" : ""}</small>
         </span>
-        <ChevronDown className="swap-token-chevron" size={19} />
+        <ChevronDown size={20} />
       </button>
 
       {open && (
-        <div className="swap-picker-backdrop" onMouseDown={close}>
+        <div className="sheet-backdrop" onMouseDown={close}>
           <section
-            className="swap-picker"
+            className="sheet send-picker"
             role="dialog"
             aria-modal="true"
             aria-label={`Select ${label} asset`}
             onMouseDown={(e) => e.stopPropagation()}
           >
-            <div className="swap-picker-grip" />
-            <header className="swap-picker-header">
-              <div>
-                <h2>Select asset</h2>
-              </div>
-              <button type="button" className="swap-picker-close" aria-label="Close" onClick={close}>
-                <X size={19} />
+            <header className="section-head">
+              <h2>Select asset</h2>
+              <button type="button" className="icon-btn" aria-label="Close" onClick={close}>
+                <X size={20} />
               </button>
             </header>
 
-            <label className="swap-picker-search">
-              <Search size={18} />
+            <label className="send-search">
+              <Search size={20} />
               <input
                 autoFocus
                 type="search"
+                className="input"
                 placeholder="Search token or paste address"
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setLimit(PAGE); }}
               />
               {query && (
-                <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setLimit(PAGE); }}>
-                  <X size={16} />
+                <button type="button" className="icon-btn" aria-label="Clear search" onClick={() => { setQuery(""); setLimit(PAGE); }}>
+                  <X size={20} />
                 </button>
               )}
             </label>
 
-            <div className="chain-select swap-picker-chain-select">
-              <button
-                type="button"
-                className="chain-pill"
-                aria-expanded={false}
-                onClick={(e) => {
-                  const menu = e.currentTarget.nextElementSibling;
-                  if (menu) {
-                    menu.toggleAttribute("hidden");
-                    e.currentTarget.setAttribute(
-                      "aria-expanded",
-                      String(!menu.hasAttribute("hidden"))
-                    );
-                  }
-                }}
-              >
-                {chain ? <ChainIcon id={chain} /> : <Globe size={18} />}
-                {chain ? getChain(chain).name : "All networks"}
-                <ChevronDown size={14} />
-              </button>
-              <div className="chain-menu" hidden>
-                {[{ id: 0, name: "All networks" }, ...CHAINS.map((c) => ({ id: c.id, name: getChain(c.id).name }))].map((network) => (
-                  <button
-                    key={network.id}
-                    type="button"
-                    aria-pressed={network.id === chain}
-                    onClick={(e) => {
-                      setChain(network.id);
-                      setLimit(PAGE);
-                      const menu = e.currentTarget.parentElement;
-                      menu?.setAttribute("hidden", "");
-                      menu?.previousElementSibling?.setAttribute("aria-expanded", "false");
-                    }}
-                  >
-                    {network.id ? <ChainIcon id={network.id} /> : <Globe size={18} />}
-                    {network.name}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <ChainSelect value={chain} onChange={(id) => { setChain(id); setLimit(PAGE); }} />
 
-            <div className="swap-picker-list">
+            <div className="list">
               {shown.slice(0, limit).map((t) => {
                 const selected = tokenKey(t) === tokenKey(value);
                 return (
                   <button
                     type="button"
                     key={tokenKey(t)}
-                    className={`swap-picker-item${selected ? " selected" : ""}`}
+                    className="row"
+                    aria-pressed={selected}
                     onClick={() => {
                       onChange(t);
                       close();
                     }}
                   >
                     <TokenIcon token={t} />
-                    <span className="swap-picker-token-info">
-                      <strong>{t.symbol}</strong>
+                    <span className="row-main">
+                      {t.symbol}
                       <small>{getChain(t.chainId).name}{t.unverified ? " · Unverified" : ""}</small>
                     </span>
-                    {selected && <Check className="swap-picker-check" size={19} />}
+                    {selected && <Check size={20} />}
                   </button>
                 );
               })}
               {shown.length > limit && (
-                <button type="button" className="secondary-button" onClick={() => setLimit((n) => n + PAGE)}>
+                <button type="button" className="btn block" onClick={() => setLimit((n) => n + PAGE)}>
                   Show more
                 </button>
               )}
               {shown.length === 0 && (
-                <div className="swap-picker-empty">
-                  <Search size={25} />
+                <div className="empty send-empty">
+                  <Search size={20} />
                   <strong>No assets found</strong>
                   <span>Try another token name or network.</span>
                 </div>

@@ -27,11 +27,13 @@ export function ImportSheet({ onClose }: { onClose(): void }) {
 
   return (
     <Sheet title="Import wallet" onClose={onClose}>
-      <label className="field" htmlFor="import-key">Private key</label>
-      <input id="import-key" type="password" className="text-input" autoComplete="off" spellCheck={false} value={key} disabled={busy} onChange={(e) => setKey(e.target.value)} />
-      <p className="note">Only import a key you own. Zuvi support will never ask for it.</p>
-      {failed && <p className="error">Import failed. Check the key. You can only import one wallet.</p>}
-      <button type="button" className="primary-button" disabled={!valid || busy} onClick={submit}>{busy ? <Spinner label="Importing" /> : "Import wallet"}</button>
+      <div className="field">
+      <label className="label" htmlFor="import-key">Private key</label>
+      <input id="import-key" type="password" className="input" autoComplete="off" spellCheck={false} value={key} disabled={busy} onChange={(e) => setKey(e.target.value)} />
+      </div>
+      <p className="notice">Only import a key you own. Zuvi support will never ask for it.</p>
+      {failed && <p className="notice error">Import failed. Check the key. You can only import one wallet.</p>}
+      <button type="button" className="btn primary block" disabled={!valid || busy} onClick={submit}>{busy ? <Spinner label="Importing" /> : "Import wallet"}</button>
     </Sheet>
   );
 }

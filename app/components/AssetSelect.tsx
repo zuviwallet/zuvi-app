@@ -11,26 +11,26 @@ export function AssetSelect({ tokens, balances, value, onChange, disabled }:
   const q = query.trim().toLowerCase();
   const shown = tokens.filter((t) => `${t.symbol} ${getChain(t.chainId).name}`.toLowerCase().includes(q));
   const row = (t: Token) => <>
-    <TokenIcon token={t} /><span><strong>{t.symbol}</strong><small>{getChain(t.chainId).name}</small></span>
-    <span className="asset-amount">{pretty(balances[tokenKey(t)] ?? 0n, t.decimals)}</span>
+    <TokenIcon token={t} /><span className="row-main">{t.symbol}<small>{getChain(t.chainId).name}</small></span>
+    <span className="row-end">{pretty(balances[tokenKey(t)] ?? 0n, t.decimals)}</span>
   </>;
 
   return (
-    <div className="asset-select">
-      <button type="button" className="asset-row asset-current" disabled={disabled} aria-expanded={open}
+    <div className="send-select">
+      <button type="button" className="row send-trigger" disabled={disabled} aria-expanded={open}
         onClick={() => { setOpen(!open); setQuery(""); }}>
-        {row(value)}<ChevronDown size={16} />
+        {row(value)}<ChevronDown size={20} />
       </button>
-      {open && !disabled && <div className="asset-menu">
-        <input className="text-input" placeholder="Search coin or network" aria-label="Search assets" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <div className="asset-options">
+      {open && !disabled && <div className="send-select">
+        <input className="input" placeholder="Search coin or network" aria-label="Search assets" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <div className="list send-options">
           {shown.map((t) => (
-            <button key={tokenKey(t)} type="button" className="asset-row" aria-pressed={tokenKey(t) === tokenKey(value)}
+            <button key={tokenKey(t)} type="button" className="row" aria-pressed={tokenKey(t) === tokenKey(value)}
               onClick={() => { onChange(t); setOpen(false); }}>
               {row(t)}
             </button>
           ))}
-          {shown.length === 0 && <p className="note">No match.</p>}
+          {shown.length === 0 && <p className="notice">No match.</p>}
         </div>
       </div>}
     </div>

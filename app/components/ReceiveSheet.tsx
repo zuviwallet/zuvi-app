@@ -12,10 +12,10 @@ export function ReceiveSheet({ address, onClose }: { address: Address; onClose()
   }
   return (
     <Sheet title="Receive" onClose={onClose}>
-      <div className="qr"><QRCodeSVG value={address} size={184} marginSize={2} /></div>
-      <p className="address">{address}</p>
-      <button type="button" className="primary-button" onClick={copy}>{copied ? <Check size={16} /> : <Copy size={16} />} {copied ? "Copied" : "Copy address"}</button>
-      <p className="note">Only send on {CHAINS.map((c) => c.name).join(", ")}. Funds sent from Tron, Solana or Bitcoin will be lost.</p>
+      <div className="send-qr"><QRCodeSVG value={address} size={184} marginSize={2} /></div>
+      <p className="send-address">{address}</p>
+      <button type="button" className="btn primary block" onClick={copy}>{copied ? <Check size={20} /> : <Copy size={20} />} {copied ? "Copied" : "Copy address"}</button>
+      <p className="notice">Only send on {CHAINS.map((c) => c.name).join(", ")}. Funds sent from Tron, Solana or Bitcoin will be lost.</p>
     </Sheet>
   );
 }

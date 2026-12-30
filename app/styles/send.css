@@ -1,1 +1,39 @@
-/* send */
+/* Send, receive and selectors */
+.sheet>*{flex:none}
+.sheet p.notice,.send-gas,.send-address,.send-warning p{margin:0}
+.send-line{display:flex;gap:var(--s2)}
+.send-line .input{flex:1}
+.send-line .btn{flex:none}
+.send-between{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2);min-height:44px}
+.send-between .link-btn{margin-left:var(--s3)}
+.send-qr{display:flex;align-self:center;padding:var(--s3);border-radius:var(--r-md);background:var(--on-brand)}
+.send-address{text-align:center;font-weight:700;overflow-wrap:anywhere}
+.send-warning{display:flex;gap:var(--s3)}
+.send-warning svg{flex:none}
+.send-warning strong{display:block}
+.send-check{display:flex;align-items:center;gap:var(--s3);min-height:44px}
+.send-check input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--zuvi-maroon)}
+.send-gas .link-btn{display:block}
+
+/* Asset, token and network selectors */
+.send-select,.send-chain{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.send-options{max-height:264px;overflow:auto}
+.send-options>*{flex:none}
+.row[aria-pressed="true"]{outline:2px solid var(--accent-text);outline-offset:-2px}
+.card .send-trigger,.card .send-select .row{background:var(--raised)}
+.send-chip{display:inline-flex;align-items:center;gap:var(--s2)}
+.send-chain>.send-chip{align-self:flex-start}
+.sheet.send-picker{height:90dvh}
+.send-search{position:relative;display:block}
+.send-search>svg{position:absolute;top:50%;left:var(--s4);transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.send-search .input{padding:0 var(--s6) 0 calc(var(--s6) + var(--s4))}
+.send-search .input::-webkit-search-cancel-button{display:none}
+.send-search .icon-btn{position:absolute;top:4px;right:4px;background:none}
+.send-empty{display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
+
+/* QR scanner: covers the whole screen, above the sheet. */
+.send-scanner{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:var(--bg)}
+.send-scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.send-guide{position:relative;width:min(70vw,280px);aspect-ratio:1;border:3px solid var(--on-brand);border-radius:var(--r-lg);outline:100vmax solid var(--scrim)}
+.send-scanner .icon-btn{position:absolute;top:max(var(--s4),env(safe-area-inset-top));right:var(--s4)}
+.send-scanner .notice{position:absolute;right:var(--s4);bottom:max(var(--s5),env(safe-area-inset-bottom));left:var(--s4);margin:0;text-align:center}
