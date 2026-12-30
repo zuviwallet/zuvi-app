@@ -43,7 +43,7 @@ async function get<T>(path: string, signal: AbortSignal): Promise<T> {
 }
 
 /** Loads now and then every `ms`. `failed` means what is shown may be old. Data never carries over to another key. */
-function usePoll<T>(key: string, ms: number, load: (signal: AbortSignal) => Promise<T>) {
+export function usePoll<T>(key: string, ms: number, load: (signal: AbortSignal) => Promise<T>) {
   const [state, setState] = useState<{ key: string; data?: T; failed: boolean }>({ key, failed: false });
   useEffect(() => {
     const abort = new AbortController();
@@ -72,6 +72,17 @@ export function useMarkets() {
       .filter((m) => m.symbol.startsWith("PERP_") && !m.broker_id && m.status !== "DELISTING")
       .sort((a, b) => b["24h_amount"] - a["24h_amount"]);
   });
+}
+
+export interface Rules { symbol: string; base_tick: number; base_min: number; base_max: number; quote_tick: number; min_notional: number; base_imr: number }
+
+export function useRules(symbol: string) {
+  const state = usePoll("rules", 600000, async (signal) => {
+    const body = await get<{ success: boolean; data?: { rows?: Rules[] } }>("/v1/public/info", signal);
+    if (!body.success || !body.data?.rows) throw new Error("No market rules.");
+    return body.data.rows;
+  });
+  return state.data?.find((r) => r.symbol === symbol);
 }
 
 export const INTERVALS = [

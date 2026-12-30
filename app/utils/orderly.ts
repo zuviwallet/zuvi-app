@@ -47,9 +47,11 @@ export const isTradingEnabled = (address: Address, client: WalletClient) =>
   inTurn(async () => enabled(await select(address, client)));
 
 /** Runs a task against the selected wallet's enabled account. */
-export const withAccount = <T>(address: Address, client: WalletClient, task: (account: Account) => Promise<T>) =>
+export const withAccount = <T>(address: Address, client: WalletClient, task: (account: Account) => Promise<T>, reuse = false) =>
   inTurn(async () => {
-    const current = await select(address, client);
+    // Order calls reuse an already selected account. Anything the wallet signs selects it afresh.
+    const kept = getAccount();
+    const current = reuse && kept.stateValue.address === address && enabled(kept) ? kept : await select(address, client);
     if (!enabled(current)) throw new Error("Enable trading again.");
     return task(current);
   });

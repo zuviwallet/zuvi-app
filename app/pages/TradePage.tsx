@@ -30,8 +30,7 @@ export function TradePage() {
         <OrderBook symbol={market.symbol} />
       </> : failed ? <p className="note" role="status">Markets could not load. Retrying…</p> : <Spinner label="Loading markets" />}
 
-      <TradingAccount />
-      <p className="note">Placing orders is coming soon.</p>
+      <TradingAccount market={market} stale={failed} />
     </section>
   );
 }
