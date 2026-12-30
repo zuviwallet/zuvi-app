@@ -17,6 +17,7 @@ export interface Market {
   "24h_amount": number;
   broker_id?: string | null;
   status?: string;
+  open_interest?: number;
 }
 export interface Candle { time: number; open: number; high: number; low: number; close: number }
 export type Level = [price: number, size: number];
@@ -74,15 +75,18 @@ export function useMarkets() {
   });
 }
 
-export interface Rules { symbol: string; base_tick: number; base_min: number; base_max: number; quote_tick: number; min_notional: number; base_imr: number }
+export interface Rules { symbol: string; base_tick: number; base_min: number; base_max: number; quote_tick: number; min_notional: number; base_imr: number; created_time?: number }
 
-export function useRules(symbol: string) {
+export function useRuleList() {
   const state = usePoll("rules", 600000, async (signal) => {
     const body = await get<{ success: boolean; data?: { rows?: Rules[] } }>("/v1/public/info", signal);
     if (!body.success || !body.data?.rows) throw new Error("No market rules.");
     return body.data.rows;
   });
-  return state.data?.find((r) => r.symbol === symbol);
+  return state.data;
+}
+export function useRules(symbol: string) {
+  return useRuleList()?.find((r) => r.symbol === symbol);
 }
 
 export const INTERVALS = [

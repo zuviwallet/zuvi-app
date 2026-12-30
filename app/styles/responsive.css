@@ -15,6 +15,10 @@
 
 /* Tablets */
 @media (min-width:700px){
+  .market-menu{width:min(640px,calc(100vw - 48px))}
+  .market-row{font-size:13px}
+  .market-row>:last-child{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr))}
+  .market-row .col-interest{display:block}
   .app-frame{max-width:640px}
   .page-content{padding-top:40px}
   .screen{max-width:480px;margin:0 auto}
