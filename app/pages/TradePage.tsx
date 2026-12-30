@@ -7,7 +7,7 @@ import { MarketSelect } from "../components/trade/MarketSelect";
 import { OrderBook } from "../components/trade/OrderBook";
 import { TradingAccount } from "../components/trade/TradingAccount";
 import { Spinner } from "../components/Spinner";
-import { compact, price, useMarkets } from "../utils/orderly-market";
+import { change, coinName, compact, price, useMarkets } from "../utils/orderly-market";
 
 const DESKTOP = "(min-width: 1024px)";
 
@@ -48,14 +48,18 @@ export function TradePage() {
       {market && <>
         <div className="trade-head">
           <MarketSelect markets={markets!} value={market} onChange={setSymbol} />
-          <dl className="trade-stats">
-            <div><dt>Mark</dt><dd>{price(market.mark_price)}</dd></div>
-            <div><dt>Index</dt><dd>{price(market.index_price)}</dd></div>
-            <div><dt>Est. funding</dt><dd>{(market.est_funding_rate * 100).toFixed(4)}%</dd></div>
-            <div><dt>24h high</dt><dd>{price(market["24h_high"])}</dd></div>
-            <div><dt>24h low</dt><dd>{price(market["24h_low"])}</dd></div>
-            <div><dt>24h volume</dt><dd>{compact(market["24h_amount"])}</dd></div>
-          </dl>
+          <div className="balance-card trade-hero">
+            <span>{coinName(market.symbol)} mark price</span>
+            <strong>{price(market.mark_price)}</strong>
+            <span>{change(market) >= 0 ? "+" : ""}{change(market).toFixed(2)}% in 24h</span>
+            <div className="balance-meta">
+              <span className="balance-chip">Index {price(market.index_price)}</span>
+              <span className="balance-chip">Funding {(market.est_funding_rate * 100).toFixed(4)}%</span>
+              <span className="balance-chip">High {price(market["24h_high"])}</span>
+              <span className="balance-chip">Low {price(market["24h_low"])}</span>
+              <span className="balance-chip">Vol {compact(market["24h_amount"])}</span>
+            </div>
+          </div>
         </div>
         {failed && <p className="note" role="status">Prices may be out of date. Retrying…</p>}
       </>}

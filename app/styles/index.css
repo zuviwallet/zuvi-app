@@ -814,3 +814,15 @@ body.dark .trade-up{color:#4FD1A0}
   .markets-layout .market-row{border-radius:0;border-bottom:1px solid var(--line);font-size:13px}
   .markets-layout .market-row>:last-child{padding:13px 6px 13px 0}
 }
+/* Trade and Portfolio: same summary card, headings, cards and buttons as the Wallet screen. */
+.trade-hero{margin:14px 0}
+.trade-title{font-size:var(--text-lg);font-weight:800;letter-spacing:-.02em;margin:24px 0 10px}
+.trade-screen .swap-box,.trade-page .swap-box,.trade-screen .swap-group,.trade-page .swap-group{border:1px solid var(--line);border-radius:var(--radius-surface)}
+.trade-screen .swap-group,.trade-page .swap-group{margin-bottom:10px}
+.trade-action{border:0;background:var(--surface);padding:13px;font-size:var(--text-sm);font-weight:800}
+.trade-level{padding:4px 0}
+@media (min-width:1024px){
+  .trade-head .trade-hero{margin:0 0 16px}
+  .trade-layout{column-gap:20px}
+  .trade-main{gap:16px}
+}
