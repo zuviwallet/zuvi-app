@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Spinner } from "../Spinner";
 import { INTERVALS, price, useCandles } from "../../utils/orderly-market";
 
@@ -6,6 +7,15 @@ const WIDTH = 360, HEIGHT = 200;
 
 export function Chart({ symbol }: { symbol: string }) {
   const [interval, setIntervalChoice] = useState(INTERVALS.find((i) => i.label === "15m")!);
+  const [open, setOpen] = useState(false);
+  const picker = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    // A tap anywhere else closes the list.
+    const outside = (e: PointerEvent) => { if (!picker.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
   const { data: candles, failed } = useCandles(symbol, interval);
   const high = candles?.length ? Math.max(...candles.map((c) => c.high)) : 0;
   const low = candles?.length ? Math.min(...candles.map((c) => c.low)) : 0;
@@ -14,8 +24,15 @@ export function Chart({ symbol }: { symbol: string }) {
 
   return (
     <div className="swap-box trade-panel">
-      <div className="trade-intervals" role="group" aria-label="Chart interval">
-        {INTERVALS.map((i) => <button key={i.label} type="button" aria-pressed={i === interval} onClick={() => setIntervalChoice(i)}>{i.label}</button>)}
+      <div className="chain-select interval-select" ref={picker}>
+        <button type="button" className="chain-pill" aria-expanded={open} aria-label={`Chart interval: ${interval.label}`} onClick={() => setOpen(!open)}>
+          {interval.label}<ChevronDown size={14} />
+        </button>
+        {open && <div className="chain-menu">
+          {INTERVALS.filter((i) => i !== interval).map((i) => (
+            <button key={i.label} type="button" onClick={() => { setIntervalChoice(i); setOpen(false); }}>{i.label}</button>
+          ))}
+        </div>}
       </div>
       {candles?.length ? <>
         <div className="trade-scale"><span>High {price(high)}</span><span>Low {price(low)}</span></div>
