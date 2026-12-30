@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Minus, Plus } from "lucide-react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { ChevronDown } from "lucide-react";
 import { Spinner } from "../Spinner";
 import { INTERVALS, price, useCandles } from "../../utils/orderly-market";
 
@@ -35,6 +35,21 @@ export function Chart({ symbol }: { symbol: string }) {
   const [shown, setShown] = useState(60);
   const [plot, setPlot] = useState<SVGSVGElement | null>(null);
   const candles = all?.slice(-shown);
+  // Vertical stretch set by dragging the price scale: 1 fits the candles, more squashes them.
+  const [squash, setSquash] = useState(1);
+  useEffect(() => { setSquash(1); }, [symbol, interval]);
+
+  // Dragging a scale works like TradingView: price scale up or down, time scale left or right.
+  const grab = useRef({ at: 0, from: 0 });
+  const dragScale = (axis: "clientX" | "clientY", value: number, apply: (from: number, moved: number) => void) => ({
+    onPointerDown: (e: ReactPointerEvent<HTMLDivElement>) => {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      grab.current = { at: e[axis], from: value };
+    },
+    onPointerMove: (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) apply(grab.current.from, e[axis] - grab.current.at);
+    }
+  });
   const zoom = (factor: number) => setShown((n) => clamp(n * factor));
 
   // Mouse wheel and two-finger pinch. Added by hand so the page does not scroll or zoom instead.
@@ -68,7 +83,9 @@ export function Chart({ symbol }: { symbol: string }) {
 
   const high = candles?.length ? Math.max(...candles.map((c) => c.high)) : 0;
   const low = candles?.length ? Math.min(...candles.map((c) => c.low)) : 0;
-  const y = (v: number) => 4 + ((high - v) / (high - low || 1)) * (HEIGHT - 8);
+  const middle = (high + low) / 2, half = ((high - low || 1) / 2) * squash;
+  const ceiling = middle + half, floor = middle - half;
+  const y = (v: number) => 4 + ((ceiling - v) / (ceiling - floor)) * (HEIGHT - 8);
   const step = WIDTH / (candles?.length || 1);
   const last = candles?.length ? candles[candles.length - 1] : undefined;
   const top = (v: number) => `${(y(v) / HEIGHT) * 100}%`;
@@ -84,16 +101,10 @@ export function Chart({ symbol }: { symbol: string }) {
             <button key={i.label} type="button" onClick={() => { setIntervalChoice(i); setOpen(false); }}>{i.label}</button>
           ))}
         </div>}
-        <div className="chart-zoom">
-          <button type="button" className="chain-pill" aria-label="Zoom out" disabled={shown >= MAX_SHOWN} onClick={() => zoom(1.4)}><Minus size={14} /></button>
-          <button type="button" className="chain-pill" aria-label="Zoom in" disabled={shown <= MIN_SHOWN} onClick={() => zoom(1 / 1.4)}><Plus size={14} /></button>
-        </div>
       </div>
       {candles?.length && last ? <>
-        <div className="trade-scale"><span>High {price(high)}</span><span>Low {price(low)}</span></div>
         <div className="chart-body">
         <svg ref={setPlot} className="trade-chart" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={`${interval.label} price chart. Last close ${price(last.close)}`}>
-          {TICKS.map((t) => <line key={t} className="chart-grid" x1={0} x2={WIDTH} y1={y(high - (high - low) * t)} y2={y(high - (high - low) * t)} />)}
           {candles.map((c, i) => {
             const x = i * step + step / 2;
             return <g key={c.time} className={c.close < c.open ? "trade-down" : "trade-up"}>
@@ -103,12 +114,14 @@ export function Chart({ symbol }: { symbol: string }) {
           })}
           <line className={`chart-last ${last.close < last.open ? "trade-down" : "trade-up"}`} x1={0} x2={WIDTH} y1={y(last.close)} y2={y(last.close)} />
         </svg>
-        <div className="chart-axis" aria-hidden="true">
-          {TICKS.map((t) => { const v = high - (high - low) * t; return <span key={t} style={{ top: top(v) }}>{price(v)}</span>; })}
-          <b className={last.close < last.open ? "trade-down" : "trade-up"} style={{ top: top(last.close) }}><span>{price(last.close)}</span></b>
+        <div className="chart-axis" aria-hidden="true" onDoubleClick={() => setSquash(1)}
+          {...dragScale("clientY", squash, (from, moved) => setSquash(Math.min(10, Math.max(0.2, from * Math.exp(moved / 120)))))}>
+          {TICKS.map((t) => { const v = ceiling - (ceiling - floor) * t; return <span key={t} style={{ top: top(v) }}>{price(v)}</span>; })}
+          {last.close <= ceiling && last.close >= floor && <b className={last.close < last.open ? "trade-down" : "trade-up"} style={{ top: top(last.close) }}><span>{price(last.close)}</span></b>}
         </div>
         </div>
-        <div className="chart-times" aria-hidden="true">
+        <div className="chart-times" aria-hidden="true" onDoubleClick={() => setShown(60)}
+          {...dragScale("clientX", shown, (from, moved) => setShown(clamp(from * Math.exp(moved / 150))))}>
           {TIME_TICKS.map((t) => { const c = candles[Math.floor(t * candles.length)]; return <span key={t} style={{ left: `${t * 100}%` }}>{timeLabel(c.time, interval.seconds)}</span>; })}
         </div>
       </> : candles ? <p className="note">No chart data yet.</p> : failed ? <p className="note">The chart could not load. Retrying…</p> : <Spinner label="Loading chart" />}
