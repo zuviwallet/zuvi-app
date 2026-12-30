@@ -21,3 +21,6 @@
 .swap-back{display:inline-flex;align-self:flex-start;align-items:center;gap:var(--s1)}
 .swap-end{display:flex;align-items:center;justify-content:flex-end;gap:var(--s1);min-width:0;max-width:60%;overflow-wrap:anywhere}
 .swap-end svg{flex:none}
+/* The amount panels are the only boxed blocks: one box each, with no box inside for the number. */
+.card.swap-panel{padding:var(--s4);border:0;border-radius:var(--r-lg);background:var(--surface)}
+.swap-panel .swap-input{padding-inline:0;border-color:transparent;background:none}
