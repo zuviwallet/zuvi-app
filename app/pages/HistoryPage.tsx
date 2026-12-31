@@ -222,7 +222,7 @@ export function HistoryPage() {
                               <small>{isUnverified(item) ? "Unverified token · " : ""}{item.network} · {new Date(item.timestamp * 1000).toLocaleString()}</small>
                             </span>
                             <span className="history-amount">
-                              <strong>{hidden ? "••••" : `${outgoing ? "−" : "+"}${formatAmount(item)}`}</strong>
+                              <strong className={item.status === "failed" ? undefined : outgoing ? "money-out" : "money-in"}>{hidden ? "••••" : `${outgoing ? "−" : "+"}${formatAmount(item)}`}</strong>
                               <small className={item.status === "failed" ? "history-failed" : ""}>
                                 {item.status === "failed" ? "Failed" : "Completed"}
                               </small>
