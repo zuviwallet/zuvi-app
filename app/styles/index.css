@@ -62,9 +62,6 @@ a {
   outline: none;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 24%, transparent);
 }
-.amount:focus-visible {
-  border-radius: 12px;
-}
 .app-frame {
   max-width: 480px;
   min-height: 100svh;
@@ -199,16 +196,6 @@ h1 {
 .text-input {
   width:100%;
 }
-.amount {
-  width: 100%;
-  margin-top: 10px;
-  background: transparent;
-  border: 0;
-  font-size: 28px;
-  font-weight: 600;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
 .flip-button {
   display: grid;
   place-items: center;
@@ -235,42 +222,6 @@ h1 {
   border:0;
   background:var(--text);
   color:var(--bg);
-}
-.segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  margin-bottom: 16px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-.segmented button {
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  padding: 11px;
-  font-weight: 600;
-  font-size: 13px;
-}
-.segmented button[aria-pressed="true"] {
-  background: var(--text);
-  color: var(--bg);
-}
-.details {
-  margin: 14px 0 0;
-}
-.details div {
-  display: flex;
-  justify-content: space-between;
-  padding: 5px 0;
-}
-.details dt {
-  color: var(--muted);
-}
-.details dd {
-  margin: 0;
 }
 .note,
 .error {
@@ -331,7 +282,7 @@ h1 {
   margin: 20px 0;
 }
 .qr svg {
-  border-radius: 12px;
+  border-radius:24px;
 }
 .address {
   font-family: ui-monospace, monospace;
@@ -386,10 +337,11 @@ h1 {
   width: 100%;
   padding: 12px 14px;
   border: 0;
-  border-radius: 12px;
   background: none;
   font-size: 14px;
   text-align: left;
+  border-radius:999px;
+  min-height:48px;
 }
 .asset-row small {
   display: block;
@@ -401,14 +353,14 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 .asset-current {
-  border: 1px solid var(--line);
-  background: var(--bg);
+  border:0;
+  background:var(--surface);
 }
 .asset-menu {
   margin-top: 8px;
   padding: 8px;
-  border: 1px solid var(--line);
   background: var(--surface);
+  border:0;
 }
 .asset-options {
   display: flex;
@@ -425,11 +377,13 @@ h1 {
   margin-left: 8px;
   border: 0;
   border-radius: 999px;
-  padding: 3px 10px;
   background: var(--text);
   color: var(--bg);
   font-size: 11px;
   font-weight: 600;
+  min-height:44px;
+  margin:-12px 0 -12px 8px;
+  padding:0 16px;
 }
 .chain-select {
   position: relative;
@@ -849,18 +803,19 @@ h1 {
 }
 .scan-button {
   flex-shrink: 0;
-  padding: 0 14px;
-  border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text);
   font-size: 12px;
   font-weight: 600;
+  min-height:48px;
+  padding:0 20px;
+  border:0;
 }
 .qr-scanner {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: #000;
+  background:var(--hero);
 }
 .qr-scanner-video {
   width: 100%;
@@ -874,10 +829,10 @@ h1 {
   translate: -50% -50%;
   width: min(68vw, 60vh, 280px);
   aspect-ratio: 1;
-  border: 3px solid #fff;
   border-radius: 24px;
-  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55);
   pointer-events: none;
+  border:3px solid var(--hero-text);
+  box-shadow:0 0 0 100vmax var(--scrim);
 }
 .qr-scanner-close {
   position: absolute;
@@ -889,8 +844,8 @@ h1 {
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
+  background:var(--scrim);
+  color:var(--hero-text);
 }
 .qr-scanner-error {
   position: absolute;
@@ -899,11 +854,11 @@ h1 {
   bottom: max(32px, env(safe-area-inset-bottom));
   margin: 0;
   padding: 12px 16px;
-  border-radius: 14px;
   background: var(--bg);
   color: var(--error);
   text-align: center;
   font-size: 13px;
+  border-radius:24px;
 }
 /* Zuvi custom swap asset picker */
 .swap-token-trigger {
@@ -962,10 +917,8 @@ h1 {
   align-items: flex-end;
   justify-content: center;
   padding: 12px;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
   animation: swap-picker-fade 0.18s ease-out;
+  background:var(--scrim);
 }
 .swap-picker {
   display: flex;
@@ -973,14 +926,13 @@ h1 {
   width: 100%;
   max-width: 480px;
   max-height: min(82svh, 760px);
-  padding: 10px 18px 18px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 27px;
   background: var(--bg);
   color: var(--text);
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.28);
   animation: swap-picker-rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border:0;
+  border-radius:24px;
+  padding:12px 16px 16px;
 }
 .swap-picker-grip {
   width: 38px;
@@ -1008,24 +960,24 @@ h1 {
 .swap-picker-close {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
   flex-shrink: 0;
   padding: 0;
-  border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--surface);
   color: var(--text);
+  width:44px;
+  height:44px;
+  border:0;
 }
 .swap-picker-search {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 49px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
   background: var(--surface);
   color: var(--muted);
+  min-height:48px;
+  padding:0 20px;
+  border:1px solid transparent;
 }
 .swap-picker-search:focus-within {
   border-color: var(--text);
@@ -1038,7 +990,7 @@ h1 {
   outline: 0;
   background: transparent;
   color: var(--text);
-  font-size: 13px;
+  font-size:16px;
 }
 .swap-picker-search button {
   display: grid;
@@ -1082,8 +1034,8 @@ h1 {
 }
 .swap-picker-item:hover,
 .swap-picker-item.selected {
-  border-radius: 13px;
   background: var(--surface);
+  border-radius:24px;
 }
 .swap-picker-item .token-icon {
   width: 39px;
@@ -1143,11 +1095,9 @@ h1 {
 }
 @media (min-width: 600px) {
   .swap-picker-backdrop {
-    align-items: center;
-  }
-  .swap-picker {
-    border-radius: 27px;
-  }
+  align-items: center;
+}
+
 }
 @media (prefers-reduced-motion: reduce) {
   .swap-picker-backdrop,
@@ -1184,8 +1134,8 @@ h1 {
 }
 .swap-box {
   background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 18px 16px;
+  border:0;
+  padding:24px;
 }
 .swap-box-row {
   display: flex;
@@ -1296,13 +1246,14 @@ h1 {
   font-size: 11px;
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 6px;
   padding: 1px 6px;
+  border-radius:999px;
 }
 .swap-group {
   background: var(--surface);
   margin-top: 12px;
-  padding: 4px 16px;
+  border:0;
+  padding:4px 24px;
 }
 .swap-row {
   display: flex;
@@ -1335,9 +1286,9 @@ h1 {
   margin: 10px 0;
   padding: 16px;
   text-align: left;
-  border: 1px solid var(--line);
   background: var(--surface);
   font-size: 13px;
+  border:1px solid transparent;
 }
 .swap-option span {
   color: var(--muted);
@@ -1793,11 +1744,10 @@ h1,h2,h3{line-height:1.2;text-wrap:balance}
 h1{font-size:var(--text-xl);font-weight:600;letter-spacing:-.03em}
 .section-title h2,.sheet-head h2,.swap-picker-header h2{font-size:var(--text-lg);font-weight:600;letter-spacing:-.02em}
 .token-list span,.manage-name,.manage-amount{font-size:var(--text-md)}
-.token-list small,.manage-list small,.asset-row small,.history-card small,.swap-picker-token-info small,
-.swap-picker-networks button,.swap-picker-count,.history-hash{font-size:var(--text-xs)}
-.note,.error,.details,.link{font-size:var(--text-sm)}
+.token-list small,.manage-list small,.asset-row small,.history-card small,.swap-picker-token-info small,.swap-picker-count,.history-hash{font-size:var(--text-xs)}
+.note,.error,.link{font-size:var(--text-sm)}
 .card,.swap-box,.swap-group,.info-list,.profile-card{border-radius:var(--radius-surface)}
-.swap-group{border:1px solid var(--line)}
+
 .scan-button,.history-explorer-link,.swap-picker-search,.swap-token-trigger{border-radius:var(--radius-control)}
 .swap-option,.history-card,.asset-menu,.warning,.error,.empty-state{border-radius:var(--radius-surface)}
 .token-list a{align-items:center;gap:12px;padding:14px 8px}
@@ -1852,3 +1802,5 @@ button:not(:disabled):not(.card-handle):active,.asset-actions a:active,.nav-item
 .asset-hero strong{font-size:36px;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .info-list{margin:0;padding:4px 24px;border-radius:24px;background:var(--surface);font-size:13px}
 .history-link{display:flex;justify-content:center;align-items:center;gap:6px;min-height:48px;margin-top:10px;padding:0 20px;border-radius:999px;color:var(--text);text-decoration:none;font-size:13px;font-weight:600}
+
+.swap-box .asset-current,.swap-group .asset-current{background:var(--bg)}

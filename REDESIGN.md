@@ -86,7 +86,7 @@ Do one phase at a time. Give a short plan and wait for "go".
 | 1 | Foundation: branch, colours, font, radius, spacing, logo, favicon, Privy accent | No maroon, green or Manrope remains | Done, not typechecked, built or viewed. --line is a 10% ink tint (confirm). polish.css merge moves to phase 2 |
 | 2 | Shared parts: header, bottom bar, buttons, inputs, sheets, side menu, messages | Every tab and pop-up matches | Done, not viewed |
 | 3 | Wallet screen: balance card, actions, coin list, asset details | Hide balance still works | Done. Actions moved into the hero card. Hide balance not tested |
-| 4 | Send, Receive, Swap, Trade, Buy | Every form and picker works | Not started |
+| 4 | Send, Receive, Swap, Trade, Buy | Every form and picker works | Done, not viewed. Send, swap and buy not tested |
 | 5 | History, Profile, security, referrals, terms, empty/loading/error states | No old style left | Not started |
 | 6 | Phone install | Installs on a real Android and iPhone; login tested | Code added (done before phases 3 to 5). Not tested on a phone, login not tested |
 | 7 | Final check, update `README.md` design section and file map, merge | Owner approves | Not started |
