@@ -14,6 +14,7 @@
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
+    "@fontsource/instrument-sans": "^6.0.1",
     "@lifi/sdk": "^4.17.0",
     "@lifi/sdk-provider-ethereum": "^4.6.0",
     "@privy-io/react-auth": "^3.54.0",

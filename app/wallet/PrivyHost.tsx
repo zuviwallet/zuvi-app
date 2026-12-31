@@ -115,7 +115,7 @@ function PrivyHost({ dark, onWallet }: { dark: boolean; onWallet(wallet: Wallet)
       appId={config.VITE_PRIVY_APP_ID}
       config={{
         loginMethods,
-        appearance: { theme: dark ? "dark" : "light", accentColor: "#800000", logo: "/brand/zuvi-favicon.svg" },
+        appearance: { theme: dark ? "dark" : "light", accentColor: dark ? "#F5F5F5" : "#0E0E0E", logo: "/brand/zuvi-favicon.svg" },
         supportedChains: CHAINS,
         defaultChain: CHAINS[0],
         embeddedWallets: { ethereum: { createOnLogin: "users-without-wallets" } }

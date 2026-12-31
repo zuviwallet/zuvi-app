@@ -84,7 +84,7 @@ Do one phase at a time. Give a short plan and wait for "go".
 
 | # | Phase | Done when | Status |
 |---|---|---|---|
-| 1 | Foundation: branch, colours, font, radius, spacing, logo, favicon, Privy accent | No maroon, green or Manrope remains | Not started |
+| 1 | Foundation: branch, colours, font, radius, spacing, logo, favicon, Privy accent | No maroon, green or Manrope remains | Done, not typechecked, built or viewed. --line is a 10% ink tint (confirm). polish.css merge moves to phase 2 |
 | 2 | Shared parts: header, bottom bar, buttons, inputs, sheets, side menu, messages | Every tab and pop-up matches | Not started |
 | 3 | Wallet screen: balance card, actions, coin list, asset details | Hide balance still works | Not started |
 | 4 | Send, Receive, Swap, Trade, Buy | Every form and picker works | Not started |
