@@ -74,7 +74,6 @@ and make it installable on Android and iPhone. Behaviour does not change.
 - Read the markup that uses a class before changing or deleting it.
 - Replace old styles; never add overrides on top of them.
 - Delete unused classes, variables, fonts, files and libraries in the same change.
-- Merge `app/styles/polish.css` into `index.css` and `responsive.css`, then delete it.
 - Phone styles go in `index.css`, larger screens in `responsive.css`.
 - No commented-out code, debug logs, unused imports or unexplained TODOs.
 - Smallest change that does the job. No unrelated rewrites.
@@ -85,7 +84,7 @@ Do one phase at a time. Give a short plan and wait for "go".
 | # | Phase | Done when | Status |
 |---|---|---|---|
 | 1 | Foundation: branch, colours, font, radius, spacing, logo, favicon, Privy accent | No maroon, green or Manrope remains | Done, not typechecked, built or viewed. --line is a 10% ink tint (confirm). polish.css merge moves to phase 2 |
-| 2 | Shared parts: header, bottom bar, buttons, inputs, sheets, side menu, messages | Every tab and pop-up matches | Not started |
+| 2 | Shared parts: header, bottom bar, buttons, inputs, sheets, side menu, messages | Every tab and pop-up matches | Done, not viewed |
 | 3 | Wallet screen: balance card, actions, coin list, asset details | Hide balance still works | Not started |
 | 4 | Send, Receive, Swap, Trade, Buy | Every form and picker works | Not started |
 | 5 | History, Profile, security, referrals, terms, empty/loading/error states | No old style left | Not started |

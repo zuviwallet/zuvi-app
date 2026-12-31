@@ -18,6 +18,7 @@
   --ease: cubic-bezier(.2,.8,.2,1);
   font-family: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   color-scheme: light;
+  --scrim: rgba(14, 14, 14, 0.6);
 }
 body.dark {
   --bg: #0e0e0e;
@@ -87,74 +88,62 @@ a {
   align-items: center;
 }
 .icon-button {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:var(--surface);
 }
 .wallet-button {
-  border: 0;
-  background: var(--text);
-  color: var(--bg);
-  border-radius: 999px;
-  padding: 10px 17px;
-  font-size: 12px;
-  font-weight: 600;
+  min-height:44px;
+  padding:0 20px;
+  border:0;
+  border-radius:999px;
+  background:var(--text);
+  color:var(--bg);
+  font-size:13px;
+  font-weight:600;
 }
 .page-content {
   padding-top: 24px;
 }
 h1 {
-  font-size: 28px;
-  letter-spacing: -0.04em;
   margin: 0 0 20px;
 }
 .card {
   background: var(--surface);
-  border-radius: var(--radius-surface);
   padding: 24px;
 }
 .balance-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
   background: var(--hero);
   color: var(--hero-text);
-  border-radius: 20px;
-  padding: 22px;
 }
 .balance-card span,
 .balance-card small {
-  font-size: 12px;
   opacity: 0.8;
 }
 .balance-card strong {
-  font-size: 36px;
-  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
 .asset-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin: 16px 0 28px;
 }
 .asset-actions button,
 .asset-actions a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 14px 6px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
   color: var(--text);
   text-decoration: none;
-  font-size: 12px;
   font-weight: 600;
 }
 .asset-actions svg {
@@ -167,17 +156,13 @@ h1 {
   align-items: center;
 }
 .section-title h2 {
-  font-size: 15px;
   margin: 0;
 }
 .empty-state {
   margin-top: 12px;
-  padding: 34px 16px;
   text-align: center;
   border: 1px dashed var(--line);
-  border-radius: 16px;
   color: var(--muted);
-  font-size: 13px;
 }
 .token-list {
   list-style: none;
@@ -187,7 +172,6 @@ h1 {
 .token-list a {
   display: flex;
   justify-content: space-between;
-  padding: 13px 2px;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
   color: var(--text);
@@ -196,7 +180,6 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 14px;
 }
 .token-list span:last-child {
   text-align: right;
@@ -204,7 +187,6 @@ h1 {
 }
 .token-list small {
   color: var(--muted);
-  font-size: 11px;
 }
 .link {
   display: inline-flex;
@@ -214,16 +196,15 @@ h1 {
   background: none;
   margin-left: 8px;
   padding: 0;
-  font-size: 12px;
   font-weight: 600;
   color: var(--text);
 }
 .field {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 12px;
-  margin: 14px 0 8px;
+  display:flex;
+  justify-content:space-between;
+  margin:14px 0 8px;
+  color:var(--muted);
+  font-size:14px;
 }
 .card > .field:first-child {
   margin-top: 0;
@@ -232,24 +213,24 @@ h1 {
   display: flex;
   gap: 8px;
 }
-.selects select,
-.text-input {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px;
-  min-width: 0;
+.selects select, .text-input {
+  min-width:0;
+  min-height:48px;
+  padding:0 20px;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:var(--surface);
+  font-size:16px;
+  transition:border-color .15s;
 }
 .selects select {
-  font-size: 13px;
-  font-weight: 600;
+  font-weight:600;
 }
 .selects select:last-child {
   flex: 1;
 }
 .text-input {
-  width: 100%;
-  font-size: 16px;
+  width:100%;
 }
 .amount {
   width: 100%;
@@ -273,19 +254,20 @@ h1 {
   color: var(--text);
 }
 .primary-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 16px;
-  padding: 16px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 14px;
-  font-weight: 600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-height:48px;
+  padding:12px 20px;
+  border-radius:999px;
+  font-size:var(--text-md);
+  font-weight:600;
+  margin-top:16px;
+  border:0;
+  background:var(--text);
+  color:var(--bg);
 }
 .segmented {
   display: grid;
@@ -311,7 +293,6 @@ h1 {
 }
 .details {
   margin: 14px 0 0;
-  font-size: 12px;
 }
 .details div {
   display: flex;
@@ -327,7 +308,6 @@ h1 {
 .note,
 .error {
   text-align: center;
-  font-size: 12px;
   line-height: 1.5;
   margin: 12px 0 0;
   color: var(--muted);
@@ -336,31 +316,29 @@ h1 {
 .error {
   color: var(--error);
   background: color-mix(in srgb, var(--error) 9%, transparent);
-  border-radius: 14px;
   padding: 10px 14px;
 }
 .backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  background:var(--scrim);
 }
 .sheet {
-  position: static;
-  margin: 0;
-  width: 100%;
-  max-width: 480px;
-  max-height: 92svh;
-  overflow: auto;
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: 24px 24px 0 0;
-  padding: 20px 20px 32px;
+  position:static;
+  margin:0;
+  width:100%;
+  max-width:480px;
+  max-height:92svh;
+  overflow:auto;
+  border:0;
+  border-radius:24px 24px 0 0;
+  padding:24px 16px 32px;
+  background:var(--bg);
+  color:var(--text);
 }
 .sheet-head {
   display: flex;
@@ -368,13 +346,17 @@ h1 {
   align-items: center;
 }
 .sheet-head h2 {
-  margin: 0;
-  font-size: 20px;
+  margin:0;
 }
 .sheet-head button {
-  border: 0;
-  background: none;
-  padding: 4px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:var(--surface);
 }
 .qr {
   display: flex;
@@ -394,35 +376,37 @@ h1 {
   animation: spin 1s linear infinite;
 }
 .bottom-nav {
-  position: fixed;
-  z-index: 5;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 4px;
-  padding: 6px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  position:fixed;
+  z-index:5;
+  left:16px;
+  right:16px;
+  bottom:max(16px,env(safe-area-inset-bottom));
+  max-width:448px;
+  margin:0 auto;
+  display:flex;
+  padding:8px;
+  background:var(--surface);
+  border-radius:999px;
 }
 .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
-  border-radius: 999px;
-  text-decoration: none;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:44px;
+  padding:8px 4px;
+  border-radius:999px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:600;
 }
 .nav-item.active {
   background: var(--text);
   color: var(--bg);
 }
-
 .wallet-switch {
   display: flex;
   gap: 4px;
@@ -447,7 +431,6 @@ h1 {
   background: var(--text);
   color: var(--bg);
 }
-
 .asset-row {
   display: flex;
   flex-shrink: 0;
@@ -464,7 +447,6 @@ h1 {
 .asset-row small {
   display: block;
   color: var(--muted);
-  font-size: 11px;
 }
 .asset-amount {
   margin-left: auto;
@@ -479,7 +461,6 @@ h1 {
   margin-top: 8px;
   padding: 8px;
   border: 1px solid var(--line);
-  border-radius: 16px;
   background: var(--surface);
 }
 .asset-options {
@@ -493,7 +474,6 @@ h1 {
   background: var(--bg);
   box-shadow: inset 0 0 0 1px var(--text);
 }
-
 .max-button {
   margin-left: 8px;
   border: 0;
@@ -504,7 +484,6 @@ h1 {
   font-size: 11px;
   font-weight: 600;
 }
-
 .chain-select {
   position: relative;
   display: flex;
@@ -551,7 +530,6 @@ h1 {
   background: var(--text);
   color: var(--bg);
 }
-
 .token-icon {
   position: relative;
   display: grid;
@@ -590,7 +568,6 @@ h1 {
 .token-list .asset-id > span {
   text-align: left;
 }
-
 .chain-icon {
   width: 18px;
   height: 18px;
@@ -602,7 +579,6 @@ h1 {
   align-items: center;
   gap: 10px;
 }
-
 .eye-button {
   margin-left: 8px;
   padding: 2px;
@@ -615,7 +591,6 @@ h1 {
   display: flex;
   flex-direction: column;
 }
-
 /* Asset card. It sits under .backdrop, so Send and Receive open above it. */
 .card-layer {
   position: fixed;
@@ -719,7 +694,6 @@ h1 {
     transition: none;
   }
 }
-
 .asset-hero {
   display: flex;
   flex-direction: column;
@@ -800,7 +774,6 @@ h1 {
 .info-list {
   margin: 0;
   padding: 4px 16px;
-  border-radius: 20px;
   background: var(--surface);
   font-size: 13px;
 }
@@ -847,7 +820,6 @@ h1 {
   font-size: 13px;
   font-weight: 600;
 }
-
 /* Manage tokens */
 .add-token {
   background: var(--text);
@@ -906,7 +878,6 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 14px;
 }
 .manage-name {
   flex: 1;
@@ -919,7 +890,6 @@ h1 {
 }
 .manage-list small {
   color: var(--muted);
-  font-size: 11px;
 }
 .switch {
   appearance: none;
@@ -951,7 +921,6 @@ h1 {
 .switch:checked::after {
   transform: translateX(18px);
 }
-
 /* Address pill on the balance card */
 .balance-meta {
   display: flex;
@@ -972,7 +941,6 @@ h1 {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-
 /* Remove wallet */
 .wallet-manage {
   display: flex;
@@ -1000,7 +968,6 @@ h1 {
   margin-top: 16px;
   padding: 14px;
   border: 1px solid var(--error);
-  border-radius: 16px;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -1028,19 +995,23 @@ h1 {
   accent-color: var(--text);
 }
 .primary-button.danger {
-  background: #b00020;
+  background:var(--error);
 }
 .secondary-button {
-  width: 100%;
-  margin-top: 12px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 13px;
-  font-weight: 600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-height:48px;
+  padding:12px 20px;
+  border-radius:999px;
+  font-size:var(--text-md);
+  font-weight:600;
+  margin-top:12px;
+  border:0;
+  background:none;
 }
-
 /* Zuvi-styled recipient QR scanner */
 .send-address-row {
   display: flex;
@@ -1055,7 +1026,6 @@ h1 {
   flex-shrink: 0;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
   background: var(--surface);
   color: var(--text);
   font-size: 12px;
@@ -1110,7 +1080,6 @@ h1 {
   text-align: center;
   font-size: 13px;
 }
-
 /* Zuvi custom swap asset picker */
 .swap-token-trigger {
   display: flex;
@@ -1120,7 +1089,6 @@ h1 {
   min-width: 0;
   padding: 11px 13px;
   border: 1px solid var(--line);
-  border-radius: 16px;
   background: var(--bg);
   color: var(--text);
   text-align: left;
@@ -1161,7 +1129,6 @@ h1 {
   color: var(--muted);
   flex-shrink: 0;
 }
-
 .swap-picker-backdrop {
   position: fixed;
   z-index: 1000;
@@ -1207,9 +1174,6 @@ h1 {
 }
 .swap-picker-header h2 {
   margin: 0;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
 }
 .swap-picker-header p {
   margin: 4px 0 0;
@@ -1235,7 +1199,6 @@ h1 {
   min-height: 49px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 15px;
   background: var(--surface);
   color: var(--muted);
 }
@@ -1277,7 +1240,6 @@ h1 {
   justify-content: space-between;
   padding: 9px 2px;
   color: var(--muted);
-  font-size: 11px;
   font-weight: 600;
 }
 .swap-picker-item {
@@ -1316,7 +1278,6 @@ h1 {
 }
 .swap-picker-token-info small {
   color: var(--muted);
-  font-size: 11px;
 }
 .swap-picker-check {
   color: var(--text);
@@ -1372,24 +1333,20 @@ h1 {
     transition: none;
   }
 }
-
 /* Swap network selector reuses the Wallet page dropdown appearance */
 .swap-picker .swap-picker-chain-select {
   justify-content: flex-start;
   margin: 12px 0;
   flex-shrink: 0;
 }
-
 .swap-picker .chain-menu {
   left: 0;
   right: auto;
   z-index: 20;
 }
-
 .swap-picker .chain-menu[hidden] {
   display: none;
 }
-
 /* Swap screen */
 .swap-header {
   display: flex;
@@ -1403,7 +1360,6 @@ h1 {
 .swap-box {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 22px;
   padding: 18px 16px;
 }
 .swap-box-row {
@@ -1520,7 +1476,6 @@ h1 {
 }
 .swap-group {
   background: var(--surface);
-  border-radius: 18px;
   margin-top: 12px;
   padding: 4px 16px;
 }
@@ -1556,7 +1511,6 @@ h1 {
   padding: 16px;
   text-align: left;
   border: 1px solid var(--line);
-  border-radius: 16px;
   background: var(--surface);
   font-size: 13px;
 }
@@ -1571,34 +1525,25 @@ h1 {
 .swap-back {
   margin: 0 0 8px;
 }
-
 /* Wallet transaction history entry */
 .history-tab {
   display: flex;
   align-items: center;
   gap: 9px;
-  width: fit-content;
   margin-top: 12px;
-  padding: 10px 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
   color: inherit;
   text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
   background: var(--surface);
 }
-
 .history-tab span {
   color: var(--muted);
   font-weight: 400;
 }
-
 /* Dedicated transaction history page */
 .history-page {
   min-width: 0;
 }
-
 .history-back {
   display: inline-block;
   margin: 0 0 18px;
@@ -1606,13 +1551,11 @@ h1 {
   text-decoration: none;
   font-size: 13px;
 }
-
 .history-cards {
   display: grid;
   gap: 10px;
   margin-top: 16px;
 }
-
 .history-card {
   display: flex;
   align-items: center;
@@ -1621,17 +1564,14 @@ h1 {
   min-width: 0;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 14px;
   background: var(--surface);
   color: inherit;
   text-align: left;
   cursor: pointer;
 }
-
 .history-card:hover {
   border-color: var(--muted);
 }
-
 .history-direction {
   display: grid;
   place-items: center;
@@ -1642,7 +1582,6 @@ h1 {
   border: 1px solid var(--line);
   background: var(--bg);
 }
-
 .history-description,
 .history-amount {
   display: flex;
@@ -1651,30 +1590,23 @@ h1 {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 .history-description {
   flex: 1;
 }
-
 .history-amount {
   max-width: 45%;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-
 .history-card strong {
   font-size: 13px;
 }
-
 .history-card small {
   color: var(--muted);
-  font-size: 11px;
 }
-
 .history-card small.history-failed {
   color: var(--error);
 }
-
 .history-detail-backdrop {
   position: fixed;
   inset: 0;
@@ -1684,7 +1616,6 @@ h1 {
   padding: 18px;
   background: rgba(0, 0, 0, 0.55);
 }
-
 .history-detail {
   width: min(100%, 520px);
   max-height: 85vh;
@@ -1695,19 +1626,16 @@ h1 {
   background: var(--bg);
   color: var(--text);
 }
-
 .history-detail-amount {
   margin-top: 22px;
   font-size: 27px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-
 .history-detail-status {
   color: var(--muted);
   font-size: 13px;
 }
-
 .history-detail-row {
   display: flex;
   flex-direction: column;
@@ -1716,20 +1644,13 @@ h1 {
   border-bottom: 1px solid var(--line);
   font-size: 13px;
 }
-
 .history-detail-row span {
   color: var(--muted);
 }
-
 .history-detail-row strong {
   overflow-wrap: anywhere;
   font-weight: 400;
 }
-
-.history-hash {
-  font-size: 11px;
-}
-
 .history-explorer-link {
   display: flex;
   justify-content: center;
@@ -1737,13 +1658,11 @@ h1 {
   gap: 8px;
   margin-top: 20px;
   padding: 13px;
-  border-radius: 12px;
   background: var(--surface);
   color: inherit;
   text-decoration: none;
   font-weight: 600;
 }
-
 /* Profile */
 .profile-head {
   display: flex;
@@ -1793,22 +1712,25 @@ h1 {
   clip-path: inset(50%);
 }
 .menu {
-  display: flex;
-  flex-direction: column;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
 }
 .menu-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  padding: 18px 2px;
-  border: 0;
-  background: none;
-  color: var(--text);
-  text-decoration: none;
-  text-align: left;
-  font-size: 15px;
-  font-weight: 600;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  width:100%;
+  min-height:48px;
+  padding:8px 20px;
+  border:0;
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--text);
+  text-decoration:none;
+  text-align:left;
+  font-size:var(--text-md);
+  font-weight:600;
 }
 .menu-row span {
   flex: 1;
@@ -1817,10 +1739,9 @@ h1 {
   color: var(--muted);
 }
 .secondary-button.danger-outline {
-  margin-top: 28px;
-  border-color: var(--error);
-  color: var(--error);
-  background: none;
+  margin-top:28px;
+  border:1px solid var(--error);
+  color:var(--error);
 }
 @media (max-width: 420px) {
   .bottom-nav .nav-item {
@@ -1837,20 +1758,20 @@ h1 {
   }
 }
 .top-avatar {
-  display: flex;
-  padding: 0;
-  border: 0;
-  background: none;
-  border-radius: 50%;
-  cursor: pointer;
+  display:flex;
+  flex:none;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:none;
 }
 .top-avatar .avatar {
-  width: 36px;
-  height: 36px;
+  width:44px;
+  height:44px;
 }
 .top-avatar .avatar svg {
-  width: 18px;
-  height: 18px;
+  width:20px;
+  height:20px;
 }
 .avatar-edit {
   position: relative;
@@ -1878,7 +1799,6 @@ h1 {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 /* Loading ring and pop-up */
 .spinner {
   display: block;
@@ -1913,8 +1833,6 @@ button .spinner,
   padding: 12px 20px;
   border-radius: 999px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -1950,23 +1868,23 @@ button .spinner,
   color: var(--muted);
 }
 .drawer {
-  position: fixed;
-  inset: 0 auto 0 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  width: min(82vw, 340px);
-  height: 100%;
-  max-height: 100%;
-  background: var(--bg);
-  color: var(--text);
-  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.25);
+  position:fixed;
+  inset:0 auto 0 0;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0 24px 24px 0;
+  width:min(288px,calc(100vw - 32px));
+  height:100%;
+  max-height:100%;
+  background:var(--bg);
+  color:var(--text);
 }
 .drawer[open] {
   animation: drawer-in 0.22s ease-out;
 }
 .drawer::backdrop {
-  background: rgba(0, 0, 0, 0.55);
+  background:var(--scrim);
 }
 .drawer-body {
   min-height: 100%;
@@ -1979,12 +1897,13 @@ button .spinner,
   align-items: center;
 }
 .drawer-add {
-  padding: 11px 26px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text);
-  font-weight: 600;
+  min-height:44px;
+  padding:0 20px;
+  border:0;
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--text);
+  font-weight:600;
 }
 .drawer-user {
   display: flex;
@@ -2017,15 +1936,14 @@ button .spinner,
     transform: translateX(-100%);
   }
 }
-
 .referral {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 .referral .balance-card .primary-button {
-  background: #fff;
-  color: var(--text);
+  background:var(--hero-text);
+  color:var(--hero);
 }
 .referral .card > .field:first-child {
   margin-top: 0;
@@ -2048,4 +1966,62 @@ button .spinner,
 .referral-head .balance-chip {
   background: rgba(255, 255, 255, 0.16);
   color: var(--hero-text);
+}
+.card .text-input, .card .selects select {
+  background:var(--bg);
+}
+textarea.text-input {
+  padding:12px 20px;
+  border-radius:24px;
+}
+.text-input:focus {
+  border-color:var(--text);
+}
+/* Shared type, shape, spacing and motion */
+body{line-height:1.45;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3{line-height:1.2;text-wrap:balance}
+h1{font-size:var(--text-xl);font-weight:600;letter-spacing:-.03em}
+.section-title h2,.sheet-head h2,.swap-picker-header h2{font-size:var(--text-lg);font-weight:600;letter-spacing:-.02em}
+.token-list span,.manage-name,.manage-amount{font-size:var(--text-md)}
+.token-list small,.manage-list small,.asset-row small,.history-card small,.swap-picker-token-info small,
+.swap-picker-networks button,.swap-picker-count,.history-hash{font-size:var(--text-xs)}
+.note,.error,.details,.link{font-size:var(--text-sm)}
+.balance-card{gap:10px;padding:24px;border-radius:24px}
+.balance-card strong{font-size:clamp(32px,11vw,44px);font-weight:600;line-height:1.05;letter-spacing:-.045em}
+.balance-card span,.balance-card small{font-size:var(--text-sm)}
+.card,.swap-box,.swap-group,.info-list,.profile-card{border-radius:var(--radius-surface)}
+.swap-group,.info-list{border:1px solid var(--line)}
+.scan-button,.history-explorer-link,.swap-picker-search,.swap-token-trigger,.history-tab{border-radius:var(--radius-control)}
+.swap-option,.history-card,.asset-menu,.warning,.error,.empty-state{border-radius:var(--radius-surface)}
+.asset-actions button,.asset-actions a{border-radius:var(--radius-surface);padding:16px 6px;gap:8px;font-size:var(--text-sm)}
+.token-list a{align-items:center;gap:12px;padding:14px 8px}
+.token-list li:last-child a,.manage-list li:last-child label{border-bottom:0}
+.empty-state{padding:36px 20px;font-size:var(--text-sm);line-height:1.6}
+.history-tab{width:100%;padding:17px 18px;font-size:var(--text-md);font-weight:600}
+.history-tab span{margin-left:auto;font-size:var(--text-sm)}
+.page-content>.screen>h1:first-child{margin-bottom:24px}
+.asset-actions{margin:16px 0 32px}
+.history-back{margin-bottom:16px}
+button,a.menu-row,.asset-actions a,.history-tab,.nav-item,.token-list a{
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s,border-color .15s,color .15s,opacity .15s,scale .12s var(--ease);
+}
+button:not(:disabled):not(.card-handle):active,.asset-actions a:active,.nav-item:active,.history-tab:active{scale:.97}
+.token-list a:active{background:var(--surface)}
+@media (hover:hover){
+  .token-list a:hover,.manage-list label:hover{background:var(--surface)}
+  .asset-actions button:not(:disabled):hover,.asset-actions a:hover,.history-tab:hover,.icon-button:hover{border-color:var(--text)}
+  .primary-button:not(:disabled):hover,.wallet-button:not(:disabled):hover{filter:brightness(1.12)}
+  .nav-item:not(.active):hover{color:var(--text)}
+}
+.page-content>.screen{animation:fade .18s ease-out}
+.sheet,.history-detail{animation:sheet-in .26s var(--ease)}
+.backdrop,.history-detail-backdrop{animation:fade .18s ease-out}
+.chain-menu:not([hidden]){animation:menu-in .14s var(--ease)}
+@keyframes sheet-in{from{opacity:0;translate:0 28px}}
+@keyframes menu-in{from{opacity:0;translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important}
+  .page-content>.screen,.sheet,.history-detail,.backdrop,.history-detail-backdrop,.chain-menu,.drawer[open],.toast{animation:none!important}
+  button:active,a:active{scale:1!important}
 }

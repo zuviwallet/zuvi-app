@@ -121,7 +121,6 @@ app/utils/runtime-config.ts Reads public settings
 app/utils/cache.ts          Saved public data (address, balances, prices, logos) for instant loading
 app/styles/index.css        Phone layout, colours, themes
 app/styles/responsive.css   Tablet, desktop, small and sideways phones
-app/styles/polish.css       Shared design tokens: type, shape, spacing, motion (loaded last)
 server/env.ts               Type of the server settings
 vite.config.ts              Also serves the /api routes during development
 vercel.json                 Sends page routes to index.html

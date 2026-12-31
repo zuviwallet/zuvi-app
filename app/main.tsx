@@ -7,7 +7,6 @@ import "@fontsource/instrument-sans/400.css";
 import "@fontsource/instrument-sans/600.css";
 import "./styles/index.css";
 import "./styles/responsive.css";
-import "./styles/polish.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
