@@ -45,6 +45,9 @@ export function WalletPage() {
   // Go back when the card was opened from the wallet, so Back does not reopen it.
   const closeAsset = () => { setSheet(undefined); if (key === "default") navigate("/wallet", { replace: true }); else navigate(-1); };
 
+  const shown = hidden ? "••••" : known ? total.toLocaleString("en-US", { style: "currency", currency: "USD" }) : "--";
+  const [whole, cents] = shown.split(".");
+
   return (
     <section className="screen">
       <div className="wallet-main">
@@ -53,12 +56,17 @@ export function WalletPage() {
         <span>Total balance
           <button type="button" className="eye-button" onClick={toggleHidden} aria-label={hidden ? "Show balances" : "Hide balances"}>{hidden ? <EyeOff size={16} /> : <Eye size={16} />}</button>
         </span>
-        <strong>{hidden ? "••••" : known ? total.toLocaleString("en-US", { style: "currency", currency: "USD" }) : "--"}</strong>
+        <strong>{whole}{cents && <span className="balance-cents">.{cents}</span>}</strong>
         {address
           ? <div className="balance-meta">
               <AddressChip key={address} address={address} />
             </div>
           : <small>Create your wallet with Google, X or email</small>}
+        {address && <div className="asset-actions">
+          <button type="button" disabled={!live} onClick={() => setSheet("send")}><ArrowUpFromLine />Send</button>
+          <button type="button" disabled={!live} onClick={() => setSheet("receive")}><ArrowDownToLine />Receive</button>
+          <Link to="/buy"><Banknote />Buy / Sell</Link>
+        </div>}
       </div>
 
       {!address && <ConnectButton />}
@@ -70,11 +78,6 @@ export function WalletPage() {
             </button>
           ))}
         </div>}
-        <div className="asset-actions">
-          <button type="button" disabled={!live} onClick={() => setSheet("send")}><ArrowUpFromLine />Send</button>
-          <button type="button" disabled={!live} onClick={() => setSheet("receive")}><ArrowDownToLine />Receive</button>
-          <Link to="/buy"><Banknote />Buy / Sell</Link>
-        </div>
       </>}
       </div>
       {address && <div className="wallet-side">

@@ -1,13 +1,11 @@
 /* Mobile first: index.css is the phone layout. These rules adapt it outwards. */
 .app-frame{padding-top:env(safe-area-inset-top);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-.balance-card strong{font-size:clamp(28px,9vw,36px);overflow-wrap:anywhere}
 .wallet-main,.wallet-side{min-width:0}
 
 /* Small phones */
 @media (max-width:359px){
   .top-actions{gap:6px}
   .wallet-button{padding:0 12px}
-  .asset-actions{gap:6px}
 }
 
 /* Tablets */
@@ -19,7 +17,7 @@
   .backdrop{align-items:center;padding:24px}
   .sheet{border-radius:24px}
   .card-layer{align-items:center;padding:24px}
-  .asset-card{max-height:calc(100svh - 48px);border-bottom:1px solid var(--line);border-radius:32px}
+  .asset-card{max-height:calc(100svh - 48px);border-radius:24px}
   .asset-card.full{height:calc(100svh - 48px)}
 }
 
@@ -33,8 +31,8 @@
   /* Transactions sits under the action buttons, the same width as them. */
   .screen:has(.wallet-side){grid-template-rows:auto 1fr;row-gap:0}
   .wallet-side{grid-column:2;grid-row:1/span 2}
-  .wallet-main .asset-actions{margin-bottom:0}
-  .history-tab{grid-column:1;grid-row:2;align-self:start;width:100%;margin-top:14px;padding:18px 20px;border-radius:16px;font-size:14px}
+  .wallet-main{margin-bottom:0}
+  .history-tab{grid-column:1;grid-row:2;align-self:start;width:100%;margin-top:14px;font-size:14px}
   .history-tab span{margin-left:auto}
 }
 
