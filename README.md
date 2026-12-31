@@ -15,10 +15,9 @@ Users can:
 It used to be a spot trading app called "Vorqexa Dex". Do not bring back that name,
 price charts, or trading screens.
 
-## 2. Status (22 December 2026)
-- Type-check and production build passed.
-- Layout checked from 320px to 1440px wide.
-- **Not yet tested with real accounts:** login, send, swap, buy and sell. Do not claim they work.
+## 2. Status (1 January 2027)
+- The black and white redesign is on `main`. It was not type-checked, built or viewed before pushing.
+- **Not yet tested:** phone install, login, send, swap, buy and sell. Do not claim they work.
 - There are no automated tests.
 
 ## 3. Rules that must not be broken
@@ -84,47 +83,21 @@ run `supabase/setup.sql` once, then `supabase/referrals.sql` and `supabase/refer
 
 ## 7. File map
 ```
-index.html                  Page shell; loads config.js before the app
-public/config.js            Public settings
-public/brand/               Logo, wordmark, favicon (owner's files, do not redraw)
-public/pwa/                 Home screen icons for the installed app (manifest is in vite.config.ts)
-public/icons/               Built-in coin and network icons (from @web3icons/core, MIT)
-app/main.tsx                Entry; imports index.css then responsive.css
-app/App.tsx                 Theme state and routes
-app/layouts/AppShell.tsx    Header and navigation
-app/pages/WalletPage.tsx    Balances, send, receive, export key, sign out
-app/pages/TokensPage.tsx    Manage tokens: search and switch assets on or off
-app/utils/token-prefs.ts    Saved token switches (this device only)
-app/pages/SwapPage.tsx      LI.FI quote and swap
-app/pages/TradePage.tsx     Placeholder
-app/pages/BuyPage.tsx       Card purchase of USDC or USDT; selling is a placeholder
-app/components/             Logo, Sheet (pop-up), SendSheet, ReceiveSheet, TokenSelect, ConnectPrompt
-app/components/AddressChip.tsx  Wallet address with tap to copy
-app/components/ProfileDrawer.tsx    Side panel: header picture or swipe right from the left side
-app/utils/profile-menu.ts           Menu used by the panel and section titles
-app/components/SecurityPrivacy.tsx  Security and privacy text
-app/components/TermsOfUse.tsx   Terms of Use text
-app/components/Referral.tsx     Invite link and friend count
-app/utils/fees.ts               Fee split with the referrer
-app/components/ReferralEarnings.tsx  Earnings balance and Claim
-app/utils/referral.ts           Saves where the referrer is paid
-server/referral.ts              SERVER ONLY: invite codes and counts
-app/components/RemoveSheet.tsx  Warning and confirmation before removing a wallet
-app/components/AssetCard.tsx  Draggable card that shows AssetDetails over the wallet
-app/wallet/context.ts       Wallet interface used by all screens, plus the "not configured" stand-in
-app/wallet/WalletProvider.tsx  Holds wallet state; loads Privy after the first paint
-app/wallet/PrivyHost.tsx       Connects Privy to that interface
-app/wallet/useBalances.ts   Reads balances on every chain
-app/utils/chains.ts         Chains, tokens, RPC clients, explorer links
-app/utils/amount.ts         Amount parsing, formatting, error text
-app/utils/lifi.ts           LI.FI client and prices
-app/utils/runtime-config.ts Reads public settings
-app/utils/cache.ts          Saved public data (address, balances, prices, logos) for instant loading
-app/styles/index.css        Phone layout, colours, themes
-app/styles/responsive.css   Tablet, desktop, small and sideways phones
-server/env.ts               Type of the server settings
-vite.config.ts              Also serves the /api routes during development
-vercel.json                 Sends page routes to index.html
+index.html           Page shell: theme and loading ring, config.js, then the app
+public/              config.js (public settings), brand/ (owner's files, do not redraw), pwa/, icons/
+app/main.tsx         Entry: fonts, index.css, responsive.css
+app/App.tsx          Theme state and routes
+app/layouts/         AppShell: header and bottom navigation
+app/pages/           One file per screen: Wallet, Tokens, Swap, Trade (placeholder), Buy, History, Profile
+app/components/      Sheets, pickers, asset card, side panel, referral, terms and other shared parts
+app/wallet/          context.ts (interface), WalletProvider, PrivyHost, balance and portfolio hooks
+app/utils/           chains.ts (chains and tokens), amount.ts, fees.ts, lifi.ts, sync.ts, saved preferences
+app/styles/          index.css (phone, colours, themes), responsive.css (other screen sizes)
+api/                 history and profile routes
+server/              SERVER ONLY: history, profile, referral, settings type
+supabase/            SQL to run once
+vite.config.ts       Phone install manifest; serves /api during development
+vercel.json          Sends page routes to index.html
 ```
 
 ## 8. How it works
@@ -170,12 +143,9 @@ A custom receiving address is shown on the Swap screen and applies to the curren
 
 **Buy/Sell.** `/buy` opens Privy's card onramp for USDC or USDT (`buyCrypto` in the wallet context). The dev server uses the provider sandbox; the built app uses real money. Selling is a "Coming soon" note.
 
-**Transaction history (in progress).** The wallet will show EVM activity for the connected
-address across the supported networks. The server-side history endpoint will verify the
-Privy access token and use Etherscan API V2 to retrieve native transactions and ERC-20
-transfers. The API key must remain server-side. Chain availability and request limits depend
-on the Etherscan plan. Until in-app history is implemented, users can view activity through
-the relevant block explorer.
+**Transaction history.** `/history` shows EVM activity for the connected address. `server/history.ts`
+verifies the Privy access token and reads Etherscan API V2, with Tatum as an optional backup.
+API keys stay server-side.
 
 Networks: Base (default), Celo, Polygon, BNB Chain, Arbitrum, Optimism, Ethereum.
 EVM only. No Tron, Solana or Bitcoin.
@@ -189,7 +159,7 @@ EVM only. No Tron, Solana or Bitcoin.
 **Add a page:** create it in `app/pages/`, add the route in `App.tsx` and the menu item in `AppShell.tsx`.
 
 ## 10. Design
-- Black and white, following `REDESIGN.md`. Green and red are only for money received, money sent and errors.
+- Black and white, following `REDESIGN.md`. Dark is the default; light only when the user chooses it. Green and red are only for money received, money sent and errors.
 - Font: Instrument Sans 400 and 600, self-hosted.
 - Use the CSS variables, not hard-coded colours. Check both light and dark (`body.dark`).
 - Mobile first: phone styles go in `index.css`, larger screens in `responsive.css` with `min-width`.
@@ -209,7 +179,6 @@ Static-only hosting runs everything except history and sync.
 - [ ] Private RPC endpoints (public ones are rate limited)
 - [ ] Gas help: users need each chain's native coin (consider Privy gas sponsorship)
 - [ ] Rate limiting on the server endpoint
-- [ ] In-app EVM transaction history using Etherscan API V2 (today it links to the block explorer)
 - [ ] Verify Etherscan API plan access and rate limits for all seven supported networks
 - [ ] Values in the user's local currency (today USD)
 - [ ] Smaller JavaScript bundle (build warns about large chunks)
