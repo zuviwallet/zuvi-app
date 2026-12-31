@@ -1,7 +1,7 @@
 import { Spinner } from "../components/Spinner";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDownLeft, ArrowUpRight, ExternalLink, History, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import BackLink from "../components/BackLink";
 import { formatUnits } from "viem";
 import { ChainSelect } from "../components/ChainSelect";
 import { useWallet } from "../wallet/context";
@@ -184,7 +184,7 @@ export function HistoryPage() {
         </button>
       </div>
 
-      <Link to="/wallet" className="history-back">← Back to wallet</Link>
+      <BackLink />
 
       {address && <ChainSelect value={chain} onChange={setChain} />}
 

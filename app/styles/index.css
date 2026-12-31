@@ -586,11 +586,16 @@ h1 {
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 14px;
-  color: var(--muted);
+  gap: 8px;
+  width: fit-content;
+  min-height: 44px;
+  margin-bottom: 16px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .search {
@@ -1755,9 +1760,6 @@ h1 {
 }
 .page-content>.screen>h1:first-child {
   margin-bottom:24px;
-}
-.history-back {
-  margin-bottom:16px;
 }
 button,
 a.menu-row,

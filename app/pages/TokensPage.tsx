@@ -1,7 +1,8 @@
 import { Spinner } from "../components/Spinner";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Search } from "lucide-react";
-import { Link, Navigate } from "react-router-dom";
+import { Search } from "lucide-react";
+import { Navigate } from "react-router-dom";
+import BackLink from "../components/BackLink";
 import { formatUnits, type Address } from "viem";
 import { ChainSelect } from "../components/ChainSelect";
 import { TokenIcon } from "../components/TokenIcon";
@@ -74,7 +75,7 @@ export function TokensPage() {
 
   return (
     <section className="screen">
-      <Link to="/wallet" className="back-link"><ArrowLeft size={18} />Wallet</Link>
+      <BackLink />
       <h1>Manage tokens</h1>
       <div className="search">
         <Search size={18} />

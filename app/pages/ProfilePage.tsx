@@ -1,7 +1,8 @@
 import { Toast, type ToastState } from "../components/Toast";
 import { useState, type ChangeEvent } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Download, KeyRound, Pencil, Tag, Trash2 } from "lucide-react";
+import { Navigate, useParams } from "react-router-dom";
+import BackLink from "../components/BackLink";
+import { ChevronRight, Download, KeyRound, Pencil, Tag, Trash2 } from "lucide-react";
 import { useWallet } from "../wallet/context";
 import { usePortfolio } from "../wallet/usePortfolio";
 import { Avatar } from "../components/Avatar";
@@ -29,7 +30,7 @@ export function ProfilePage() {
   const title = PROFILE_MENU.find((item) => item.to === section)?.label ?? "Profile";
   return (
     <section className="screen">
-      <Link to="/wallet" className="history-back"><ChevronLeft size={15} />Wallet</Link>
+      <BackLink />
       <h1>{title}</h1>
       {section === "manage" ? <ManageAccount /> : section === "referral" ? <Referral /> : section === "terms" ? <TermsOfUse /> : section === "security" ? <SecurityPrivacy /> : <div className="empty-state">Coming soon.</div>}
     </section>
