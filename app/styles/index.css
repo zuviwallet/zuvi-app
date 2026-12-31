@@ -1300,9 +1300,6 @@ h1 {
   color: var(--error);
 }
 .history-page > .section-title h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-size: var(--text-xl);
 }
 .history-amount .money-in {

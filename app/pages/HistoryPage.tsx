@@ -1,6 +1,6 @@
 import { Spinner } from "../components/Spinner";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, ExternalLink, History, X } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, ExternalLink, RefreshCw, X } from "lucide-react";
 import BackLink from "../components/BackLink";
 import { formatUnits } from "viem";
 import { ChainSelect } from "../components/ChainSelect";
@@ -172,7 +172,7 @@ export function HistoryPage() {
   return (
     <section className="screen history-page">
       <div className="section-title">
-        <h2><History size={19} />Transactions</h2>
+        <h2>Transactions</h2>
         <button
           type="button"
           className="icon-button"
@@ -180,7 +180,7 @@ export function HistoryPage() {
           disabled={!live || loading}
           aria-label="Refresh transactions"
         >
-          <History size={16} />
+          <RefreshCw size={15} className={loading ? "spin" : ""} />
         </button>
       </div>
 
