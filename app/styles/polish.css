@@ -15,8 +15,12 @@ h1,h2,h3{line-height:1.2;text-wrap:balance}
 h1{font-size:var(--text-xl);font-weight:800;letter-spacing:-.03em}
 .section-title h2,.sheet-head h2,.swap-picker-header h2{font-size:var(--text-lg);font-weight:800;letter-spacing:-.02em}
 .token-list span,.manage-name,.manage-amount{font-size:var(--text-md)}
-.token-list small,.manage-list small,.asset-row small,.history-card small,.swap-picker-token-info small,
-.swap-picker-networks button,.swap-picker-count,.history-hash{font-size:var(--text-xs)}
+.token-list small,
+.manage-list small,
+.asset-row small,
+.history-card small,
+.swap-picker-token-info small,
+.history-hash{font-size:var(--text-xs)}
 .note,.error,.field,.details,.link{font-size:var(--text-sm)}
 
 /* The balance is the one big thing on screen */
@@ -25,15 +29,28 @@ h1{font-size:var(--text-xl);font-weight:800;letter-spacing:-.03em}
 .balance-card span,.balance-card small{font-size:var(--text-sm)}
 
 /* Shape and borders */
-.card,.swap-box,.swap-group,.info-list,.profile-card{border-radius:var(--radius-surface)}
+.card,
+.swap-box,
+.swap-group,
+.info-list{border-radius:var(--radius-surface)}
 .swap-group,.info-list{border:1px solid var(--line)}
-.selects select,.text-input,.scan-button,.swap-option,.history-card,.history-explorer-link,
-.swap-picker-search,.swap-token-trigger,.asset-menu,.warning,.error,.empty-state,.history-tab{border-radius:var(--radius-control)}
+.text-input,
+.scan-button,
+.swap-option,
+.history-card,
+.history-explorer-link,
+.swap-picker-search,
+.swap-token-trigger,
+.asset-menu,
+.warning,
+.error,
+.empty-state,
+.history-tab{border-radius:var(--radius-control)}
 .asset-actions button,.asset-actions a{border-radius:var(--radius-surface);padding:16px 6px;gap:8px;font-size:var(--text-sm)}
 
 /* Buttons and fields share one height */
 .primary-button,.secondary-button{min-height:52px;font-size:var(--text-md);font-weight:800}
-.text-input,.selects select{min-height:50px;padding:12px 14px;transition:border-color .15s}
+.text-input{min-height:50px;padding:12px 14px;transition:border-color .15s}
 .text-input:focus{border-color:var(--accent-text)}
 .icon-button{width:40px;height:40px}
 .wallet-button{min-height:40px;font-size:var(--text-sm)}
