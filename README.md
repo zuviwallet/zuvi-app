@@ -83,7 +83,7 @@ run `supabase/setup.sql` once, then `supabase/referrals.sql` and `supabase/refer
 
 ## 7. File map
 ```
-index.html           Page shell: theme and loading ring, config.js, then the app
+index.html           Page shell: theme and launch screen, config.js, then the app
 public/              config.js (public settings), brand/ (owner's files, do not redraw), pwa/, icons/
 app/main.tsx         Entry: fonts, index.css, responsive.css
 app/App.tsx          Theme state and routes

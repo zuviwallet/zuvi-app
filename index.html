@@ -9,12 +9,26 @@
     <link rel="icon" type="image/svg+xml" href="/brand/zuvi-favicon.svg" />
     <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Zuvi" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/pwa/splash-640x1136.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/pwa/splash-750x1334.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1242x2208.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1125x2436.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/pwa/splash-828x1792.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1242x2688.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1170x2532.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1284x2778.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1179x2556.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1290x2796.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1206x2622.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1260x2736.png" />
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/pwa/splash-1320x2868.png" />
     <title>Zuvi Wallet</title>
     <link rel="preconnect" href="https://li.quest" crossorigin />
 </head>
   <body class="dark">
-    <!-- Paints the theme and a loading ring before the app files arrive. -->
-    <style>body{margin:0;background:#fff;color:#0e0e0e}body.dark{background:#0e0e0e;color:#f5f5f5}.boot-ring{width:28px;height:28px;margin:40vh auto 0;border:3px solid;border-top-color:transparent;border-radius:50%;animation:boot-spin .7s linear infinite}@keyframes boot-spin{to{transform:rotate(360deg)}}</style>
+    <!-- Paints the theme before the app files arrive. -->
+    <style>body{margin:0;background:#fff;color:#0e0e0e}body.dark{background:#0e0e0e;color:#f5f5f5}</style>
     <script>
       try {
         if (localStorage.getItem("zuvi-theme") === "light") {
@@ -24,12 +38,13 @@
       } catch (e) {}
     </script>
     <div id="root">
-      <div class="boot-ring" role="status" aria-label="Loading"></div>
-      <!-- React replaces this. It appears only if the app has not started after 8 seconds. -->
-      <style>@keyframes boot { to { visibility: visible; } }</style>
-      <p style="visibility:hidden;animation:boot 0s 8s forwards;text-align:center;font-family:sans-serif;margin-top:24px">
-        Zuvi is taking too long to load. <a href="">Reload</a>
-      </p>
+      <!-- Launch screen. React replaces it when the app starts. -->
+      <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0e0e0e;color:#f5f5f5;font-family:sans-serif">
+        <img src="/pwa/icon-512.png" alt="Zuvi" style="width:40vw;max-width:180px" />
+        <!-- Appears only if the app has not started after 8 seconds. -->
+        <style>@keyframes boot { to { visibility: visible; } }</style>
+        <p style="position:absolute;bottom:64px;visibility:hidden;animation:boot 0s 8s forwards">Zuvi is taking too long to load. <a href="" style="color:inherit">Reload</a></p>
+      </div>
     </div>
     <script src="/config.js"></script>
     <script type="module" src="/app/main.tsx"></script>

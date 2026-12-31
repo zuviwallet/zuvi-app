@@ -25,7 +25,7 @@ const pwa = VitePWA({
   },
   workbox: {
     globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
-    globIgnores: ["config.js"],
+    globIgnores: ["config.js", "pwa/splash-*"],
     maximumFileSizeToCacheInBytes: 6_000_000,
     cleanupOutdatedCaches: true,
     navigateFallbackDenylist: [/^\/api\//],
