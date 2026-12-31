@@ -661,7 +661,8 @@ h1 {
   height: 28px;
   margin: 0;
   border-radius: 999px;
-  background: var(--line);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--muted);
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -673,14 +674,15 @@ h1 {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--bg);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--hero) 30%, transparent);
+  background: var(--muted);
   transition: transform 0.2s;
 }
 .switch:checked {
   background: var(--text);
+  box-shadow: none;
 }
 .switch:checked::after {
+  background: var(--bg);
   transform: translateX(18px);
 }
 /* Address pill on the balance card */
