@@ -87,6 +87,7 @@ run `supabase/setup.sql` once, then `supabase/referrals.sql` and `supabase/refer
 index.html                  Page shell; loads config.js before the app
 public/config.js            Public settings
 public/brand/               Logo, wordmark, favicon (owner's files, do not redraw)
+public/pwa/                 Home screen icons for the installed app (manifest is in vite.config.ts)
 public/icons/               Built-in coin and network icons (from @web3icons/core, MIT)
 app/main.tsx                Entry; imports index.css then responsive.css
 app/App.tsx                 Theme state and routes

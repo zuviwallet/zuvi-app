@@ -1,8 +1,41 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { VitePWA } from "vite-plugin-pwa";
 import type { Env } from "./server/env";
 import { handleHistory } from "./server/history";
 import { handleProfile } from "./server/profile";
+
+// Caches only the app's own files. A new release takes over once the app has been fully closed,
+// so the page never changes in the middle of a send or swap.
+const pwa = VitePWA({
+  registerType: "prompt",
+  injectRegister: "script-defer",
+  manifest: {
+    name: "Zuvi Wallet",
+    short_name: "Zuvi",
+    display: "standalone",
+    start_url: "/",
+    theme_color: "#ffffff",
+    background_color: "#ffffff",
+    icons: [
+      { src: "/pwa/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/pwa/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/pwa/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+    ]
+  },
+  workbox: {
+    globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+    globIgnores: ["config.js"],
+    maximumFileSizeToCacheInBytes: 6_000_000,
+    cleanupOutdatedCaches: true,
+    navigateFallbackDenylist: [/^\/api\//],
+    runtimeCaching: [{
+      urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname === "/config.js",
+      handler: "NetworkFirst",
+      options: { cacheName: "zuvi-config" }
+    }]
+  }
+});
 
 // Serves /api/profile and /api/history during `npm run dev`, using secrets from .env.local.
 function devApi(env: Env): Plugin {
@@ -38,4 +71,4 @@ function devApi(env: Env): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => ({ plugins: [react(), devApi(loadEnv(mode, process.cwd(), ""))] }));
+export default defineConfig(({ mode }) => ({ plugins: [react(), pwa, devApi(loadEnv(mode, process.cwd(), ""))] }));

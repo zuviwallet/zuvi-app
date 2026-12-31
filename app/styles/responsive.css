@@ -1,5 +1,5 @@
 /* Mobile first: index.css is the phone layout. These rules adapt it outwards. */
-.app-frame{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.app-frame{padding-top:env(safe-area-inset-top);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .balance-card strong{font-size:clamp(28px,9vw,36px);overflow-wrap:anywhere}
 .wallet-main,.wallet-side{min-width:0}
 
