@@ -31,7 +31,10 @@ const page = (name: string, element: ReactNode) => (
 
 export default function App() {
   const [dark, setDark] = useState(initialDark);
-  useEffect(() => { document.body.classList.toggle("dark", dark); }, [dark]);
+  useEffect(() => {
+    document.body.classList.toggle("dark", dark);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(document.body).getPropertyValue("--bg").trim());
+  }, [dark]);
   useSynced(() => setDark(initialDark()));
   const toggle = () => {
     try { localStorage.setItem("zuvi-theme", dark ? "light" : "dark"); } catch { /* storage blocked */ }
