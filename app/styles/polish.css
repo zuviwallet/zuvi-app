@@ -24,7 +24,7 @@ h1{font-size:var(--text-xl);font-weight:800;letter-spacing:-.03em}
 .note,.error,.field,.details,.link{font-size:var(--text-sm)}
 
 /* The balance is the one big thing on screen */
-.balance-card{gap:10px;padding:24px;border-radius:24px}
+.balance-card{gap:10px;padding:22px 16px;border-radius:28px}
 .balance-card strong{font-size:clamp(32px,11vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.045em}
 .balance-card span,.balance-card small{font-size:var(--text-sm)}
 
@@ -46,7 +46,9 @@ h1{font-size:var(--text-xl);font-weight:800;letter-spacing:-.03em}
 .error,
 .empty-state,
 .history-tab{border-radius:var(--radius-control)}
-.asset-actions button,.asset-actions a{border-radius:var(--radius-surface);padding:16px 6px;gap:8px;font-size:var(--text-sm)}
+.asset-actions button,.asset-actions a{flex-direction:row;justify-content:center;gap:6px;min-height:48px;padding:8px 4px;border:0;border-radius:var(--radius-pill);background:#fff;color:var(--zuvi-maroon);font-size:var(--text-sm)}
+.asset-actions svg{width:17px;flex-shrink:0;color:inherit}
+.balance-card :focus-visible{box-shadow:0 0 0 3px #fff}
 
 /* Buttons and fields share one height */
 .primary-button,.secondary-button{min-height:52px;font-size:var(--text-md);font-weight:800}
@@ -56,8 +58,11 @@ h1{font-size:var(--text-xl);font-weight:800;letter-spacing:-.03em}
 .wallet-button{min-height:40px;font-size:var(--text-sm)}
 
 /* Rows */
-.token-list a{align-items:center;gap:12px;padding:14px 8px}
-.token-list li:last-child a,.manage-list li:last-child label{border-bottom:0}
+.token-list{display:flex;flex-direction:column;gap:10px}
+.token-list a{align-items:center;gap:12px;padding:14px 16px;border:0;border-radius:var(--radius-surface);background:var(--surface)}
+.manage-link{display:inline-flex;align-items:center;min-height:44px;font-size:var(--text-sm);font-weight:800;text-decoration:none}
+.empty-toggle{width:100%;min-height:44px;border:0;background:none;color:var(--muted);font-size:var(--text-sm);font-weight:700}
+.manage-list li:last-child label{border-bottom:0}
 .menu-row{padding:16px 8px;border-radius:var(--radius-control);font-size:var(--text-md)}
 .empty-state{padding:36px 20px;font-size:var(--text-sm);line-height:1.6}
 
@@ -66,7 +71,16 @@ h1{font-size:var(--text-xl);font-weight:800;letter-spacing:-.03em}
 
 /* Spacing */
 .page-content>.screen>h1:first-child{margin-bottom:24px}
-.asset-actions{margin:16px 0 32px}
+/* The main actions sit inside the balance card */
+.asset-actions{gap:8px;margin:8px 0 0}
+
+/* Floating bottom bar */
+.bottom-nav{background:var(--raised);box-shadow:0 8px 30px rgba(0,0,0,.14)}
+
+/* Swap: an easy Max target and a readable disabled button */
+.swap-box .link{min-height:36px;padding:0 8px}
+.swap-box .link:disabled{opacity:.75}
+.swap-cta:disabled{background:var(--surface);border:1px solid var(--line);color:var(--muted);opacity:1}
 .history-back{margin-bottom:16px}
 
 /* Motion: only to answer what you just did */
@@ -75,9 +89,10 @@ button,a.menu-row,.asset-actions a,.history-tab,.nav-item,.token-list a{
   transition:background-color .15s,border-color .15s,color .15s,opacity .15s,scale .12s var(--ease);
 }
 button:not(:disabled):not(.card-handle):active,.asset-actions a:active,.nav-item:active,.history-tab:active{scale:.97}
-.menu-row:active,.token-list a:active{background:var(--surface)}
+.menu-row:active,.token-list a:active{background:var(--line)}
 @media (hover:hover){
-  .menu-row:hover,.token-list a:hover,.manage-list label:hover{background:var(--surface)}
+  .menu-row:hover,.manage-list label:hover{background:var(--surface)}
+  .token-list a:hover{background:var(--line)}
   .asset-actions button:not(:disabled):hover,.asset-actions a:hover,.history-tab:hover,.icon-button:hover{border-color:var(--accent-text)}
   .primary-button:not(:disabled):hover,.wallet-button:not(:disabled):hover{filter:brightness(1.12)}
   .nav-item:not(.active):hover{color:var(--text)}

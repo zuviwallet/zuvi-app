@@ -1,6 +1,6 @@
 import { Spinner } from "../components/Spinner";
 import { useCallback, useState } from "react";
-import { ArrowDownToLine, ArrowUpFromLine, History, Banknote, Plus, RefreshCw, Eye, EyeOff } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, History, Banknote, RefreshCw, Eye, EyeOff } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ChainSelect } from "../components/ChainSelect";
 import { TokenIcon } from "../components/TokenIcon";
@@ -38,6 +38,11 @@ export function WalletPage() {
   const listed = [...TOKENS, ...extraTokens].filter((t) => isListed(prefs, t, allBalances[tokenKey(t)] ?? 0n));
   const worth = (t: Token) => holdingRank(allBalances[tokenKey(t)], t.decimals, allPrices[tokenKey(t)]);
   const visible = listed.filter((t) => !chain || t.chainId === chain).sort((a, b) => worth(b) - worth(a));
+  // Empty assets are tucked away unless nothing is funded.
+  const [showEmpty, setShowEmpty] = useState(false);
+  const funded = visible.filter((t) => allBalances[tokenKey(t)] !== 0n);
+  const emptyCount = funded.length ? visible.length - funded.length : 0;
+  const rows = showEmpty || !emptyCount ? visible : funded;
   const { asset } = useParams();
   const selected = asset ? [...TOKENS, ...extraTokens].find((t) => tokenKey(t) === asset) : undefined;
   const navigate = useNavigate();
@@ -59,6 +64,11 @@ export function WalletPage() {
               <AddressChip key={address} address={address} />
             </div>
           : <small>Create your wallet with Google, X or email</small>}
+        {address && <div className="asset-actions">
+            <button type="button" disabled={!live} onClick={() => setSheet("send")}><ArrowUpFromLine />Send</button>
+            <button type="button" disabled={!live} onClick={() => setSheet("receive")}><ArrowDownToLine />Receive</button>
+            <Link to="/buy"><Banknote />Buy / Sell</Link>
+          </div>}
       </div>
 
       {!address && <ConnectButton />}
@@ -70,11 +80,6 @@ export function WalletPage() {
             </button>
           ))}
         </div>}
-        <div className="asset-actions">
-          <button type="button" disabled={!live} onClick={() => setSheet("send")}><ArrowUpFromLine />Send</button>
-          <button type="button" disabled={!live} onClick={() => setSheet("receive")}><ArrowDownToLine />Receive</button>
-          <Link to="/buy"><Banknote />Buy / Sell</Link>
-        </div>
       </>}
       </div>
       {address && <div className="wallet-side">
@@ -82,13 +87,13 @@ export function WalletPage() {
           <h2>Assets</h2>
           <div className="top-actions">
             <button type="button" className="icon-button" onClick={refreshAll} aria-label="Refresh balances"><RefreshCw size={15} className={loading ? "spin" : ""} /></button>
-            <Link to="/tokens" className="icon-button add-token" aria-label="Manage tokens" title="Manage tokens"><Plus size={18} /></Link>
+            <Link to="/tokens" className="manage-link">Manage</Link>
           </div>
         </div>
         {(failed.length > 0 || evmFailed.length > 0) && <p className="note">Some balances may be out of date. Tap refresh.</p>}
         {visible.length === 0
-          ? <div className="empty-state">{loading ? <Spinner label="Loading balances" /> : <>{held.some((t) => !chain || t.chainId === chain) ? "Your tokens are switched off. Tap + to show them." : <>{chain ? "No funds on this network." : "No funds yet."} Receive crypto to get started.</>}</>}</div>
-          : <ul className="token-list">{visible.map((t) => (
+          ? <div className="empty-state">{loading ? <Spinner label="Loading balances" /> : <>{held.some((t) => !chain || t.chainId === chain) ? "Your tokens are switched off. Tap Manage to show them." : <>{chain ? "No funds on this network." : "No funds yet."} Receive crypto to get started.</>}</>}</div>
+          : <ul className="token-list">{rows.map((t) => (
               <li key={tokenKey(t)}>
                 <Link to={`/wallet/${tokenKey(t)}`}>
                   <div className="asset-id"><TokenIcon token={t} /><span><strong>{t.symbol}</strong><small>{getChain(t.chainId).name}</small></span></div>
@@ -97,6 +102,9 @@ export function WalletPage() {
                 </Link>
               </li>))}
             </ul>}
+        {emptyCount > 0 && <button type="button" className="empty-toggle" aria-expanded={showEmpty} onClick={() => setShowEmpty(!showEmpty)}>
+          {showEmpty ? "Hide" : "Show"} {emptyCount} empty {emptyCount === 1 ? "asset" : "assets"}
+        </button>}
       </div>}
 
       {address && <Link to="/history" className="history-tab">
