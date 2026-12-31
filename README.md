@@ -192,7 +192,7 @@ EVM only. No Tron, Solana or Bitcoin.
 - Maroon `#800000` (primary), green `#0B3D2E` (buy), black `#000000` (dark background).
 - Use the CSS variables, not hard-coded colours. Check both light and dark (`body.dark`).
 - Mobile first: phone styles go in `index.css`, larger screens in `responsive.css` with `min-width`.
-- Breakpoints: 700px tablet, 1024px desktop (side menu, two-column wallet).
+- Breakpoints: 700px tablet, 1024px desktop (two-column wallet).
 - The pop-up `Sheet` is deliberately non-modal so Privy's window can appear above it.
 
 ## 11. Deploy
