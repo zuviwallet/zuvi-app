@@ -5,6 +5,8 @@ export const REMOVED_CHANGED = "zuvi-removed";
 const LIST = "zuvi-removed-wallets", PENDING = "zuvi-removed-pending";
 
 export const readRemoved = () => (readCache<string[]>(LIST) ?? []).map((a) => a.toLowerCase());
+// False until this device has received the list, so removed wallets are not shown meanwhile.
+export const removedKnown = () => readCache(LIST) !== undefined;
 export const readPending = () => readCache<Record<string, boolean>>(PENDING) ?? {};
 
 export function writeRemoved(list: string[], pending: Record<string, boolean>) {

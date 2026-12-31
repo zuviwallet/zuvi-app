@@ -5,6 +5,7 @@ import { ProfileDrawer } from "../components/ProfileDrawer";
 import { Avatar } from "../components/Avatar";
 import { useProfile } from "../wallet/useProfile";
 import { pushPrefs, syncProfiles } from "../utils/sync";
+import { readPending, readRemoved, writeRemoved } from "../utils/removed";
 import { LOCAL_CHANGE } from "../utils/pending";
 import { ArrowLeftRight, Banknote, ChartCandlestick, Moon, Sun, Wallet as WalletIcon } from "lucide-react";
 import { Logo } from "../components/Logo";
@@ -27,7 +28,7 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
   useEffect(() => {
     if (!wallet.authenticated || !addresses) return;
     // If this fails, the browser copy stays and the next visit tries again.
-    syncProfiles(wallet.getAccessToken, addresses.split(",")).catch(() => {});
+    syncProfiles(wallet.getAccessToken, addresses.split(",")).catch(() => writeRemoved(readRemoved(), readPending()));
   }, [wallet.authenticated, addresses]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!wallet.authenticated) return;

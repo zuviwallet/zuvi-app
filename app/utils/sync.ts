@@ -1,7 +1,7 @@
 import { readProfile, saveProfile, type Profile } from "./profile";
 import { syncPrefs, type RemotePrefs } from "./sync-prefs";
 import { writePayTo } from "./referral";
-import { readPending, readRemoved, writeRemoved } from "./removed";
+import { readPending, readRemoved, removedKnown, writeRemoved } from "./removed";
 
 // Keeps names, pictures, removed wallets, assets and settings the same on every device. The browser copy is used
 // straight away; a change that has not reached the server yet is marked `unsynced`.
@@ -50,7 +50,7 @@ async function syncRemoved(getToken: GetToken, remote: Record<string, boolean>) 
   const merged = { ...remote, ...changes, ...pending };
   const list = Object.keys(merged).filter((a) => merged[a]);
   const same = list.sort().join() === readRemoved().sort().join();
-  if (!same || Object.keys(pending).length !== Object.keys(readPending()).length) writeRemoved(list, pending);
+  if (!same || Object.keys(pending).length !== Object.keys(readPending()).length || !removedKnown()) writeRemoved(list, pending);
 }
 
 export interface ReferralInfo { code: string; invited: number; canEnter: boolean; referred: boolean; payTo: string | null }
