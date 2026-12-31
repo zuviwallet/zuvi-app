@@ -116,3 +116,8 @@
     max-height:96svh;
   }
 }
+@media (max-width:379px) {
+  .asset-actions svg {
+    display: none;
+  }
+}
