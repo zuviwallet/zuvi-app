@@ -19,9 +19,9 @@ const ProfilePage = lazy(() => import("./pages/ProfilePage").then((m) => ({ defa
 function initialDark() {
   try {
     const saved = localStorage.getItem("zuvi-theme");
-    if (saved) return saved === "dark";
+    if (saved) return saved !== "light";
   } catch { /* storage blocked */ }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return true;
 }
 
 // The key gives each page its own boundary, so leaving a failed page clears the error.

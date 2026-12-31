@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0e0e0e" />
+    <meta name="color-scheme" content="dark" />
     <meta name="description" content="Zuvi: a crypto wallet to send, receive and swap." />
     <link rel="icon" type="image/svg+xml" href="/brand/zuvi-favicon.svg" />
     <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" />
@@ -11,11 +12,22 @@
     <title>Zuvi Wallet</title>
     <link rel="preconnect" href="https://li.quest" crossorigin />
 </head>
-  <body>
+  <body class="dark">
+    <!-- Paints the theme and a loading ring before the app files arrive. -->
+    <style>body{margin:0;background:#fff;color:#0e0e0e}body.dark{background:#0e0e0e;color:#f5f5f5}.boot-ring{width:28px;height:28px;margin:40vh auto 0;border:3px solid;border-top-color:transparent;border-radius:50%;animation:boot-spin .7s linear infinite}@keyframes boot-spin{to{transform:rotate(360deg)}}</style>
+    <script>
+      try {
+        if (localStorage.getItem("zuvi-theme") === "light") {
+          document.body.classList.remove("dark");
+          document.querySelector('meta[name="theme-color"]').content = "#ffffff";
+        }
+      } catch (e) {}
+    </script>
     <div id="root">
+      <div class="boot-ring" role="status" aria-label="Loading"></div>
       <!-- React replaces this. It appears only if the app has not started after 8 seconds. -->
       <style>@keyframes boot { to { visibility: visible; } }</style>
-      <p style="visibility:hidden;animation:boot 0s 8s forwards;text-align:center;font-family:sans-serif;margin-top:40vh">
+      <p style="visibility:hidden;animation:boot 0s 8s forwards;text-align:center;font-family:sans-serif;margin-top:24px">
         Zuvi is taking too long to load. <a href="">Reload</a>
       </p>
     </div>
