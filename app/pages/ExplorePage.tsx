@@ -1,15 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ExternalLink, Globe, Search } from "lucide-react";
 import { DAPPS, toSiteUrl } from "../utils/dapps";
+import { loadSuggestions, suggest, type Suggestion } from "../utils/dapp-suggest";
 
 export function ExplorePage() {
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
+  const [list, setList] = useState<Suggestion[]>([]);
+  const [failed, setFailed] = useState(false);
+  const typing = query.length >= 2;
+
+  useEffect(() => {
+    if (!typing) return;
+    setFailed(false);
+    loadSuggestions().then(setList).catch(() => setFailed(true));
+  }, [typing, query]);
+
   const matches = DAPPS.filter(({ name, category, url }) => `${name} ${category} ${new URL(url).host}`.toLowerCase().includes(query));
 
   const site = toSiteUrl(search);
   // A listed site already has its own row.
   const unlisted = site && !DAPPS.some((d) => new URL(d.url).host === site.host);
+
+  const suggestions = suggest(list, query, matches.map((d) => d.url), 5 - matches.length);
 
   return (
     <section className="screen">
@@ -39,6 +52,15 @@ export function ExplorePage() {
             </a>
           </li>
         ))}
+        {suggestions.map(({ name, url, category }) => (
+          <li key={url}>
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              <span className="dapp-mark" aria-hidden="true">{name[0]}</span>
+              <span className="dapp-text"><strong>{name}</strong><small>{category} · {new URL(url).host} · not checked by Zuvi</small></span>
+              <ExternalLink size={18} />
+            </a>
+          </li>
+        ))}
         {query && !site && (
           <li>
             <a href={`https://duckduckgo.com/?q=${encodeURIComponent(search.trim())}`} target="_blank" rel="noopener noreferrer">
@@ -49,6 +71,7 @@ export function ExplorePage() {
           </li>
         )}
       </ul>
+      {failed && typing && <p className="note">Suggestions are unavailable right now.</p>}
     </section>
   );
 }
