@@ -4,7 +4,6 @@ import { Check, ChevronRight, Copy } from "lucide-react";
 import { Avatar } from "./Avatar";
 import { ConnectButton } from "./ConnectPrompt";
 import { ImportSheet } from "./ImportSheet";
-import { setAdded } from "../utils/added";
 import { PROFILE_MENU } from "../utils/profile-menu";
 import { useWallet } from "../wallet/context";
 import { useProfile } from "../wallet/useProfile";
@@ -83,7 +82,7 @@ export function ProfileDrawer({ open, onOpen, onClose }: { open: boolean; onOpen
           </nav>
         </div>
       </dialog>
-      {adding && <ImportSheet onClose={() => setAdding(false)} onDone={(made) => setAdded({ step: "done", address: made, imported: true })} />}
+      {adding && <ImportSheet onClose={() => setAdding(false)} />}
     </>
   );
 }

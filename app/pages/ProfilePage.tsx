@@ -119,7 +119,7 @@ function ManageAccount() {
           <button type="button" className="secondary-button" onClick={() => setSheet("import")}>Import wallet</button>
         </Sheet>
       )}
-      {sheet === "import" && <ImportSheet onClose={() => setSheet(undefined)} onDone={(made) => setAdded({ step: "done", address: made, imported: true })} />}
+      {sheet === "import" && <ImportSheet onClose={() => setSheet(undefined)} />}
       {sheet === "remove" && <RemoveSheet address={address} balance={known && !loading && evmFailed.length === 0 ? total : undefined} onClose={() => setSheet(undefined)} />}
     </>
   );

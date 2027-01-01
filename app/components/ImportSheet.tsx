@@ -1,10 +1,11 @@
 import { Spinner } from "./Spinner";
 import { useState } from "react";
 import { Sheet } from "./Sheet";
+import { setAdded } from "../utils/added";
 import { useWallet } from "../wallet/context";
 import { safeReason } from "../utils/safe-error";
 
-export function ImportSheet({ onClose, onDone }: { onClose(): void; onDone?(address: string): void }) {
+export function ImportSheet({ onClose }: { onClose(): void }) {
   const wallet = useWallet();
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
@@ -18,10 +19,13 @@ export function ImportSheet({ onClose, onDone }: { onClose(): void; onDone?(addr
     setBusy(true);
     setFailed(undefined);
     try {
-      const address = await wallet.importKey(privateKey);
+      setAdded({ step: "importing" });
+      // Keep the animation up long enough to be seen.
+      const [address] = await Promise.all([wallet.importKey(privateKey), new Promise((done) => setTimeout(done, 1500))]);
       onClose();
-      onDone?.(address);
+      setAdded({ step: "done", address, imported: true });
     } catch (error) {
+      setAdded();
       // Never show or log the raw error: it may contain the key.
       setFailed(safeReason(error, privateKey));
     } finally { setBusy(false); }

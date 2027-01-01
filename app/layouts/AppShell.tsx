@@ -13,6 +13,7 @@ import { useWallet } from "../wallet/context";
 import { setAdded, useAdded } from "../utils/added";
 import { WalletAdded } from "../components/WalletAdded";
 import { Toast } from "../components/Toast";
+import { WalletProgress } from "../components/WalletProgress";
 
 const nav = [
   { to: "/wallet", label: "Wallet", Icon: WalletIcon },
@@ -66,7 +67,7 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
           <NavLink key={to} to={to} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}><Icon size={20} /><span>{label}</span></NavLink>
         ))}
       </nav>
-      {wallet.authenticated && added?.step === "creating" && <div className="wallet-added"><div className="wallet-added-body"><Spinner label="Creating your wallet" /></div></div>}
+      {wallet.authenticated && (added?.step === "creating" || added?.step === "importing") && <WalletProgress importing={added.step === "importing"} />}
       {wallet.authenticated && added?.step === "done" && <WalletAdded address={added.address} imported={added.imported} />}
       {added?.step === "failed" && <Toast toast={{ kind: "error", text: "Couldn't create the wallet. Refresh and check your wallets before trying again." }} onClose={() => setAdded()} />}
       <ProfileDrawer open={drawer} onOpen={openDrawer} onClose={closeDrawer} />

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 // Kept outside the page: the page is rebuilt when the selected wallet changes, which would lose this.
-export type Added = { step: "creating" } | { step: "failed" } | { step: "done"; address: string; imported: boolean };
+export type Added = { step: "creating" } | { step: "importing" } | { step: "failed" } | { step: "done"; address: string; imported: boolean };
 
 let current: Added | undefined;
 const listeners = new Set<() => void>();
