@@ -2,7 +2,7 @@ import { Toast, type ToastState } from "../components/Toast";
 import { useState, type ChangeEvent } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import BackLink from "../components/BackLink";
-import { ChevronRight, KeyRound, Pencil, Plus, Tag, Trash2 } from "lucide-react";
+import { ChevronRight, KeyRound, Pencil, Tag, Trash2 } from "lucide-react";
 import { useWallet } from "../wallet/context";
 import { usePortfolio } from "../wallet/usePortfolio";
 import { Avatar } from "../components/Avatar";
@@ -11,8 +11,6 @@ import { ConnectButton } from "../components/ConnectPrompt";
 import { Sheet } from "../components/Sheet";
 import { SecurityPrivacy } from "../components/SecurityPrivacy";
 import { TermsOfUse } from "../components/TermsOfUse";
-import { ImportSheet } from "../components/ImportSheet";
-import { setAdded } from "../utils/added";
 import { RemoveSheet } from "../components/RemoveSheet";
 import { Referral } from "../components/Referral";
 import { PROFILE_MENU } from "../utils/profile-menu";
@@ -43,7 +41,7 @@ function ManageAccount() {
   const { address, authenticated, getAccessToken } = wallet;
   const { total, known, loading, evmFailed } = usePortfolio(address);
   const profile = useProfile(address);
-  const [sheet, setSheet] = useState<"name" | "add" | "import" | "remove">();
+  const [sheet, setSheet] = useState<"name" | "remove">();
   const [name, setName] = useState("");
   const [toast, setToast] = useState<ToastState>();
 
@@ -60,20 +58,6 @@ function ManageAccount() {
     setToast({ kind: "busy", text: "Saving" });
     try { await pushProfile(getAccessToken, address); setToast({ kind: "done", text: "Saved" }); }
     catch { setToast({ kind: "done", text: "Saved on this device" }); }
-  }
-
-  async function create() {
-    const name = `My wallet ${wallet.addresses.length + 1}`;
-    setSheet(undefined);
-    setAdded({ step: "creating" });
-    try {
-      const made = await wallet.createNewWallet();
-      saveProfile(made, { name, unsynced: true });
-      if (authenticated) void pushProfile(getAccessToken, made).catch(() => {});
-      setAdded({ step: "done", address: made, imported: false });
-    } catch {
-      setAdded({ step: "failed" });
-    }
   }
 
   async function pick(e: ChangeEvent<HTMLInputElement>) {
@@ -102,7 +86,6 @@ function ManageAccount() {
         <button type="button" className="menu-row" onClick={() => { setName(profile.name ?? ""); setSheet("name"); }}>
           <Tag size={20} /><span>Wallet name</span><small>{profile.name || "My wallet"}</small><ChevronRight size={17} />
         </button>
-        <button type="button" className="menu-row" onClick={() => setSheet("add")}><Plus size={20} /><span>Add wallet</span><ChevronRight size={17} /></button>
         <button type="button" className="menu-row" onClick={wallet.exportKey}><KeyRound size={20} /><span>Export private key</span><ChevronRight size={17} /></button>
       </div>
       {wallet.addresses.length > 1 && <button type="button" className="secondary-button danger-outline" onClick={() => setSheet("remove")}><Trash2 size={15} /> Remove wallet</button>}
@@ -113,13 +96,6 @@ function ManageAccount() {
           <button type="button" className="primary-button" onClick={() => { setSheet(undefined); void save({ name: name.trim() }); }}>Save</button>
         </Sheet>
       )}
-      {sheet === "add" && (
-        <Sheet title="Add wallet" onClose={() => setSheet(undefined)}>
-          <button type="button" className="primary-button" onClick={() => void create()}>Create wallet</button>
-          <button type="button" className="secondary-button" onClick={() => setSheet("import")}>Import wallet</button>
-        </Sheet>
-      )}
-      {sheet === "import" && <ImportSheet onClose={() => setSheet(undefined)} />}
       {sheet === "remove" && <RemoveSheet address={address} balance={known && !loading && evmFailed.length === 0 ? total : undefined} onClose={() => setSheet(undefined)} />}
     </>
   );

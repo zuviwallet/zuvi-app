@@ -18,8 +18,6 @@ import { isListed } from "../utils/token-prefs";
 import { usePortfolio } from "../wallet/usePortfolio";
 import { markChanged } from "../utils/pending";
 import { useSynced } from "../wallet/useSynced";
-import { removedKnown } from "../utils/removed";
-import { readProfile } from "../utils/profile";
 import { LAST_ADDRESS, readCache } from "../utils/cache";
 
 export function WalletPage() {
@@ -71,15 +69,6 @@ export function WalletPage() {
       </div>
 
       {!address && <ConnectButton />}
-      {address && <>
-        {removedKnown() && wallet.addresses.length > 1 && <div className="wallet-switch" role="group" aria-label="Active wallet">
-          {wallet.addresses.map((a) => (
-            <button key={a} type="button" aria-pressed={a === address} onClick={() => wallet.selectAddress(a)}>
-              {readProfile(a).name || `${a.slice(0, 6)}…${a.slice(-4)}`}
-            </button>
-          ))}
-        </div>}
-      </>}
       </div>
       {address && <div className="wallet-side">
         <div className="section-title">

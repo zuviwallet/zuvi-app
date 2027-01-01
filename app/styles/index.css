@@ -2154,3 +2154,26 @@ button:not(:disabled):not(.card-handle):active,
   .wallet-art *, .wallet-track i { animation: none !important; }
   .wallet-coin { transform: translate(52px, -52px); }
 }
+
+/* Switch wallet sheet */
+.switch-total { padding: 20px 24px; border-radius: 24px; background: #0e0e0e; color: #fff; }
+body.dark .switch-total { background: #242424; }
+.switch-total small { display: block; opacity: .6; }
+.switch-total strong { font-size: 32px; font-weight: 600; }
+.switch-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.switch-row { display: flex; align-items: center; border: 1.5px solid transparent; border-radius: 24px; background: var(--surface); }
+.switch-row.active { border-color: var(--text); }
+.switch-row button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.switch-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 14px 4px 14px 14px; text-align: left; }
+.switch-face { position: relative; display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 16px; background: var(--bg); font-weight: 600; }
+.switch-face img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.switch-face i { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--text); color: var(--bg); }
+.switch-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.switch-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.switch-info small { color: var(--muted); }
+.switch-pick b { font-weight: 600; }
+.switch-copy { display: grid; place-items: center; width: 44px; height: 44px; margin-right: 4px; flex-shrink: 0; }
+.switch-add { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
+.switch-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.switch-choices button { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 16px; border: 0; border-radius: 24px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.switch-choices small { color: var(--muted); }

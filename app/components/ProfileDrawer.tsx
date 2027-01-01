@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Check, ChevronRight, Copy } from "lucide-react";
 import { Avatar } from "./Avatar";
 import { ConnectButton } from "./ConnectPrompt";
-import { ImportSheet } from "./ImportSheet";
+import { SwitchSheet } from "./SwitchSheet";
 import { PROFILE_MENU } from "../utils/profile-menu";
 import { useWallet } from "../wallet/context";
 import { useProfile } from "../wallet/useProfile";
@@ -14,7 +14,7 @@ export function ProfileDrawer({ open, onOpen, onClose }: { open: boolean; onOpen
   const profile = useProfile(address);
   const ref = useRef<HTMLDialogElement>(null);
   const [copied, setCopied] = useState(false);
-  const [adding, setAdding] = useState(false);
+  const [switching, setSwitching] = useState(false);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -64,7 +64,7 @@ export function ProfileDrawer({ open, onOpen, onClose }: { open: boolean; onOpen
         <div className="drawer-body">
           <div className="drawer-top">
             <Avatar photo={profile.photo} />
-            {address && <button type="button" className="drawer-add" onClick={() => { onClose(); setAdding(true); }}>Add</button>}
+            {address && <button type="button" className="drawer-add" onClick={() => { onClose(); setSwitching(true); }}>Switch</button>}
           </div>
           {address ? (
             <div className="drawer-user">
@@ -82,7 +82,7 @@ export function ProfileDrawer({ open, onOpen, onClose }: { open: boolean; onOpen
           </nav>
         </div>
       </dialog>
-      {adding && <ImportSheet onClose={() => setAdding(false)} />}
+      {switching && <SwitchSheet onClose={() => setSwitching(false)} />}
     </>
   );
 }
