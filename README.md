@@ -101,7 +101,7 @@ vercel.json          Sends page routes to index.html
 ```
 
 ## 8. How it works
-Routes: `/wallet`, `/tokens`, `/swap`, `/trade`, `/explore`, `/buy`, `/history`, `/profile/:section`. Anything else redirects to `/wallet`.
+Routes: `/wallet`, `/tokens`, `/swap`, `/trade`, `/buy`, `/history`, `/profile/:section`. Anything else redirects to `/wallet`.
 
 **Wallet.** Screens use `useWallet()` only. Do not call Privy hooks in pages or components:
 they crash when Privy is not configured. Add new wallet actions to `context.ts` (both the
@@ -109,8 +109,6 @@ interface and `unconfiguredWallet`) and implement them in `WalletProvider.tsx`.
 
 **Asset details.** `/wallet/:asset` shows the wallet with a draggable card on top. Drag its top up to
 expand, down to close. It is non-modal for the same reason as `Sheet`.
-
-**Explore.** The round search button opens `/explore`, a hand-picked dApp list (`app/utils/dapps.ts`). Typing a web address opens any https site, and other text can be searched on DuckDuckGo. From two letters, up to five suggestions come from DefiLlama's public protocol list (`app/utils/dapp-suggest.ts`), ranked by money deposited (TVL). Logos also come from that list. Sites open in a new tab. Zuvi cannot connect to them yet.
 
 **Manage tokens.** `/tokens` (the + on Assets) lists the built-in tokens and LI.FI verified tokens.
 Both this list and Assets put the biggest USD holding first.

@@ -7,7 +7,7 @@ import { useProfile } from "../wallet/useProfile";
 import { pushPrefs, syncProfiles } from "../utils/sync";
 import { readPending, readRemoved, writeRemoved } from "../utils/removed";
 import { LOCAL_CHANGE } from "../utils/pending";
-import { ArrowLeftRight, Banknote, ChartCandlestick, Moon, Search, Sun, Wallet as WalletIcon } from "lucide-react";
+import { ArrowLeftRight, Banknote, ChartCandlestick, Moon, Sun, Wallet as WalletIcon } from "lucide-react";
 import { Logo } from "../components/Logo";
 import { useWallet } from "../wallet/context";
 
@@ -58,12 +58,9 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
       </header>
       <main className="page-content" key={wallet.address ?? "guest"}><Outlet /></main>
       <nav className="bottom-nav" aria-label="Main navigation">
-        <div className="nav-pill">
-          {nav.map(({ to, label, Icon }) => (
-            <NavLink key={to} to={to} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}><Icon size={20} /><span>{label}</span></NavLink>
-          ))}
-        </div>
-        <NavLink to="/explore" aria-label="Explore dApps" title="Explore dApps" className={({ isActive }) => isActive ? "nav-search active" : "nav-search"}><Search size={22} /></NavLink>
+        {nav.map(({ to, label, Icon }) => (
+          <NavLink key={to} to={to} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}><Icon size={20} /><span>{label}</span></NavLink>
+        ))}
       </nav>
       <ProfileDrawer open={drawer} onOpen={openDrawer} onClose={closeDrawer} />
     </div>

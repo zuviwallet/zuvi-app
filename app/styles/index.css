@@ -272,11 +272,6 @@ h1 {
   max-width:448px;
   margin:0 auto;
   display:flex;
-  gap:8px;
-}
-.nav-pill {
-  flex:1;
-  display:flex;
   padding:4px;
   background:var(--surface);
   border-radius:999px;
@@ -299,22 +294,6 @@ h1 {
 .nav-item.active {
   background: var(--text);
   color: var(--bg);
-}
-.nav-search {
-  flex:none;
-  align-self:center;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:52px;
-  height:52px;
-  border-radius:999px;
-  background:var(--surface);
-  color:var(--muted);
-}
-.nav-search.active {
-  background:var(--text);
-  color:var(--bg);
 }
 .wallet-switch button[aria-pressed="true"] {
   background: var(--text);
@@ -1786,7 +1765,6 @@ a.menu-row,
 .asset-actions a,
 .history-tab,
 .nav-item,
-.nav-search,
 .token-list a {
   -webkit-tap-highlight-color:transparent;
   transition:background-color .15s,border-color .15s,color .15s,opacity .15s,scale .12s var(--ease);
@@ -1794,7 +1772,6 @@ a.menu-row,
 button:not(:disabled):not(.card-handle):active,
 .asset-actions a:active,
 .nav-item:active,
-.nav-search:active,
 .history-tab:active {
   scale:.97;
 }
@@ -1810,8 +1787,7 @@ button:not(:disabled):not(.card-handle):active,
   .wallet-button:not(:disabled):hover {
     filter:brightness(1.12);
   }
-  .nav-item:not(.active):hover,
-  .nav-search:not(.active):hover {
+  .nav-item:not(.active):hover {
     color:var(--text);
   }
 }
@@ -2069,11 +2045,3 @@ button:not(:disabled):not(.card-handle):active,
 .swap-group .asset-current {
   background:var(--bg);
 }
-
-/* dApp explorer */
-.dapp-list { list-style:none; margin:16px 0 0; padding:0; }
-.dapp-list a { display:flex; align-items:center; gap:12px; min-height:64px; padding:8px 4px; border-bottom:1px solid var(--line); color:var(--text); text-decoration:none; }
-.dapp-mark { display:flex; flex:none; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:var(--surface); font-weight:600; }
-.dapp-mark img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
-.dapp-text { display:flex; flex:1; min-width:0; flex-direction:column; overflow-wrap:anywhere; }
-.dapp-text small, .dapp-list svg { color:var(--muted); font-size:var(--text-sm); }
