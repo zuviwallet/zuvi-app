@@ -12,3 +12,15 @@ export const DAPPS: Dapp[] = [
   { name: "OpenSea", url: "https://opensea.io", category: "NFTs" },
   { name: "Snapshot", url: "https://snapshot.box", category: "Voting" }
 ];
+
+/** The address to open when the search text is a web address. Only https, and no hidden user names. */
+export function toSiteUrl(text: string): URL | undefined {
+  const value = text.trim();
+  if (!value || /\s/.test(value)) return;
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`);
+    // A name with no dot, such as "aster", is a search and not an address.
+    if (url.protocol !== "https:" || url.username || url.password || !/\.([a-z]{2,}|xn--[a-z0-9-]+)$/.test(url.hostname)) return;
+    return url;
+  } catch { return; }
+}

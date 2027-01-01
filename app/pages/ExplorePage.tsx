@@ -1,22 +1,35 @@
 import { useState } from "react";
-import { ExternalLink, Search } from "lucide-react";
-import { DAPPS } from "../utils/dapps";
+import { ExternalLink, Globe, Search } from "lucide-react";
+import { DAPPS, toSiteUrl } from "../utils/dapps";
 
 export function ExplorePage() {
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
   const matches = DAPPS.filter(({ name, category, url }) => `${name} ${category} ${new URL(url).host}`.toLowerCase().includes(query));
 
+  const site = toSiteUrl(search);
+  // A listed site already has its own row.
+  const unlisted = site && !DAPPS.some((d) => new URL(d.url).host === site.host);
+
   return (
     <section className="screen">
       <h1>Explore</h1>
       <div className="search">
         <Search size={18} />
-        <input type="search" aria-label="Search dApps" placeholder="Search dApps" autoComplete="off" spellCheck={false}
+        <input type="search" aria-label="Search dApps or type a website" placeholder="Search or type a website" autoComplete="off" spellCheck={false}
           value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
       <p className="note">Sites open in a new tab. Connecting your Zuvi wallet to them is not available yet.</p>
       <ul className="dapp-list">
+        {unlisted && (
+          <li>
+            <a href={site.href} target="_blank" rel="noopener noreferrer">
+              <span className="dapp-mark" aria-hidden="true"><Globe size={18} /></span>
+              <span className="dapp-text"><strong>Open {site.host}</strong><small>Not checked by Zuvi. Make sure the address is right.</small></span>
+              <ExternalLink size={18} />
+            </a>
+          </li>
+        )}
         {matches.map(({ name, url, category }) => (
           <li key={url}>
             <a href={url} target="_blank" rel="noopener noreferrer">
@@ -26,8 +39,16 @@ export function ExplorePage() {
             </a>
           </li>
         ))}
+        {query && !site && (
+          <li>
+            <a href={`https://duckduckgo.com/?q=${encodeURIComponent(search.trim())}`} target="_blank" rel="noopener noreferrer">
+              <span className="dapp-mark" aria-hidden="true"><Search size={18} /></span>
+              <span className="dapp-text"><strong>Search the web for "{search.trim()}"</strong><small>Results are not checked. Watch for fake sites.</small></span>
+              <ExternalLink size={18} />
+            </a>
+          </li>
+        )}
       </ul>
-      {matches.length === 0 && <p className="note">No dApp in the list matches that.</p>}
     </section>
   );
 }
