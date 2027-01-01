@@ -2,7 +2,7 @@ import { FileText, Gift, Headphones, Settings2, ShieldCheck } from "lucide-react
 
 // Used by the side panel and the profile section titles.
 export const PROFILE_MENU = [
-  { to: "manage", label: "Manage account", Icon: Settings2 },
+  { to: "manage", label: "Manage wallet", Icon: Settings2 },
   { to: "referral", label: "Invite friends", Icon: Gift },
   { to: "security", label: "Security and privacy", Icon: ShieldCheck },
   { to: "terms", label: "Terms of Use", Icon: FileText },

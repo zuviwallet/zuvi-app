@@ -36,7 +36,7 @@ const SECTIONS: [string, string[]][] = [
     "The camera is used only when you scan a QR code. The picture is read on your device and Zuvi does not upload or save it."
   ]],
   ["Your choices", [
-    "You can change your wallet name or remove your picture at any time in Manage account.",
+    "You can change your wallet name or remove your picture at any time in Manage wallet.",
     "Clearing your browser data removes what is saved on that device, not what is in our database. There is no button yet to delete your saved account data.",
     "Removing a wallet hides it. It does not delete the wallet, your saved data or anything on the blockchain.",
     "Blockchain records are public and permanent. Anyone can see an address and its transactions, and we cannot delete them."
