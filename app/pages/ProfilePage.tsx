@@ -12,8 +12,7 @@ import { Sheet } from "../components/Sheet";
 import { SecurityPrivacy } from "../components/SecurityPrivacy";
 import { TermsOfUse } from "../components/TermsOfUse";
 import { ImportSheet } from "../components/ImportSheet";
-import { WalletAdded } from "../components/WalletAdded";
-import { Spinner } from "../components/Spinner";
+import { setAdded } from "../utils/added";
 import { RemoveSheet } from "../components/RemoveSheet";
 import { Referral } from "../components/Referral";
 import { PROFILE_MENU } from "../utils/profile-menu";
@@ -45,8 +44,6 @@ function ManageAccount() {
   const { total, known, loading, evmFailed } = usePortfolio(address);
   const profile = useProfile(address);
   const [sheet, setSheet] = useState<"name" | "add" | "import" | "remove">();
-  const [creating, setCreating] = useState(false);
-  const [added, setAdded] = useState<{ address: string; imported: boolean }>();
   const [name, setName] = useState("");
   const [toast, setToast] = useState<ToastState>();
 
@@ -68,19 +65,16 @@ function ManageAccount() {
   async function create() {
     const name = `My wallet ${wallet.addresses.length + 1}`;
     setSheet(undefined);
-    setCreating(true);
+    setAdded({ step: "creating" });
     try {
       const made = await wallet.createNewWallet();
       saveProfile(made, { name, unsynced: true });
       if (authenticated) void pushProfile(getAccessToken, made).catch(() => {});
-      setAdded({ address: made, imported: false });
+      setAdded({ step: "done", address: made, imported: false });
     } catch {
-      setToast({ kind: "error", text: "Couldn't create the wallet. Refresh and check your wallets before trying again." });
-    } finally { setCreating(false); }
+      setAdded({ step: "failed" });
+    }
   }
-
-  if (creating) return <div className="empty-state"><Spinner label="Creating your wallet" /></div>;
-  if (added) return <WalletAdded {...added} />;
 
   async function pick(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -125,7 +119,7 @@ function ManageAccount() {
           <button type="button" className="secondary-button" onClick={() => setSheet("import")}>Import wallet</button>
         </Sheet>
       )}
-      {sheet === "import" && <ImportSheet onClose={() => setSheet(undefined)} onDone={(made) => setAdded({ address: made, imported: true })} />}
+      {sheet === "import" && <ImportSheet onClose={() => setSheet(undefined)} onDone={(made) => setAdded({ step: "done", address: made, imported: true })} />}
       {sheet === "remove" && <RemoveSheet address={address} balance={known && !loading && evmFailed.length === 0 ? total : undefined} onClose={() => setSheet(undefined)} />}
     </>
   );

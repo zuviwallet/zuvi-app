@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { Check, Copy } from "lucide-react";
 import { Avatar } from "./Avatar";
+import { setAdded } from "../utils/added";
 import { useWallet } from "../wallet/context";
 import { useProfile } from "../wallet/useProfile";
 
@@ -27,7 +28,7 @@ export function WalletAdded({ address, imported }: { address: string; imported: 
           {copied ? "Copied" : `Wallet address: ${address.slice(0, 6)}…${address.slice(-4)}`}{copied ? <Check size={16} /> : <Copy size={16} />}
         </button>
       </div>
-      <button type="button" className="primary-button" onClick={() => navigate("/wallet")}>View wallet</button>
+      <button type="button" className="primary-button" onClick={() => { setAdded(); navigate("/wallet"); }}>View wallet</button>
       {/* Wait until the new wallet is the selected one, so the right key is shown. */}
       <button type="button" className="secondary-button" disabled={wallet.address !== address} onClick={wallet.exportKey}>Back up private key</button>
     </div>,

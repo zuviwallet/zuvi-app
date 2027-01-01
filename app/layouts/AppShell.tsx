@@ -10,6 +10,9 @@ import { LOCAL_CHANGE } from "../utils/pending";
 import { ArrowLeftRight, Banknote, ChartCandlestick, Moon, Sun, Wallet as WalletIcon } from "lucide-react";
 import { Logo } from "../components/Logo";
 import { useWallet } from "../wallet/context";
+import { setAdded, useAdded } from "../utils/added";
+import { WalletAdded } from "../components/WalletAdded";
+import { Toast } from "../components/Toast";
 
 const nav = [
   { to: "/wallet", label: "Wallet", Icon: WalletIcon },
@@ -22,6 +25,7 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
   const wallet = useWallet();
   const profile = useProfile(wallet.address);
   const addresses = wallet.addresses.join();
+  const added = useAdded();
   const [drawer, setDrawer] = useState(false);
   const openDrawer = useCallback(() => setDrawer(true), []);
   const closeDrawer = useCallback(() => setDrawer(false), []);
@@ -62,6 +66,9 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
           <NavLink key={to} to={to} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}><Icon size={20} /><span>{label}</span></NavLink>
         ))}
       </nav>
+      {wallet.authenticated && added?.step === "creating" && <div className="wallet-added"><div className="wallet-added-body"><Spinner label="Creating your wallet" /></div></div>}
+      {wallet.authenticated && added?.step === "done" && <WalletAdded address={added.address} imported={added.imported} />}
+      {added?.step === "failed" && <Toast toast={{ kind: "error", text: "Couldn't create the wallet. Refresh and check your wallets before trying again." }} onClose={() => setAdded()} />}
       <ProfileDrawer open={drawer} onOpen={openDrawer} onClose={closeDrawer} />
     </div>
   );
