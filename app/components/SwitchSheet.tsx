@@ -7,6 +7,7 @@ import { useWallet } from "../wallet/context";
 import { usePortfolio } from "../wallet/usePortfolio";
 import { useProfile } from "../wallet/useProfile";
 import { saveProfile } from "../utils/profile";
+import { readCache, writeCache } from "../utils/cache";
 import { pushProfile } from "../utils/sync";
 import { setAdded } from "../utils/added";
 
@@ -15,10 +16,19 @@ const usd = (value: number) => `$${value.toLocaleString("en-US", { minimumFracti
 function WalletRow({ address, onTotal, onPick }: { address: Address; onTotal(a: string, total?: number): void; onPick(): void }) {
   const wallet = useWallet();
   const { name, photo } = useProfile(address);
-  const { total, known } = usePortfolio(address);
+  // Let the sheet slide in before starting the network requests.
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setLive(true), 300);
+    return () => clearTimeout(timer);
+  }, []);
+  const { total, known } = usePortfolio(live ? address : undefined);
   const [copied, setCopied] = useState(false);
   const active = wallet.address === address;
-  const value = known ? total : undefined;
+  // Show the last total straight away, then replace it with the fresh one.
+  const key = `zuvi-total:${address.toLowerCase()}`;
+  const value = known ? total : readCache<number>(key);
+  useEffect(() => { if (known) writeCache(key, total); }, [key, known, total]);
   useEffect(() => { onTotal(address, value); }, [address, value, onTotal]);
 
   return (
@@ -32,7 +42,7 @@ function WalletRow({ address, onTotal, onPick }: { address: Address; onTotal(a: 
           <strong>{name || "My wallet"}</strong>
           <small>{address.slice(0, 6)}…{address.slice(-4)}</small>
         </span>
-        <b>{known ? usd(total) : "--"}</b>
+        <b>{value === undefined ? "--" : usd(value)}</b>
       </button>
       <button type="button" className="switch-copy" aria-label="Copy wallet address" onClick={() => navigator.clipboard.writeText(address).then(() => setCopied(true)).catch(() => {})}>
         {copied ? <Check size={16} /> : <Copy size={16} />}
