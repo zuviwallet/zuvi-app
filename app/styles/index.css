@@ -2160,4 +2160,3 @@ body.dark .switch-total { background: #242424; }
 .drawer-social { display: flex; justify-content: center; gap: 12px; margin-top: auto; padding-top: 16px; }
 .drawer-social button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
 .drawer-social i { width: 18px; height: 18px; background: currentColor; mask-size: contain; -webkit-mask-size: contain; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; mask-position: center; -webkit-mask-position: center; }
-.start-signin { display: block; min-height: 44px; margin: 12px auto 0; cursor: pointer; }

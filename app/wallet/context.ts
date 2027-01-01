@@ -5,8 +5,6 @@ export interface Wallet {
   configured: boolean;
   ready: boolean;
   authenticated: boolean;
-  /** True just after the account was made, when its first wallet is brand new. */
-  isNewAccount?: boolean;
   address?: Address;
   addresses: Address[];
   selectAddress(address: Address): void;
