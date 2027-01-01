@@ -5,11 +5,11 @@ import type { Env } from "./server/env";
 import { handleHistory } from "./server/history";
 import { handleProfile } from "./server/profile";
 
-// Caches only the app's own files. A new release takes over once the app has been fully closed,
+// Caches only the app's own files. app/utils/app-update.ts decides when a new release takes over,
 // so the page never changes in the middle of a send or swap.
 const pwa = VitePWA({
   registerType: "prompt",
-  injectRegister: "script-defer",
+  injectRegister: false,
   manifest: {
     name: "Zuvi Wallet",
     short_name: "Zuvi",
