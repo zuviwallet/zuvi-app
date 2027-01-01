@@ -2074,5 +2074,6 @@ button:not(:disabled):not(.card-handle):active,
 .dapp-list { list-style:none; margin:16px 0 0; padding:0; }
 .dapp-list a { display:flex; align-items:center; gap:12px; min-height:64px; padding:8px 4px; border-bottom:1px solid var(--line); color:var(--text); text-decoration:none; }
 .dapp-mark { display:flex; flex:none; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:var(--surface); font-weight:600; }
+.dapp-mark img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
 .dapp-text { display:flex; flex:1; min-width:0; flex-direction:column; overflow-wrap:anywhere; }
 .dapp-text small, .dapp-list svg { color:var(--muted); font-size:var(--text-sm); }

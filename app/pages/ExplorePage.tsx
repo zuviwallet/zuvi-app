@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { ExternalLink, Globe, Search } from "lucide-react";
 import { DAPPS, toSiteUrl } from "../utils/dapps";
-import { loadSuggestions, suggest, type Suggestion } from "../utils/dapp-suggest";
+import { DappIcon } from "../components/DappIcon";
+import { loadSuggestions, logoFor, suggest, type Suggestion } from "../utils/dapp-suggest";
 
 export function ExplorePage() {
   const [search, setSearch] = useState("");
@@ -11,10 +12,9 @@ export function ExplorePage() {
   const typing = query.length >= 2;
 
   useEffect(() => {
-    if (!typing) return;
     setFailed(false);
     loadSuggestions().then(setList).catch(() => setFailed(true));
-  }, [typing, query]);
+  }, [query]);
 
   const matches = DAPPS.filter(({ name, category, url }) => `${name} ${category} ${new URL(url).host}`.toLowerCase().includes(query));
 
@@ -46,16 +46,16 @@ export function ExplorePage() {
         {matches.map(({ name, url, category }) => (
           <li key={url}>
             <a href={url} target="_blank" rel="noopener noreferrer">
-              <span className="dapp-mark" aria-hidden="true">{name[0]}</span>
+              <DappIcon name={name} logo={logoFor(list, url)} />
               <span className="dapp-text"><strong>{name}</strong><small>{category} · {new URL(url).host}</small></span>
               <ExternalLink size={18} />
             </a>
           </li>
         ))}
-        {suggestions.map(({ name, url, category }) => (
+        {suggestions.map(({ name, url, category, logo }) => (
           <li key={url}>
             <a href={url} target="_blank" rel="noopener noreferrer">
-              <span className="dapp-mark" aria-hidden="true">{name[0]}</span>
+              <DappIcon name={name} logo={logo} />
               <span className="dapp-text"><strong>{name}</strong><small>{category} · {new URL(url).host} · not checked by Zuvi</small></span>
               <ExternalLink size={18} />
             </a>

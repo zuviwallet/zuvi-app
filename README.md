@@ -110,7 +110,7 @@ interface and `unconfiguredWallet`) and implement them in `WalletProvider.tsx`.
 **Asset details.** `/wallet/:asset` shows the wallet with a draggable card on top. Drag its top up to
 expand, down to close. It is non-modal for the same reason as `Sheet`.
 
-**Explore.** The round search button opens `/explore`, a hand-picked dApp list (`app/utils/dapps.ts`). Typing a web address opens any https site, and other text can be searched on DuckDuckGo. From two letters, up to five suggestions come from DefiLlama's public protocol list (`app/utils/dapp-suggest.ts`), ranked by money deposited (TVL). Sites open in a new tab. Zuvi cannot connect to them yet.
+**Explore.** The round search button opens `/explore`, a hand-picked dApp list (`app/utils/dapps.ts`). Typing a web address opens any https site, and other text can be searched on DuckDuckGo. From two letters, up to five suggestions come from DefiLlama's public protocol list (`app/utils/dapp-suggest.ts`), ranked by money deposited (TVL). Logos also come from that list. Sites open in a new tab. Zuvi cannot connect to them yet.
 
 **Manage tokens.** `/tokens` (the + on Assets) lists the built-in tokens and LI.FI verified tokens.
 Both this list and Assets put the biggest USD holding first.
