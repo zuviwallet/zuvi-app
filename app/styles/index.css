@@ -295,10 +295,6 @@ h1 {
   background: var(--text);
   color: var(--bg);
 }
-.wallet-switch button[aria-pressed="true"] {
-  background: var(--text);
-  color: var(--bg);
-}
 .asset-row {
   display: flex;
   flex-shrink: 0;
@@ -1589,6 +1585,8 @@ button .spinner,
   background:var(--scrim);
 }
 .drawer-body {
+  display: flex;
+  flex-direction: column;
   min-height: 100%;
   padding: calc(24px + env(safe-area-inset-top)) 20px
     calc(24px + env(safe-area-inset-bottom));
@@ -1899,26 +1897,6 @@ button:not(:disabled):not(.card-handle):active,
 .wallet-main {
   margin-bottom:24px;
 }
-.wallet-switch {
-  display:flex;
-  gap:4px;
-  padding:4px;
-  margin-top:16px;
-  border-radius:999px;
-  background:var(--surface);
-}
-.wallet-switch button {
-  flex:1;
-  min-width:0;
-  min-height:44px;
-  padding:0 8px;
-  border:0;
-  border-radius:999px;
-  background:none;
-  color:var(--muted);
-  font-size:13px;
-  font-weight:600;
-}
 .history-tab {
   display:flex;
   align-items:center;
@@ -2182,5 +2160,3 @@ body.dark .switch-total { background: #242424; }
 .drawer-social { display: flex; justify-content: center; gap: 12px; margin-top: auto; padding-top: 16px; }
 .drawer-social button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
 .drawer-social i { width: 18px; height: 18px; background: currentColor; mask-size: contain; -webkit-mask-size: contain; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; mask-position: center; -webkit-mask-position: center; }
-/* Lets the social icons sit at the very bottom. */
-.drawer-body { display: flex; flex-direction: column; }
