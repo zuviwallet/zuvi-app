@@ -161,7 +161,7 @@ EVM only. No Tron, Solana or Bitcoin.
 **Add a page:** create it in `app/pages/`, add the route in `App.tsx` and the menu item in `AppShell.tsx`.
 
 ## 10. Design
-- Black and white, following `REDESIGN.md`. Dark is the default; light only when the user chooses it. Green and red are only for money received, money sent and errors. Lavender (`--nav-accent`) is only for the active item in the bottom bar.
+- Black and white, following `REDESIGN.md`. Dark is the default; light only when the user chooses it. Green and red are only for money received, money sent and errors.
 - Font: Instrument Sans 400 and 600, self-hosted.
 - Use the CSS variables, not hard-coded colours. Check both light and dark (`body.dark`).
 - Mobile first: phone styles go in `index.css`, larger screens in `responsive.css` with `min-width`.

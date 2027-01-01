@@ -1,5 +1,4 @@
 :root {
-  --nav-accent: #5b45b8;
   --bg: #ffffff;
   --surface: #f4f4f4;
   --text: #0e0e0e;
@@ -22,7 +21,6 @@
   --scrim: rgba(14, 14, 14, 0.6);
 }
 body.dark {
-  --nav-accent: #cbbdfa;
   --bg: #0e0e0e;
   --surface: #1a1a1a;
   --text: #f5f5f5;
@@ -274,48 +272,49 @@ h1 {
   max-width:448px;
   margin:0 auto;
   display:flex;
-  gap:12px;
-}
-.nav-pill,
-.nav-search {
-  height:64px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  background:var(--surface);
+  gap:8px;
 }
 .nav-pill {
   flex:1;
   display:flex;
   padding:4px;
-}
-.nav-item,
-.nav-search {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--text);
-  text-decoration:none;
+  background:var(--surface);
+  border-radius:999px;
 }
 .nav-item {
   flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:2px;
   border-radius:999px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:12px;
+  line-height:1.2;
+  font-weight:600;
+}
+.nav-item.active {
+  background: var(--text);
+  color: var(--bg);
 }
 .nav-search {
   flex:none;
-  width:64px;
+  align-self:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  height:52px;
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--muted);
 }
-.nav-item.active,
 .nav-search.active {
-  background:color-mix(in srgb, var(--text) 13%, var(--surface));
-  color:var(--nav-accent);
-}
-.nav-item.active .home-icon path:first-child {
-  fill:currentColor;
-}
-.nav-item.active .home-icon path:last-child {
-  fill:color-mix(in srgb, var(--text) 13%, var(--surface));
-  stroke:color-mix(in srgb, var(--text) 13%, var(--surface));
-  stroke-width:1.5;
+  background:var(--text);
+  color:var(--bg);
 }
 .wallet-switch button[aria-pressed="true"] {
   background: var(--text);
@@ -1467,6 +1466,20 @@ h1 {
   border:1px solid var(--error);
   color:var(--error);
 }
+@media (max-width: 420px) {
+  .bottom-nav .nav-item {
+    padding: 10px 12px;
+    gap: 5px;
+  }
+}
+@media (max-width: 350px) {
+  .bottom-nav .nav-item {
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+}
 .top-avatar {
   display:flex;
   flex:none;
@@ -1799,7 +1812,7 @@ button:not(:disabled):not(.card-handle):active,
   }
   .nav-item:not(.active):hover,
   .nav-search:not(.active):hover {
-    color:var(--nav-accent);
+    color:var(--text);
   }
 }
 .page-content>.screen {
