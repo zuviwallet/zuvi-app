@@ -72,6 +72,7 @@ function PrivyBridge({ onWallet }: { onWallet(wallet: Wallet): void }) {
         setRemovedFlag(found, false);
         localStorage.setItem("zuvi-wallet-address", found);
         setSelected(found);
+        return found as Address;
       },
       login: () => login(),
       logout: () => void logout(),
@@ -99,6 +100,7 @@ function PrivyBridge({ onWallet }: { onWallet(wallet: Wallet): void }) {
         });
         localStorage.setItem("zuvi-wallet-address", created);
         setSelected(created);
+        return created as Address;
       },
       referralAddress: authenticated ? referralAddress : undefined,
       async createReferralWallet() { await createWallet({ createAdditional: true }); },

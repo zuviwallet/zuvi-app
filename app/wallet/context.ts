@@ -10,12 +10,12 @@ export interface Wallet {
   selectAddress(address: Address): void;
   /** Privy cannot delete a wallet, so this hides it until its private key is imported again. */
   removeWallet(address: Address): void;
-  importKey(privateKey: string): Promise<void>;
+  importKey(privateKey: string): Promise<Address>;
   login(): void;
   logout(): void;
   exportKey(): void;
   /** Adds another wallet to the account and selects it. */
-  createNewWallet(): Promise<void>;
+  createNewWallet(): Promise<Address>;
   sendTransaction(tx: { chainId: number; to: Address; value?: bigint; data?: Hex }): Promise<Hex>;
   getWalletClient(chainId: number): Promise<WalletClient>;
   getAccessToken(): Promise<string | null>;

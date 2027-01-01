@@ -4,7 +4,7 @@ import { Sheet } from "./Sheet";
 import { useWallet } from "../wallet/context";
 import { safeReason } from "../utils/safe-error";
 
-export function ImportSheet({ onClose }: { onClose(): void }) {
+export function ImportSheet({ onClose, onDone }: { onClose(): void; onDone?(address: string): void }) {
   const wallet = useWallet();
   const [key, setKey] = useState("");
   const [busy, setBusy] = useState(false);
@@ -18,8 +18,9 @@ export function ImportSheet({ onClose }: { onClose(): void }) {
     setBusy(true);
     setFailed(undefined);
     try {
-      await wallet.importKey(privateKey);
+      const address = await wallet.importKey(privateKey);
       onClose();
+      onDone?.(address);
     } catch (error) {
       // Never show or log the raw error: it may contain the key.
       setFailed(safeReason(error, privateKey));
