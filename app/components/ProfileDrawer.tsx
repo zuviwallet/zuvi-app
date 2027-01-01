@@ -80,6 +80,12 @@ export function ProfileDrawer({ open, onOpen, onClose }: { open: boolean; onOpen
             <hr />
             {row(PROFILE_MENU[PROFILE_MENU.length - 1])}
           </nav>
+          {/* Placeholders until the social links are ready. */}
+          <div className="drawer-social">
+            {[["x", "X"], ["telegram", "Telegram"], ["github", "GitHub"]].map(([icon, label]) => (
+              <button key={icon} type="button" aria-label={label} title={label}><i style={{ maskImage: `url(/social/${icon}.svg)`, WebkitMaskImage: `url(/social/${icon}.svg)` }} /></button>
+            ))}
+          </div>
         </div>
       </dialog>
       {switching && <SwitchSheet onClose={() => setSwitching(false)} />}
