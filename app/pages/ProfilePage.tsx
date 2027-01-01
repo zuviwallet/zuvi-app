@@ -2,7 +2,7 @@ import { Toast, type ToastState } from "../components/Toast";
 import { useState, type ChangeEvent } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import BackLink from "../components/BackLink";
-import { ChevronRight, Download, KeyRound, Pencil, Tag, Trash2 } from "lucide-react";
+import { ChevronRight, Download, KeyRound, Pencil, Plus, Tag, Trash2 } from "lucide-react";
 import { useWallet } from "../wallet/context";
 import { usePortfolio } from "../wallet/usePortfolio";
 import { Avatar } from "../components/Avatar";
@@ -12,6 +12,7 @@ import { Sheet } from "../components/Sheet";
 import { SecurityPrivacy } from "../components/SecurityPrivacy";
 import { TermsOfUse } from "../components/TermsOfUse";
 import { ImportSheet } from "../components/ImportSheet";
+import { NewWalletSheet } from "../components/NewWalletSheet";
 import { RemoveSheet } from "../components/RemoveSheet";
 import { Referral } from "../components/Referral";
 import { PROFILE_MENU } from "../utils/profile-menu";
@@ -42,7 +43,7 @@ function ManageAccount() {
   const { address, authenticated, getAccessToken } = wallet;
   const { total, known, loading, evmFailed } = usePortfolio(address);
   const profile = useProfile(address);
-  const [sheet, setSheet] = useState<"name" | "import" | "remove">();
+  const [sheet, setSheet] = useState<"name" | "new" | "import" | "remove">();
   const [name, setName] = useState("");
   const [toast, setToast] = useState<ToastState>();
 
@@ -87,6 +88,7 @@ function ManageAccount() {
         <button type="button" className="menu-row" onClick={() => { setName(profile.name ?? ""); setSheet("name"); }}>
           <Tag size={20} /><span>Wallet name</span><small>{profile.name || "My wallet"}</small><ChevronRight size={17} />
         </button>
+        <button type="button" className="menu-row" onClick={() => setSheet("new")}><Plus size={20} /><span>Create new wallet</span><ChevronRight size={17} /></button>
         <button type="button" className="menu-row" onClick={() => setSheet("import")}><Download size={20} /><span>Import wallet</span><ChevronRight size={17} /></button>
         <button type="button" className="menu-row" onClick={wallet.exportKey}><KeyRound size={20} /><span>Export private key</span><ChevronRight size={17} /></button>
       </div>
@@ -98,6 +100,7 @@ function ManageAccount() {
           <button type="button" className="primary-button" onClick={() => { setSheet(undefined); void save({ name: name.trim() }); }}>Save</button>
         </Sheet>
       )}
+      {sheet === "new" && <NewWalletSheet onClose={() => setSheet(undefined)} />}
       {sheet === "import" && <ImportSheet onClose={() => setSheet(undefined)} />}
       {sheet === "remove" && <RemoveSheet address={address} balance={known && !loading && evmFailed.length === 0 ? total : undefined} onClose={() => setSheet(undefined)} />}
     </>

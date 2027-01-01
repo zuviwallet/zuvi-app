@@ -14,6 +14,8 @@ export interface Wallet {
   login(): void;
   logout(): void;
   exportKey(): void;
+  /** Adds another wallet to the account and selects it. */
+  createNewWallet(): Promise<void>;
   sendTransaction(tx: { chainId: number; to: Address; value?: bigint; data?: Hex }): Promise<Hex>;
   getWalletClient(chainId: number): Promise<WalletClient>;
   getAccessToken(): Promise<string | null>;
@@ -31,7 +33,7 @@ export const unconfiguredWallet: Wallet = {
   configured: false, ready: true, authenticated: false, addresses: [], removeWallet: () => {},
   login: () => {}, logout: () => {}, exportKey: () => {}, selectAddress: () => {}, importKey: unavailable,
   sendTransaction: unavailable, getWalletClient: unavailable, getAccessToken: async () => null,
-  createReferralWallet: unavailable, buyCrypto: unavailable, sendFromReferral: unavailable
+  createReferralWallet: unavailable, createNewWallet: unavailable, buyCrypto: unavailable, sendFromReferral: unavailable
 };
 
 export const WalletContext = createContext<Wallet>(unconfiguredWallet);

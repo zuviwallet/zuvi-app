@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import {
   PrivyProvider, useCreateWallet, useExportWallet, useFiatOnramp, useImportWallet, usePrivy, useSendTransaction, useWallets, type PrivyClientConfig
 } from "@privy-io/react-auth";
@@ -9,6 +9,7 @@ import { REMOVED_CHANGED, readRemoved, setRemovedFlag } from "../utils/removed";
 import { getRuntimeConfig } from "../utils/runtime-config";
 import { LAST_ADDRESS, clearWalletCache, writeCache } from "../utils/cache";
 import { CHAINS, getChain } from "../utils/chains";
+import { REFERRAL_INDEX, createVisibleWallet } from "../utils/new-wallet";
 import type { Wallet } from "./context";
 
 function PrivyBridge({ onWallet }: { onWallet(wallet: Wallet): void }) {
@@ -26,9 +27,16 @@ function PrivyBridge({ onWallet }: { onWallet(wallet: Wallet): void }) {
     window.addEventListener(REMOVED_CHANGED, changed);
     return () => window.removeEventListener(REMOVED_CHANGED, changed);
   }, []);
+  // Read through refs, so a step that follows another sees the newest account and function.
+  const latestCreate = useRef(createWallet);
+  latestCreate.current = createWallet;
+  const indexes = useRef<number[]>([]);
+  indexes.current = user?.linkedAccounts.flatMap((a) =>
+    a.type === "wallet" && a.walletClientType === "privy" && a.chainType === "ethereum" && !a.imported && typeof a.walletIndex === "number"
+      ? [a.walletIndex] : []) ?? [];
   // The referral wallet is the second one Privy derives for the account (index 1).
   const referralAddress = user?.linkedAccounts.flatMap((a) =>
-    a.type === "wallet" && a.walletClientType === "privy" && a.chainType === "ethereum" && !a.imported && a.walletIndex === 1
+    a.type === "wallet" && a.walletClientType === "privy" && a.chainType === "ethereum" && !a.imported && a.walletIndex === REFERRAL_INDEX
       ? [a.address as Address] : [])[0];
   const all = wallets.filter((w) => w.walletClientType === "privy" && w.address !== referralAddress);
   const kept = all.filter((w) => !removed.includes(w.address.toLowerCase()));
@@ -82,6 +90,15 @@ function PrivyBridge({ onWallet }: { onWallet(wallet: Wallet): void }) {
         const { address: from } = need();
         const { hash } = await sendTransaction(tx, { address: from });
         return hash;
+      },
+      async createNewWallet() {
+        const { address: created } = await createVisibleWallet({
+          indexes: () => indexes.current,
+          create: () => latestCreate.current({ createAdditional: true }),
+          pause: () => new Promise((resolve) => setTimeout(resolve, 300))
+        });
+        localStorage.setItem("zuvi-wallet-address", created);
+        setSelected(created);
       },
       referralAddress: authenticated ? referralAddress : undefined,
       async createReferralWallet() { await createWallet({ createAdditional: true }); },

@@ -125,6 +125,8 @@ The referrer gets 50% of Zuvi's swap fee, paid on chain by LI.FI (`distributionF
 wallet (index 1), and claims it to the main wallet, paying gas (minimum $1 per network). Any new paid
 feature must use `splitFee` in `app/utils/fees.ts`.
 
+**New wallet.** Manage account can add wallets. `app/utils/new-wallet.ts` first makes sure Privy wallet number 1 exists, because that number is reserved for referrals.
+
 **Remove wallet.** Hides a wallet on all of the user's devices (Privy cannot delete it). There is no
 restore button: importing its private key brings it back. Never word this as permanent deletion.
 
