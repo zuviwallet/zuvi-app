@@ -12,6 +12,8 @@ import { Logo } from "../components/Logo";
 import { useWallet } from "../wallet/context";
 import { setAdded, useAdded } from "../utils/added";
 import { WalletAdded } from "../components/WalletAdded";
+import { GetStarted } from "../components/GetStarted";
+import { setStartOpen } from "../utils/start";
 import { Toast } from "../components/Toast";
 import { WalletProgress } from "../components/WalletProgress";
 
@@ -58,7 +60,7 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
           <button type="button" className="icon-button" onClick={toggleTheme} aria-label={dark ? "Use light theme" : "Use dark theme"}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
           {wallet.authenticated
             ? <button type="button" className="wallet-button" onClick={wallet.logout}>Disconnect</button>
-            : <button type="button" className="wallet-button" disabled={!wallet.configured || !wallet.ready} onClick={wallet.login}>{wallet.ready ? "Create wallet" : <Spinner />}</button>}
+            : <button type="button" className="wallet-button" disabled={!wallet.configured || !wallet.ready} onClick={() => setStartOpen(true)}>{wallet.ready ? "Get started" : <Spinner />}</button>}
         </div>
       </header>
       <main className="page-content" key={wallet.address ?? "guest"}><Outlet /></main>
@@ -70,6 +72,7 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
       {wallet.authenticated && (added?.step === "creating" || added?.step === "importing") && <WalletProgress importing={added.step === "importing"} />}
       {wallet.authenticated && added?.step === "done" && <WalletAdded address={added.address} imported={added.imported} />}
       {added?.step === "failed" && <Toast toast={{ kind: "error", text: "Couldn't create the wallet. Refresh and check your wallets before trying again." }} onClose={() => setAdded()} />}
+      <GetStarted />
       <ProfileDrawer open={drawer} onOpen={openDrawer} onClose={closeDrawer} />
     </div>
   );

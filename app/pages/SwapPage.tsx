@@ -294,7 +294,7 @@ export function SwapPage() {
       {problem && !insufficient && <p className="error">{problem}</p>}
       {recipient && <p className="error">Sending to another address: {recipient}</p>}
       {gas === 0n && <GasHelp key={from.chainId} chainId={from.chainId} />}
-      {!address ? <ConnectButton label="Create wallet" /> : insufficient && !busy ?
+      {!address ? <ConnectButton /> : insufficient && !busy ?
         <button type="button" className="primary-button swap-cta" onClick={() => setSheet("receive")}>Deposit now</button> :
         <button type="button" className="primary-button swap-cta" disabled={!step || Boolean(problem) || busy} onClick={swap}>
           {busy || quoting ? <Spinner label={busy ? "Swapping" : "Getting best rate"} /> : "Trade"}

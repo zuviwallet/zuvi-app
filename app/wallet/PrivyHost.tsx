@@ -60,6 +60,7 @@ function PrivyBridge({ onWallet }: { onWallet(wallet: Wallet): void }) {
     };
     return {
       configured: true, ready: loaded, authenticated, address, getAccessToken,
+      isNewAccount: Boolean(user?.createdAt) && Date.now() - new Date(user!.createdAt).getTime() < 10 * 60_000,
       addresses: authenticated ? owned.map((w) => w.address as Address) : [],
       selectAddress: (next) => { localStorage.setItem("zuvi-wallet-address", next); setSelected(next); },
       removeWallet: (gone) => { if (owned.some((w) => w.address !== gone)) setRemovedFlag(gone, true); },
