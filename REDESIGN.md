@@ -44,8 +44,9 @@ and make it installable on Android and iPhone. Behaviour does not change.
 - Balance: black hero card. Label with a plain eye button beside it. Amount 36px weight 600,
   decimals 20px at 60% opacity. Main action is white with black text; other actions have a
   1px border of white at 40%.
-- Bottom bar: floating pill at every screen width (no side bar), 16px from the edges, surface
-  background, 4px padding. Icon 20px, label 12px. Active item is an ink pill with page-colour text; others muted.
+- Bottom bar: a floating pill with four icons (no labels) and a separate round search button for Explore,
+  16px from the edges, 64px tall, surface background, thin border. The active item has a lighter pill
+  and a lavender (`--nav-accent`) icon. This is the one exception to the no-accent rule.
 - Side menu: 288px wide, 24px radius on the right corners, page background, rows are
   surface pills at least 44px tall. Backdrop is #0E0E0E at 60%. Keep its open and swipe behaviour.
 - Pop-ups and sheets: 24px radius, page background.

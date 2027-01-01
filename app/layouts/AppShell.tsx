@@ -7,13 +7,14 @@ import { useProfile } from "../wallet/useProfile";
 import { pushPrefs, syncProfiles } from "../utils/sync";
 import { readPending, readRemoved, writeRemoved } from "../utils/removed";
 import { LOCAL_CHANGE } from "../utils/pending";
-import { ArrowLeftRight, Banknote, ChartCandlestick, Moon, Sun, Wallet as WalletIcon } from "lucide-react";
+import { Banknote, ChartCandlestick, Moon, Repeat, Search, Sun } from "lucide-react";
+import { HomeIcon } from "../components/HomeIcon";
 import { Logo } from "../components/Logo";
 import { useWallet } from "../wallet/context";
 
 const nav = [
-  { to: "/wallet", label: "Wallet", Icon: WalletIcon },
-  { to: "/swap", label: "Swap", Icon: ArrowLeftRight },
+  { to: "/wallet", label: "Wallet", Icon: HomeIcon },
+  { to: "/swap", label: "Swap", Icon: Repeat },
   { to: "/trade", label: "Trade", Icon: ChartCandlestick },
   { to: "/buy", label: "Buy", Icon: Banknote }
 ];
@@ -58,9 +59,12 @@ export function AppShell({ dark, toggleTheme }: { dark: boolean; toggleTheme(): 
       </header>
       <main className="page-content" key={wallet.address ?? "guest"}><Outlet /></main>
       <nav className="bottom-nav" aria-label="Main navigation">
-        {nav.map(({ to, label, Icon }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}><Icon size={20} /><span>{label}</span></NavLink>
-        ))}
+        <div className="nav-pill">
+          {nav.map(({ to, label, Icon }) => (
+            <NavLink key={to} to={to} aria-label={label} title={label} className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}><Icon size={24} /></NavLink>
+          ))}
+        </div>
+        <NavLink to="/explore" aria-label="Explore dApps" title="Explore dApps" className={({ isActive }) => isActive ? "nav-search active" : "nav-search"}><Search size={26} /></NavLink>
       </nav>
       <ProfileDrawer open={drawer} onOpen={openDrawer} onClose={closeDrawer} />
     </div>

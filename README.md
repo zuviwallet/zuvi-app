@@ -101,7 +101,7 @@ vercel.json          Sends page routes to index.html
 ```
 
 ## 8. How it works
-Routes: `/wallet`, `/tokens`, `/swap`, `/trade`, `/buy`, `/history`, `/profile/:section`. Anything else redirects to `/wallet`.
+Routes: `/wallet`, `/tokens`, `/swap`, `/trade`, `/explore`, `/buy`, `/history`, `/profile/:section`. Anything else redirects to `/wallet`.
 
 **Wallet.** Screens use `useWallet()` only. Do not call Privy hooks in pages or components:
 they crash when Privy is not configured. Add new wallet actions to `context.ts` (both the
@@ -109,6 +109,8 @@ interface and `unconfiguredWallet`) and implement them in `WalletProvider.tsx`.
 
 **Asset details.** `/wallet/:asset` shows the wallet with a draggable card on top. Drag its top up to
 expand, down to close. It is non-modal for the same reason as `Sheet`.
+
+**Explore.** The round search button opens `/explore`, a hand-picked dApp list (`app/utils/dapps.ts`). Sites open in a new tab. Zuvi cannot connect to them yet.
 
 **Manage tokens.** `/tokens` (the + on Assets) lists the built-in tokens and LI.FI verified tokens.
 Both this list and Assets put the biggest USD holding first.
@@ -159,7 +161,7 @@ EVM only. No Tron, Solana or Bitcoin.
 **Add a page:** create it in `app/pages/`, add the route in `App.tsx` and the menu item in `AppShell.tsx`.
 
 ## 10. Design
-- Black and white, following `REDESIGN.md`. Dark is the default; light only when the user chooses it. Green and red are only for money received, money sent and errors.
+- Black and white, following `REDESIGN.md`. Dark is the default; light only when the user chooses it. Green and red are only for money received, money sent and errors. Lavender (`--nav-accent`) is only for the active item in the bottom bar.
 - Font: Instrument Sans 400 and 600, self-hosted.
 - Use the CSS variables, not hard-coded colours. Check both light and dark (`body.dark`).
 - Mobile first: phone styles go in `index.css`, larger screens in `responsive.css` with `min-width`.
