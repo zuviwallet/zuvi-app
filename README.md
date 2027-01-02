@@ -4,7 +4,7 @@ Read this whole file before changing anything. It assumes you know nothing about
 
 ## 1. What this is
 A mobile-first, responsive non-custodial crypto **wallet** web app for users worldwide.
-It is **not** a DEX or trading app.
+It is a wallet first. It also has a Trade section (`/trade`) for perpetual futures, being built in phases.
 
 Users can:
 - Create a wallet with a social login (Google, X, email)
@@ -13,7 +13,10 @@ Users can:
 - Buy crypto by card (Privy onramp, not yet tested with a real purchase). Selling is not available
 
 It used to be a spot trading app called "Vorqexa Dex". Do not bring back that name,
-price charts, or trading screens.
+or spot trading. Price charts and trading screens belong only under `/trade`.
+
+**Trade.** Data and trading come from Orderly Network (mainnet, broker ID `vorqexa`). All screens are
+Zuvi's own: do not use Orderly's UI kit. The brand stays Zuvi.
 
 ## 2. Status (1 January 2027)
 - The black and white redesign is on `main`. It was not type-checked, built or viewed before pushing.
@@ -88,7 +91,8 @@ public/              config.js (public settings), brand/ (owner's files, do not 
 app/main.tsx         Entry: fonts, index.css, responsive.css
 app/App.tsx          Theme state and routes
 app/layouts/         AppShell: header and bottom navigation
-app/pages/           One file per screen: Wallet, Tokens, Swap, Trade (placeholder), Buy, History, Profile
+app/pages/           One file per screen: Wallet, Tokens, Swap, Trade (tabs only), Buy, History, Profile
+app/trade/           Trade styles, and later its components and data hooks
 app/components/      Sheets, pickers, asset card, side panel, referral, terms and other shared parts
 app/wallet/          context.ts (interface), WalletProvider, PrivyHost, balance and portfolio hooks
 app/utils/           chains.ts (chains and tokens), amount.ts, fees.ts, lifi.ts, sync.ts, saved preferences
@@ -101,7 +105,7 @@ vercel.json          Sends page routes to index.html
 ```
 
 ## 8. How it works
-Routes: `/wallet`, `/tokens`, `/swap`, `/trade`, `/buy`, `/history`, `/profile/:section`. Anything else redirects to `/wallet`.
+Routes: `/wallet`, `/tokens`, `/swap`, `/trade/:tab?` (`market`, `portfolio`), `/buy`, `/history`, `/profile/:section`. Anything else redirects to `/wallet`.
 
 **Wallet.** Screens use `useWallet()` only. Do not call Privy hooks in pages or components:
 they crash when Privy is not configured. Add new wallet actions to `context.ts` (both the

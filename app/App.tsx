@@ -50,7 +50,7 @@ export default function App() {
           <Route path="/history" element={page("history", <HistoryPage />)} />
           <Route path="/tokens" element={page("tokens", <TokensPage />)} />
           <Route path="/swap" element={page("swap", <SwapPage />)} />
-          <Route path="/trade" element={page("trade", <TradePage />)} />
+          <Route path="/trade/:tab?" element={page("trade", <TradePage />)} />
           <Route path="/buy" element={page("buy", <BuyPage />)} />
           <Route path="/profile/:section?" element={page("profile", <ProfilePage />)} />
           <Route path="*" element={<Navigate to="/wallet" replace />} />
