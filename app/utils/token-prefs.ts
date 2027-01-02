@@ -8,13 +8,24 @@ export type TokenPrefs = Record<string, { on: boolean; token: Token }>;
 const KEY = "zuvi-token-prefs";
 const builtIn = new Set(TOKENS.map(tokenKey));
 
-export const readTokenPrefs = () => readCache<TokenPrefs>(KEY) ?? {};
+// Each wallet has its own entries, stored as "address/token".
+const scope = (address?: string) => (address ? `${address.toLowerCase()}/` : "");
 
-export function saveTokenPref(token: Token, on: boolean): TokenPrefs {
-  const next = { ...readTokenPrefs(), [tokenKey(token)]: { on, token } };
-  writeCache(KEY, next);
-  markChanged("tokens", tokenKey(token));
-  return next;
+/** `first` marks the account's first wallet, which keeps choices saved before they were per wallet. */
+export function readTokenPrefs(address?: string, first = false): TokenPrefs {
+  const all = readCache<TokenPrefs>(KEY) ?? {};
+  const own = scope(address);
+  const pick = (prefix: string) => Object.fromEntries(Object.entries(all)
+    .filter(([k]) => (prefix ? k.startsWith(prefix) : !k.includes("/")))
+    .map(([k, v]) => [k.slice(prefix.length), v]));
+  return { ...(first || !own ? pick("") : {}), ...(own ? pick(own) : {}) };
+}
+
+export function saveTokenPref(token: Token, on: boolean, address?: string, first = false): TokenPrefs {
+  const key = scope(address) + tokenKey(token);
+  writeCache(KEY, { ...readCache<TokenPrefs>(KEY), [key]: { on, token } });
+  markChanged("tokens", key);
+  return readTokenPrefs(address, first);
 }
 
 /** A token the user has not touched is listed only while they hold some. */

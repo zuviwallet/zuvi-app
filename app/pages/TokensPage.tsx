@@ -41,15 +41,17 @@ async function loadCatalog(): Promise<Entry[]> {
 export function TokensPage() {
   const wallet = useWallet();
   const { address } = wallet;
-  const [prefs, setPrefs] = useState(readTokenPrefs);
-  useSynced(() => setPrefs(readTokenPrefs()));
+  const first = address === wallet.addresses[0];
+  const [prefs, setPrefs] = useState(() => readTokenPrefs(address, first));
+  useEffect(() => { setPrefs(readTokenPrefs(address, first)); }, [address, first]);
+  useSynced(() => setPrefs(readTokenPrefs(address, first)));
   const [catalog, setCatalog] = useState<Entry[]>();
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [search, setSearch] = useState("");
   const [chain, setChain] = useState(0);
   const { balances } = useBalances(address);
-  const pinned = useMemo(() => pinnedTokens(readTokenPrefs()), []);
+  const pinned = useMemo(() => pinnedTokens(readTokenPrefs(address, first)), [address, first]);
   const { extra } = useEvmExtra(address, pinned);
 
   useEffect(() => {
@@ -104,7 +106,7 @@ export function TokensPage() {
                   {price !== undefined && <small>${(Number(formatUnits(amount, token.decimals)) * price).toFixed(2)}</small>}
                 </span>}
                 <input type="checkbox" role="switch" className="switch" aria-label={`Show ${token.symbol} on ${getChain(token.chainId).name} in assets`}
-                  checked={on} onChange={(e) => setPrefs(saveTokenPref(token, e.target.checked))} />
+                  checked={on} onChange={(e) => setPrefs(saveTokenPref(token, e.target.checked, address, first))} />
               </label>
             </li>
           );

@@ -6,14 +6,17 @@ import { useSynced } from "./useSynced";
 import { TOKENS, tokenKey } from "../utils/chains";
 import { getPrices } from "../utils/lifi";
 import { pinnedTokens, readTokenPrefs } from "../utils/token-prefs";
+import { useWallet } from "./context";
 import { readCache, writeCache } from "../utils/cache";
 
 /** Everything a wallet holds and its USD total. */
 export function usePortfolio(address?: Address) {
   const { balances, loading, failed, refresh } = useBalances(address);
   const [prices, setPrices] = useState<Record<string, number>>(() => readCache("zuvi-prices") ?? {});
-  const [prefs, setPrefs] = useState(readTokenPrefs);
-  useSynced(() => setPrefs(readTokenPrefs()));
+  const first = address === useWallet().addresses[0];
+  const [synced, setSynced] = useState(0);
+  useSynced(() => setSynced((n) => n + 1));
+  const prefs = useMemo(() => readTokenPrefs(address, first), [address, first, synced]);
   const pinned = useMemo(() => pinnedTokens(prefs), [prefs]);
   const evm = useEvmExtra(address, pinned);
 
